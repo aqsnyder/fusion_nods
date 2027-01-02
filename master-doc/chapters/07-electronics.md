@@ -408,9 +408,9 @@ The way of the picture is written, for both eyes. It was simulated at full size 
 
 **It fits.** Both eyes take 66 % of the chip's logic, 80 % of its memory blocks and 53 % of its multipliers, by our own count.
 
-**It is quick.** From a camera pixel's arrival to its departure for the screen it takes 0.05 to 0.35 ms, by starlight up to 0.44. Behind the shorter lens it is up to 0.61.
+**It is quick.** From a camera pixel's arrival to its departure for the screen it takes 0.12 to 0.51 ms, by starlight up to 0.59. Behind the shorter lens it is up to 0.72.
 
-**It is right.** Half a brightness step of 255 off, no pixel missing. Everything is within 0.15 mrad of its place on average, and at the left and right edge within 1.
+**It is right.** Half a brightness step of 255 off, no pixel missing. Everything is within 0.11 mrad of its place on average, and at the left and right edge within 1.
 
 **It holds up.** When the thermal core stops, the heat goes and the low-light picture stays as it was. When its picture comes too early or late, the goggle moves its start (D-103). When a camera stops, its eye still gets the heat, and the other eye loses nothing (D-99). When the memory chip stops, the night picture is only noisier.
 
@@ -419,10 +419,10 @@ The way of the picture is written, for both eyes. It was simulated at full size 
 ### What it changed
 
 - **The main board's clock** is 27 MHz instead of 25 ([chapter 11](#c-11)).
-- **The memory chip is out of the picture's way.** The FPGA holds up to 63 camera rows and 96 thermal rows itself.
+- **The memory chip is out of the picture's way.** The FPGA holds up to 83 camera rows and 96 thermal rows itself.
 - **The screens have to be drawn slowly,** without long pauses. That is the first thing to try on a real one (Q-86).
-- **The cameras have to sit straight,** to 1.5°. A camera that is turned needs more rows than the chip has room for.
-- **Cameras and screens keep step.** By the lens, the cameras read fewer rows (D-93) or the screens show fewer (D-98). So most lenses from 5 to 8 mm fit.
+- **The cameras have to sit straight,** to 1°. A camera that is turned needs more rows than the chip has room for (D-149).
+- **Cameras and screens keep step.** By the lens, the cameras read fewer rows (D-93) or the screens show fewer (D-98). So lenses from 5 to 8.5 mm fit that draw their edge 17 to 26 % shorter.
 
 </div>
 </div>
@@ -512,7 +512,7 @@ The way of the picture is written, for both eyes. It was simulated at full size 
 
 **It works on goggles that exist only in the computer.** The table holds six of them, in degrees. How crooked their parts sit is a guess. A real goggle may be off in ways that nobody thought of (Q-99).
 
-**First each eyepiece's lenses go to the middle of the ring that turns them** (D-127). They turn with it when the wearer makes the picture sharp, and never sit quite in its middle, so the picture wanders, for each eye another way. As drawn, one goggle in ten would be 0.5° off between the eyes after a single dioptre, and its calibration spent in vain. Five photographs of a cross, the ring turned a little further for each, tell a program how far to push the lenses and which way. Only then is their glass sealed.
+**First each eyepiece's lenses go to the middle of the ring that turns them** (D-127). They turn with it when the wearer makes the picture sharp, and never sit quite in its middle, so the picture wanders, for each eye another way. As drawn, one goggle in ten would be 0.6° off between the eyes after a single dioptre, and its calibration spent in vain. Five photographs of a cross, the ring turned a little further for each, tell a program how far to push the lenses and which way. Only then is their glass sealed.
 
 {{ page_table("docs/calibration.md", "First: the lenses in the middle of their eyepiece", cls="tight") }}
 

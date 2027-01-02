@@ -8,7 +8,7 @@ nav_order: 15.5
 Can every part still be bought, and for how long? Nothing that its maker has ended goes into the goggle (D-62). Aaron, 2026-12-23:
 "I would rather not order something that is discontinued. we should be mindful of or component forecasting."
 
-All 150 part numbers on the boards were read on 2026-12-23, those that came later when they came, for the quantities of one goggle and the bench adapter: at DigiKey, and most
+All 149 part numbers on the boards were read on 2026-12-23, those that came later when they came, for the quantities of one goggle and the bench adapter: at DigiKey, and most
 capacitors at LCSC. Stock, price, lead time and state of each one are in
 [`order/parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/order/parts.csv). Nothing was ordered. The screen adapter for the bench, drawn the day after, needs no other part numbers.
 

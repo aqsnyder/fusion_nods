@@ -127,7 +127,7 @@ most, so the bank they reach is fixed at 1.8 V on the board, not by a jumper.
 
 | Contact of the plug | Pins on A and on E | Signal |
 |---|---|---|
-| 1 | 1, 2 | Battery, 5.3 to 8.4 V, limited to 2.24 A by board E |
+| 1 | 1, 2 | Battery, 4.7 to 8.4 V, limited to 2.24 A by board E |
 | 2 | 3, 4 | Ground |
 | 3 | 5 | Gauge `SCL`, pulled up on A |
 | 4 | 6 | Gauge `SDA`, pulled up on A |

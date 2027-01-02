@@ -13,6 +13,7 @@
 | Helmet, head and mount (meshes), Mount arm (meshes) | The head, the Ops-Core FAST SF and the Wilcox G24 from [`helmet/`](helmet/README.md), to look at and to measure against |
 | Display pod assembly, Camera module assembly, Sensor head assembly, Battery pack assembly | One subassembly per unit, its parts grouped |
 | Display pod, Camera module, Sensor head, Battery pack | Part studios with the real parts, one custom feature in each. Their boards are simplified: outline, holes and large parts |
+| Display pod, ready-made eyepiece | The same feature with its tick *Ready-made eyepiece* set: the [other pod](../docs/mechanical.md#the-pod-for-the-ready-made-eyepiece) (D-152). It isn't in the assemblies. The scripts call it `"ready pod"` |
 | Board B from KiCad, and one tab for each other finished board | The KiCad board with every component, as one part. The assemblies use these instead of the simplified boards |
 | Goggle parts (features) | Feature studio with the features of those tabs, from `onshape/goggle.fs` |
 | Layout variables | Variable studio with the stack-up that drives every part: eye relief, screen, pins, camera and thermal axes, housing, walls, shoe |
@@ -47,7 +48,7 @@ aside in a folder. `machining.py` fetches only the parts that have changed. Ever
 cd mechanical/onshape
 python3 layout.py                              # the stack-up with its values; no Onshape needed
 python3 strict.py                              # what Onshape would refuse in goggle.fs: units, names, missing keys; no Onshape needed
-python3 model.py push                          # variables and the four part studios; "push head" for one
+python3 model.py push                          # variables and the five part studios; "push head" for one
 python3 model.py clash                         # solid overlaps inside each unit, at 58, 64 and 72 mm, and on the way of the two lens flaps
 python3 model.py walls 0.55                    # walls of made parts thinner than this, mm
 python3 seal.py head 0.6                       # ways in for water wider than this, mm; also pod, pack
@@ -62,7 +63,7 @@ python3 ../strength/strength.py                # does it hold? strength/README.m
 python3 ../heat/heat.py                        # how warm does it get? heat/README.md, a quarter of an hour; then ../heat/fog.py: does it fog outside?
 python3 layout.py version "v0.15" "what changed" # then put its name into NOW and SAVED in layout.py, and the older one into BEFORE; a correction ("v0.15.1") only into SAVED
 python3 boards.py v0.15                        # outlines and part positions for KiCad, in mechanical/ecad/
-python3 section.py                             # docs/assets/img/section.svg
+python3 section.py                             # docs/assets/img/section.svg and section-pods.svg; "section.py pods" only the second
 python3 lighter.py OLDER.glb                   # docs/assets/img/lighter.svg: what came off since an older 3D file
 python3 fit.py check                           # the KiCad boards against the goggle, component by component
 python3 fit.py edges                           # the room beside each board's edges, in mechanical/ecad/edges.json; then hw/tools/tabs.py
@@ -156,6 +157,7 @@ Everything that this list held until v0.14 is drawn in v0.15. What is left waits
   [data sheet](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf)). A ring of wire under one of its four rear screws would do, to a spot of bare metal on the rear cover (Q-85).
 - **The covers against sparks.** None of them is joined to the housing, because they and their screws' heads lie on a hard coat (D-129). Nothing behind them stands so near that it matters, since board D was laid out again (D-144). A groove for a copper braid, as between mount bridge and housing, would join them all, and could be drawn together with the next change.
 - **The near lens FN-368** is of Trivex since 2027-01-01 (D-142). Its hollow side may then have a radius of 139.7 mm instead of 132: 0.02 mm at its rim, nothing to draw.
+- **The battery pack's case,** 0.8 mm taller, if cells of 6.5 Ah shall fit as well (Q-118): up to 70.9 mm long, where `cz1` and the ledges above it in `goggle.fs` leave room for 70.15. They also need more than 1.1 mm between them, for a failing one brings its neighbour to *159 °C*. Then `strength/strength.py` for lid and tray, `strength/seal.py`, `heat/cell.py` and the pack's drawings again.
 - **The mouths of all threads** want a chamfer of 45°, as deep as the thread. No drawing asks for it yet, so it becomes a line of the general notes in `machining.py`. It matters most for the ring FN-130 before the thermal window, whose
   thread begins right at the face of the housing's nose.
 - **0.1 mm of heat paste behind each screen** (D-115) isn't drawn. Put it in together with the screen's measured thickness: `seat` in the display pod, the length 10.34 on the drawing of the pod body, and the carrier's faces in `machining.py`.
@@ -189,3 +191,5 @@ Everything that this list held until v0.14 is drawn in v0.15. What is left waits
 | v0.15.2 | `cc4b3bc3207b9ce2854d7a9c` | 2027-01-01 | Two steps in the lower edge of the rear cover FN-112, 0.35 mm deep. The frames that hold the cable boots to the pods reach 0.1 mm past the cover's outer face, just below its edge, so they would have scraped along it each time the pods are put on or lifted off. `together.py` had counted these frames among the soft parts and left them out; now it moves them with the pods, and it opens the goggle again as well, as [the manual](../docs/mechanical.md#opening-it-again) says. No other part changed |
 | v0.15.3 | `a4af5877b96bc0dc9694144f` | 2027-01-01 | 10 g lighter (D-146). The webs beside the thermal core are hollow down to the floor, and the rear cover's two screws in them stand 0.9 mm further in. Walls of 1.2 mm round the main board's bay, so the bottom cover's rim grew with its opening. Thinner camera cells, pod covers and display carriers, the pods' rear corners cut off. Seven made parts changed: FN-101, 102, 106, 111, 112, 113 and 121. 439 g with the plug, 427 g without, pack 437 g |
 | v0.15.4 | `9ae25cd2ea86a1235c0f9a9e` | 2027-01-01 | Two changes of the housing FN-111 for a fall, 0.7 g. The main board's bay is 1.8 mm thick in the round of its four corners, 1.2 in between, and the bottom cover FN-113 follows: with 1.2 all round a fall on a corner would have opened the groove of its O-ring twice as far as in v0.14. A ridge 2 mm high stands behind the foot of the mount bridge, which leans on it when the goggle lands on its shoe (D-147). The bridge kept its shape, its drawing says how far its foot may be from its holes. The recess under it is drawn a little narrower at its sides, where Open CASCADE had passed over two cuts without a word; now the build stops when it does. 440 g with the plug, 428 g without |
+| v0.15.5 | `4aea6c4e8ee0920ad850dcf8` | 2027-01-01 | The new eyepiece (D-148): three lenses of one plastic with a second stack of films, calculated with the screen's own cover glass in the light's way. The lens cell FN-103, the field lens's ring FN-107 and the front ring FN-142 follow, and the eyecup FN-105 by a tenth of a millimetre. The focus ring reaches from -4 to +2 dioptres, where it stopped at -3.2 before. The films are two bodies more in each pod, 294 in all. 1.5 g lighter. The pod body FN-101 stays as it was, only its drawing names the new version |
+| v0.15.6 | `ab5b97cf5441eceb0394aca0` | 2027-01-02 | A second display pod in a tab of its own, for the eyepiece that can be bought (D-152): its own body FN-145, the eyepiece FN-382 as its maker draws it, and two screws FN-383. The same feature draws both pods, by a tick. The goggle itself is as in v0.15.5, to the last face. With that pod on both sides it would weigh 447 g |

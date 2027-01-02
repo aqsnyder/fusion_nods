@@ -54,9 +54,9 @@ lens or $2,075 with germanium (Q-76), the battery case is metal, there are 25 me
 
 {: .important }
 **The custom lens pair is not in the total.** It would add *$10,000 to $18,000* for a first pair, by
-[one lens house's rule of thumb](https://www.eckop.com/how-much-does-a-custom-lens-cost/); no quote has been asked for. The table
-assumes ready-made screens with a pancake lens on them for both eyes. They need the eye at 12 mm, which leaves no room for
-glasses, and are sharp over a smaller middle ([Display and optics](display-optics.md#what-the-custom-lens-costs)).
+[one lens house's rule of thumb](https://www.eckop.com/how-much-does-a-custom-lens-cost/); two makers were asked on 2027-01-01 (Q-21). The table
+assumes ready-made screens with a pancake lens on them for both eyes. They leave no room for glasses, and by their maker's data sheet
+they are softer than an image tube ([what you gain and lose](display-optics.md#the-eyepiece-that-can-be-bought)).
 
 What changed against the two-tube estimate of $10.5-13k before that: the helmet mount is now the genuine one (D-27), the housing is
 machined aluminium instead of printed (D-41), and flexes and light boards were added to the boards.
@@ -77,7 +77,7 @@ machined aluminium instead of printed (D-41), and flexes and light boards were a
 
 | Option | Price | Basis | Notes |
 |---|---|---|---|
-| Custom pancake lens, first pair | *$10,000-18,000* | [E], rule of thumb | 72 degrees, 20 mm eye relief. The pods in the model are drawn for it |
+| Custom pancake lens, first pair | *$10,000-18,000* | [E], rule of thumb | 72 degrees, 20 mm eye relief. The pods in the model are drawn for it, and [another body](mechanical.md#the-pod-for-the-ready-made-eyepiece) for the ready-made ones |
 | Two bare screens for the custom lenses | $399 each | [V] [DisplayModule](https://www.displaymodule.com/products/1-03-inch-micro-oled-display-2560x2560-with-mipi) | Not needed if the ready-made modules' lenses come off their screens |
 | SiOnyx XRB-1350-S65, the core with a 65° lens | To be quoted | Asked 2026-12-23 (Q-89) | The one to test (D-81). -40 to +65 °C |
 | SiOnyx XRB-1350 and XRB-1350S, the bare cores | Not published here | Quoted by SiOnyx 2026-12-15 | Sold direct, EAR99. -40 to +65 and -20 to +55 °C. Each would need a C-mount lens, EUR 419 list, that is too heavy for the goggle |

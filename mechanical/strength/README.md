@@ -71,7 +71,7 @@ aircraft's hold, the battery lid, 4.5 times there and under water, and the pod c
 
 | | |
 |---|---|
-| Bodies | The sensor head with both cameras, 322 g, and two pods, 58.3 g each. Mass, centre and inertia from Onshape. Bridge and mount shoe count as if they moved along, which makes the frequencies a little too low |
+| Bodies | The sensor head with both cameras, 323 g, and two pods, 57.6 g each. Mass, centre and inertia from Onshape. Bridge and mount shoe count as if they moved along, which makes the frequencies a little too low |
 | Springs | The mount bridge, held at its shoe. The pod carrier, held at its screws and pressed on the housing. The housing where the bridge stands on it. Each loaded with 1 N and 1 N mm in every direction |
 | Boards | Plates of *22 GPa* with *2.5 mg/mm²* of components, held flat for 2 mm round each screw. Outline and screws from `mechanical/ecad`, thickness from `hw/tools/stackups.py`. Soft pads would only help and are left out |
 | Truck | 0.015 g²/Hz from 10 to 40 Hz, falling to 0.00015 at 500 Hz, 1.04 g rms: method 514.8, category 4, US highway truck, up and down. Used for all three directions. The bends of the curve are from memory; the total agrees with [a test report](https://www.EAC.gov/sites/default/files/voting_system/files/TR-PR075783-02_Environmental_Testing_Report.pdf) |
@@ -185,7 +185,7 @@ At *3,000 g* the ridge takes *6,419 N*. The housing yields beside it at *2,200 g
 | What is followed | 24 mm of housing and cover to both sides, cut out of `docs/viewer/goggle.glb` in cells of 0.3 mm with one point each, in steps of 54 ns until the corner has left the floor again. They yield, harden and move far. Housing and cover are two parts: the wall's end slides on the cover, and both lean on each other where they meet |
 | Metal | 6061-T6 as in `bend.py`: it yields at 276 MPa and breaks at 310, stretched by *12 %*. Where it is squeezed it goes further, and hardens by *100 MPa* for each time that it gets twice as long |
 | When it tears | By Johnson and Cook's measure, in which metal bears less the more it is pulled to all sides, with the numbers for 6061-T6 that [are handed on](https://imechanica.org/node/10269): *47 %* of stretch when it is pulled one way, *33 %* in the bend of a wide sheet |
-| The rest of the goggle | One stiff piece with its centre of mass right above the corner. Every other way to land turns the goggle and leaves less for the dent. The pods, 117 g, hang on their carrier, which gives way by *1 mm* for 580 N and bends at *1,650 N* |
+| The rest of the goggle | One stiff piece with its centre of mass right above the corner. Every other way to land turns the goggle and leaves less for the dent. The pods, 115 g, hang on their carrier, which gives way by *1 mm* for 580 N and bends at *1,650 N* |
 | Floor | Stiff. Aluminium rubs on it with *0.3* |
 | Left out | The rubber ring and the coat, the screws of the cover, and that the rest of the goggle gives way a little too |
 | Check | `--test`: a bar pressed by 3 to 10 % resists as by hand within *2 %*. A plate two or four cells thick springs within *11 %* and folds at *8 %* more. A bar that stops 100 g gets *0.50 mm* shorter, by hand 0.52, and no work is lost |
@@ -235,7 +235,7 @@ The first number holds if the case stops dead, the second if it springs back. v0
 
 | | -40 °C | 23 °C | 60 °C |
 |---|---|---|---|
-| Goggle, the hardest of the 26 falls, g | *129, 168* | *107, 145* | *103, 156* |
+| Goggle, the hardest of the 26 falls, g | *130, 169* | *107, 146* | *102, 156* |
 | Half of its falls stay below, g | *106, 122* | *60, 76* | *58, 79* |
 | Pack, the hardest, g | *160, 202* | *113, 176* | *117, 198* |
 | Half of its falls stay below, g | *129, 153* | *62, 78* | *56, 81* |
@@ -246,13 +246,13 @@ What the numbers turn on, at any temperature and with both ways to stop, v0.14 a
 
 | | Goggle, g | Pack, g | Room, mm |
 |---|---|---|---|
-| As it should be | *170, 168* | *196, 202* | *4.1, 4.6* |
-| Without the cable's plugs. The 3D file has them, in the case they are pulled out | *165, 162* | *197, 201* | *4.0, 4.0* |
-| Foam a fifth harder | *175, 174* | *210, 212* | *5.6, 6.1* |
-| A fifth softer | *178, 173* | *218, 226* | *2.5, 2.9* |
+| As it should be | *170, 169* | *196, 202* | *4.1, 4.6* |
+| Without the cable's plugs. The 3D file has them, in the case they are pulled out | *165, 163* | *197, 201* | *4.0, 4.0* |
+| Foam a fifth harder | *175, 175* | *210, 212* | *5.6, 6.1* |
+| A fifth softer | *178, 174* | *218, 226* | *2.5, 2.9* |
 | 2 mm of play all round | *171, 170* | *199, 204* | *2.1, 2.6* |
 | Every hole cut 2 mm wider | *176, 173* | *234, 243* | *2.1, 2.7* |
-| Every hole cut 2 mm narrower | *180, 178* | *196, 198* | *5.1, 5.4* |
+| Every hole cut 2 mm narrower | *180, 179* | *196, 198* | *5.1, 5.4* |
 | Foam all round, against both everywhere | *417, 421* | *427, 427* | *9.7, 8.8* |
 
 When goggle or pack change their shape, the holes are drawn again by three rules. Where foam is to hold, the cut lies up to 3 mm inside the outline, everywhere else 20 mm away. What stops a body stands at the height of its centre of mass, or it turns over: with the pack one sheet higher it leant by *72°* in the heat. And
@@ -474,8 +474,8 @@ Pull and push across are taken together, a push across counting 1.7 times.
 | Where a thread ends | From the 3D file, which draws threads plain. A thin sleeve pushed along the thread from its middle finds the first metal that stands in the way. Where there is none, a second one, as deep as the cutting tool goes, finds how wide the free groove is |
 | Run-out | *1.25 pitches* where a shop keeps it short, *2.5* as usual, by [ISO 3508](https://saolamfg.com/guides/thread-relief-groove) |
 | The other part | Its first full turn stands *0.6 of a pitch* back from its end, because its edge is broken as deep as the thread |
-| Free grooves | A groove needs at least the width of the tool's own profile, *0.87 of a pitch* inside and *0.83* outside. ISO 4755 asks for 1.6 to 3 pitches. Those of the thermal window, the socket chambers and the pod's body have that, the others *0.93 to 1.4*, because there is no more room. So the threads are milled, or cut from the groove outwards, and the drawings say it |
-| Eyepiece | From where the model shows it, it moves 0.70 mm towards the eye for +2 dioptres and 0.68 away for -4. The O-ring counts as lying at the rear end of its groove. The stop line touches the edge of the pod's thread and the edge of the cell |
+| Free grooves | A groove needs at least the width of the tool's own profile, *0.87 of a pitch* inside and *0.83* outside. ISO 4755 asks for 1.6 to 3 pitches. Those of the thermal window, the socket chambers, the pod's body and the ring before the eyepiece have that, the others *0.93 to 1.4*, because there is no more room. So the threads are milled, or cut from the groove outwards, and the drawings say it |
+| Eyepiece | From where the model shows it, it moves 0.66 mm towards the eye for +2 dioptres and 0.71 away for -4. The O-ring counts as lying at the rear end of its groove. The stop line touches the edge of the pod's thread and the edge of the cell |
 
 | Thread | Room at the stop in v0.14 | Turns that held in v0.14 | In v0.15 | Free groove there |
 |---|---|---|---|---|
@@ -485,7 +485,7 @@ Pull and push across are taken together, a push across counting 1.7 times.
 | Caps of the battery sockets | 0.02 mm | 8.0 | 6.5 | 0.80 mm |
 | Cap over the charging socket | 0.30 mm | 5.7 | 2.1 | 1.00 mm |
 | Eyepieces | 0.07 mm | 2.9 | 2.9 | 0.70 mm |
-| Rings before the eyepieces | | | 1.9 | 0.70 mm |
+| Rings before the eyepieces | | | 1.9 | 1.06 mm |
 
 Two turns are little, but even the ring before the eyepiece, on 1.9 turns of M39 x 0.5, would let go at *several thousand newtons*. The air in the pod pushes on it with 93.
 
@@ -496,7 +496,7 @@ Two turns are little, but even the ring before the eyepiece, on 1.9 turns of M39
 
 | | |
 |---|---|
-| The part | From the 3D file, laid into cells of 0.12 to 0.2 mm |
+| The part | From the 3D file, laid into cells of 0.12 to 0.2 mm. FN-145, which only the pod for the ready-made eyepiece has, from its STEP file: that needs OCP besides |
 | End mills | 10, 6, 4, 3, 2, 1.5, 1, 0.8 and 0.5 mm. As usual one stands out of its holder by 4 of its diameters, a long one by 8, a very long one by 12, none by more than 70 mm. Those under 3 mm have a shank of 3 mm, which begins behind 4, 8 or 12 of their own diameters. The holder is 20 mm wide. Shops call a pocket deep [from 6 diameters on](https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/) |
 | Where a mill may stand | Wherever cutter, shank and holder clear all metal above them, as it is in the finished part: from each of the six sides, from the twelve halfway between two of them, and with the mount bridge also along its leaning arm |
 | Drills | Round holes up to 7 mm, 12 diameters deep |

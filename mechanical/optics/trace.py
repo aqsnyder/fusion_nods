@@ -64,7 +64,8 @@ def trace(sys, x, y, l, m, n, n_index, mirror=(), keep=False):
     """Trace rays through sys. sys arrays have shape (copies, surfaces[, 4]); rays (rays,). n_index: (surfaces + 1, rays).
 
     Rays start in the plane z = 0 of the pupil; sys['t0'] is the distance from there to the first surface vertex.
-    Returns the position in the last surface's plane, the direction, and optionally the height on every surface.
+    Returns the position in the last surface's plane, the direction, how badly it went, and with keep the height on every surface
+    (keep="places": x and y there).
     sys may also hold 'shift' and 'tilt', shape (copies, surfaces, 2): how far each surface sits off the axis in x and y, mm,
     and how far it leans in x and y, radians, about its own vertex.
     """
@@ -107,7 +108,7 @@ def trace(sys, x, y, l, m, n, n_index, mirror=(), keep=False):
             q = cost - mu * cosi
             l, m, n = mu * l + q * nx, mu * m + q * ny, mu * n + q * nz
         if keep:
-            heights.append(np.sqrt(r2))
+            heights.append((x, y) if keep == "places" else np.sqrt(r2))
         z = zs
         if shift is not None:
             (x, y, z), (l, m, n) = _lean(x, y, z, u, v, back=True), _lean(l, m, n, u, v, back=True)

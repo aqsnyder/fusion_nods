@@ -6,6 +6,9 @@ lens = [6.3, 34.1]              # mm, and degrees that it shows from side to sid
 turn = 0
 off = [0, 0]                    # it stands on the table and can be turned
 
+[eyepieces]
+kind = "ready-made"             # the one that is bought with its screen
+
 # The small board with the motion sensor can lie any way round. How it does belongs here, as goggle.toml explains it:
 # [imu]
 # axes = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]

@@ -3,13 +3,13 @@
  "rings_Hz": [
   141,
   197,
-  218,
-  509,
-  557,
-  589,
-  721,
+  219,
+  512,
+  559,
+  590,
+  726,
   833,
-  1001
+  1004
  ],
  "boards_Hz": {
   "battery-board": 2400.0,
@@ -55,29 +55,29 @@
    "axis": "sideways",
    "core_g": 24.4,
    "pod_g": 27.5,
-   "core_g_at_least": 15.5,
+   "core_g_at_least": 15.4,
    "bridge_MPa": 49,
-   "carrier_MPa": 24
+   "carrier_MPa": 23
   },
   {
    "by": "shaker",
    "g": 7.69,
    "axis": "ahead and back",
-   "core_g": 27.6,
-   "pod_g": 32.2,
+   "core_g": 27.4,
+   "pod_g": 32.3,
    "core_g_at_least": 18.1,
    "bridge_MPa": 54,
-   "carrier_MPa": 40
+   "carrier_MPa": 39
   },
   {
    "by": "shaker",
    "g": 7.69,
    "axis": "up and down",
-   "core_g": 27.0,
-   "pod_g": 28.0,
+   "core_g": 26.9,
+   "pod_g": 28.4,
    "core_g_at_least": 17.6,
    "bridge_MPa": 61,
-   "carrier_MPa": 39
+   "carrier_MPa": 40
   }
  ],
  "sweep": {

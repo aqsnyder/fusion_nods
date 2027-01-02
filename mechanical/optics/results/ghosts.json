@@ -1,0 +1,478 @@
+{
+ "of": "abf94da2ae66413b",
+ "design": "pancake-21",
+ "planned": {
+  "clean": [
+   0.926,
+   2.5e-05
+  ],
+  "through": [
+   0.95,
+   0.0005
+  ],
+  "back": [
+   0.03,
+   0.99
+  ],
+  "line": [
+   0.926,
+   2.5e-05
+  ],
+  "quarter": 147.0,
+  "apart": 2.0,
+  "third": true,
+  "turned": 0.5,
+  "half": [
+   0.49,
+   0.49
+  ],
+  "lens": 0.005,
+  "rear": 0.05,
+  "cover": 0.04,
+  "front": 0.003,
+  "screen": 0.1,
+  "mixed": 0.5,
+  "stress": [
+   5.0,
+   5.0
+  ]
+ },
+ "cases": {
+  "as planned": {
+   "light": 0.085,
+   "wrong": 0.0403,
+   "lamp": 4.5e-05,
+   "window": 0.0108,
+   "sky_mean": 0.0277,
+   "sky_most": 0.0308,
+   "face": 0.0117,
+   "contrast": 49,
+   "ways": {
+    "TTRRRRTTTTT": 0.01531,
+    "TTRRRRRRTTTTT": 0.00509,
+    "TTRRTTTTTRTTTRTTT": 0.00452,
+    "TTRRTTTTTRTTTTTRTTTTT": 0.0043,
+    "TTRRTTTTTRR": 0.004,
+    "TTRRTTTTRTTRTTT": 0.00196,
+    "TTTTTTT": 0.00191,
+    "TTRRRTRTRRTTTTT": 0.00052,
+    "TTRRTTTTTRTRT": 0.00046,
+    "TTRRTTTTTRTTRTT": 0.00046,
+    "TTRRTTRRTTT": 0.00025,
+    "TTRRTTTRTRTTT": 0.00025
+   }
+  },
+  "quarter-wave films of 137 nm": {
+   "light": 0.0864,
+   "wrong": 0.0307,
+   "lamp": 4.5e-05,
+   "window": 0.0067,
+   "sky_mean": 0.0194,
+   "sky_most": 0.023,
+   "face": 0.0117,
+   "contrast": 66,
+   "ways": {
+    "TTRRRRRRTTTTT": 0.00644,
+    "TTRRRRTTTTT": 0.00506,
+    "TTRRTTTTTRTTTRTTT": 0.00452,
+    "TTRRTTTTTRTTTTTRTTTTT": 0.0042,
+    "TTRRTTTTTRR": 0.004,
+    "TTRRTTTTRTTRTTT": 0.00196,
+    "TTTTTTT": 0.00172,
+    "TTRRRTRTRRTTTTT": 0.00054,
+    "TTRRTTTTTRTRT": 0.00046,
+    "TTRRTTTTTRTTRTT": 0.00046,
+    "TTRRTTRRTTT": 0.00025,
+    "TTRRTTTRTRTTT": 0.00025
+   }
+  },
+  "no third quarter-wave film, behind the rear polariser": {
+   "light": 0.085,
+   "wrong": 0.07,
+   "lamp": 7.3e-05,
+   "window": 0.0191,
+   "sky_mean": 0.0389,
+   "sky_most": 0.0453,
+   "face": 0.0117,
+   "contrast": 33,
+   "ways": {
+    "TTRRRRTTTTT": 0.01531,
+    "TTRRTTTTTRTTTTTRTTTTT": 0.01244,
+    "TTRRTRTRTTTTT": 0.01017,
+    "TTRRTTTTRTTTTRTTTTT": 0.0072,
+    "TTRRRRRRTTTTT": 0.00509,
+    "TTRRTTTTTRTTTRTTT": 0.00452,
+    "TTRRTTTTTRR": 0.004,
+    "TTRRTTTTRTTRTTT": 0.00196,
+    "TTTTTTT": 0.00191,
+    "TTRRTTRTTRTTTTT": 0.00092,
+    "TTRRTTTRTTTRTTTTT": 0.00091,
+    "TTRRRTRTRRTTTTT": 0.00052
+   }
+  },
+  "a coat on the rear films": {
+   "light": 0.0891,
+   "wrong": 0.0342,
+   "lamp": 4.4e-05,
+   "window": 0.0087,
+   "sky_mean": 0.0239,
+   "sky_most": 0.0273,
+   "face": 0.0117,
+   "contrast": 57,
+   "ways": {
+    "TTRRRRTTTTT": 0.01531,
+    "TTRRRRRRTTTTT": 0.00509,
+    "TTRRTTTTTRTTTTTRTTTTT": 0.00472,
+    "TTRRTTTTTRR": 0.004,
+    "TTTTTTT": 0.00191,
+    "TTRRRTRTRRTTTTT": 0.00052,
+    "TTRRTTTTTRTRT": 0.00046,
+    "TTRRTTTTTRTTRTT": 0.00046,
+    "TTRRTTTTTRTTTRTTT": 0.00045,
+    "TTRRTTTTRRT": 0.0002,
+    "TTRRTTTTRTRTT": 0.0002,
+    "TTRRTTTTRTTRTTT": 0.0002
+   }
+  },
+  "DBEF as the reflecting polariser": {
+   "light": 0.0814,
+   "wrong": 0.0443,
+   "lamp": 4.5e-05,
+   "window": 0.0116,
+   "sky_mean": 0.0292,
+   "sky_most": 0.0332,
+   "face": 0.0117,
+   "contrast": 47,
+   "ways": {
+    "TTRRRRTTTTT": 0.01635,
+    "TTRRRRRRTTTTT": 0.0079,
+    "TTRRTTTTTRTTTRTTT": 0.00452,
+    "TTRRTTTTTRTTTTTRTTTTT": 0.00427,
+    "TTRRTTTTTRR": 0.004,
+    "TTTTTTT": 0.00201,
+    "TTRRTTTTRTTRTTT": 0.00196,
+    "TTRRRTRTRRTTTTT": 0.00048,
+    "TTRRTTTTTRTRT": 0.00046,
+    "TTRRTTTTTRTTRTT": 0.00046,
+    "TTRRTTRRTTT": 0.00025,
+    "TTRRTTTRTRTTT": 0.00025
+   }
+  },
+  "the same, and no linear polariser before it": {
+   "light": 0.0879,
+   "wrong": 0.0824,
+   "lamp": 7.9e-05,
+   "window": 0.0132,
+   "sky_mean": 0.0574,
+   "sky_most": 0.0643,
+   "face": 0.0668,
+   "contrast": 19,
+   "ways": {
+    "TTTTTTT": 0.03905,
+    "TTRRRRTTTTT": 0.01664,
+    "TTRRRRRRTTTTT": 0.00791,
+    "TTRRTTTTTRTTTRTTT": 0.00452,
+    "TTRRTTTTTRTTTTTRTTTTT": 0.00427,
+    "TTRRTTTTTRR": 0.004,
+    "TTRRTTTTRTTRTTT": 0.00196,
+    "TTRRRTRTRRTTTTT": 0.00056,
+    "TTRRTTTTTRTRT": 0.00046,
+    "TTRRTTTTTRTTRTT": 0.00046,
+    "TTRRTTRRTTT": 0.00025,
+    "TTRRTTTRTRTTT": 0.00025
+   }
+  },
+  "no linear polariser on the eye's side": {
+   "light": 0.0918,
+   "wrong": 0.0415,
+   "lamp": 4.5e-05,
+   "window": 0.0109,
+   "sky_mean": 0.0553,
+   "sky_most": 0.0584,
+   "face": 0.0668,
+   "contrast": 21,
+   "ways": {
+    "TTRRRRTTTTT": 0.01531,
+    "TTRRRRRRTTTTT": 0.00509,
+    "TTRRTTTTTRTTTRTTT": 0.00452,
+    "TTRRTTTTTRTTTTTRTTTTT": 0.0043,
+    "TTRRTTTTTRR": 0.004,
+    "TTTTTTT": 0.003,
+    "TTRRTTTTRTTRTTT": 0.00196,
+    "TTRRRTRTRRTTTTT": 0.00061,
+    "TTRRTTTTTRTRT": 0.00046,
+    "TTRRTTTTTRTTRTT": 0.00046,
+    "TTRRTTRRTTT": 0.00025,
+    "TTRRTTTRTRTTT": 0.00025
+   }
+  },
+  "each film 2\u00b0 askew": {
+   "light": 0.0842,
+   "wrong": 0.0632,
+   "lamp": 6.3e-05,
+   "window": 0.0115,
+   "sky_mean": 0.0276,
+   "sky_most": 0.0305,
+   "face": 0.0117,
+   "contrast": 44,
+   "ways": {
+    "TTTTTTT": 0.02464,
+    "TTRRRRTTTTT": 0.01479,
+    "TTRRRRRRTTTTT": 0.00506,
+    "TTRRTTTTTRTTTRTTT": 0.00452,
+    "TTRRTTTTTRTTTTTRTTTTT": 0.00426,
+    "TTRRTTTTTRR": 0.004,
+    "TTRRTTTTRTTRTTT": 0.00196,
+    "TTRRRTRTRRTTTTT": 0.00052,
+    "TTRRTTTTTRTRT": 0.00046,
+    "TTRRTTTTTRTTRTT": 0.00046,
+    "TTRRTTTTTRTTTTRTTTT": 0.00039,
+    "TTRRTTRRTTT": 0.00025
+   }
+  },
+  "lenses that turn the light by 10 nm": {
+   "light": 0.0832,
+   "wrong": 0.0577,
+   "lamp": 5.8e-05,
+   "window": 0.0152,
+   "sky_mean": 0.0358,
+   "sky_most": 0.0405,
+   "face": 0.0117,
+   "contrast": 38,
+   "ways": {
+    "TTRRRRTTTTT": 0.02522,
+    "TTTTTTT": 0.00963,
+    "TTRRRRRRTTTTT": 0.00459,
+    "TTRRTTTTTRTTTRTTT": 0.00452,
+    "TTRRTTTTTRTTTTTRTTTTT": 0.00426,
+    "TTRRTTTTTRR": 0.004,
+    "TTRRTTTTRTTRTTT": 0.00196,
+    "TTRRRTRTRRTTTTT": 0.00051,
+    "TTRRTTTTTRTRT": 0.00046,
+    "TTRRTTTTTRTTRTT": 0.00046,
+    "TTRRTTRRTTT": 0.00025,
+    "TTRRTTTRTRTTT": 0.00025
+   }
+  },
+  "lenses that turn the light by 20 nm": {
+   "light": 0.077,
+   "wrong": 0.1346,
+   "lamp": 0.00013,
+   "window": 0.0289,
+   "sky_mean": 0.0613,
+   "sky_most": 0.0708,
+   "face": 0.0117,
+   "contrast": 22,
+   "ways": {
+    "TTRRRRTTTTT": 0.05544,
+    "TTTTTTT": 0.05475,
+    "TTRRRRRRTTTTT": 0.00489,
+    "TTRRTTTTTRTTTRTTT": 0.00452,
+    "TTRRTTTTTRTTTTTRTTTTT": 0.00408,
+    "TTRRTTTTTRR": 0.004,
+    "TTRRTTTTRTTRTTT": 0.00196,
+    "TTRRTTTTTRTRT": 0.00046,
+    "TTRRRTRTRRTTTTT": 0.00046,
+    "TTRRTTTTTRTTRTT": 0.00046,
+    "TTRRTTTTTRTTTTRTTTT": 0.0003,
+    "TTRRRRTTTTTRTTTRTTT": 0.00025
+   }
+  },
+  "polycarbonate behind the half mirror, 40 nm": {
+   "light": 0.0799,
+   "wrong": 0.1663,
+   "lamp": 0.00016,
+   "window": 0.0179,
+   "sky_mean": 0.0341,
+   "sky_most": 0.0565,
+   "face": 0.0117,
+   "contrast": 27,
+   "ways": {
+    "TTTTTTT": 0.11937,
+    "TTRRRRTTTTT": 0.02107,
+    "TTRRRRRRTTTTT": 0.00487,
+    "TTRRTTTTTRTTTRTTT": 0.00452,
+    "TTRRTTTTTRR": 0.004,
+    "TTRRTTTTTRTTTTTRTTTTT": 0.00383,
+    "TTRRTTTTRTTRTTT": 0.00196,
+    "TTRRTTTTTRTTTTRTTTT": 0.00127,
+    "TTTTTTTRTTTRTTT": 0.00054,
+    "TTRRRTRTRRTTTTT": 0.00052,
+    "TTTTTTTRR": 0.00048,
+    "TTRRTTTTTRTRT": 0.00046
+   }
+  },
+  "lens faces without a coat": {
+   "light": 0.0785,
+   "wrong": 0.0546,
+   "lamp": 8.7e-05,
+   "window": 0.0149,
+   "sky_mean": 0.0331,
+   "sky_most": 0.0368,
+   "face": 0.0117,
+   "contrast": 41,
+   "ways": {
+    "TTRRRRTTTTT": 0.01531,
+    "TTRRRRRRTTTTT": 0.00509,
+    "TTRRTTTTTRTRT": 0.00406,
+    "TTRRTTTTTRR": 0.004,
+    "TTRRTTTTTRTTTRTTT": 0.00385,
+    "TTRRTTTTTRTTRTT": 0.00371,
+    "TTRRTTTTTRTTTTTRTTTTT": 0.00366,
+    "TTRRTTRRTTT": 0.0022,
+    "TTRRTTTRTRTTT": 0.00201,
+    "TTRRTTTRRTT": 0.00194,
+    "TTTTTTT": 0.00191,
+    "TTRRTTTTRRT": 0.00176
+   }
+  },
+  "the screen throws back 30 %": {
+   "light": 0.085,
+   "wrong": 0.0702,
+   "lamp": 0.00013,
+   "window": 0.0164,
+   "sky_mean": 0.041,
+   "sky_most": 0.0462,
+   "face": 0.0117,
+   "contrast": 33,
+   "ways": {
+    "TTRRRRTTTTT": 0.01531,
+    "TTRRTTTTTRTTTRTTT": 0.01355,
+    "TTRRTTTTTRTTTTTRTTTTT": 0.0129,
+    "TTRRTTTTTRR": 0.012,
+    "TTRRRRRRTTTTT": 0.00509,
+    "TTRRTTTTRTTRTTT": 0.00196,
+    "TTTTTTT": 0.00191,
+    "TTRRTTTTTRTRT": 0.00138,
+    "TTRRTTTTTRTTRTT": 0.00137,
+    "TTRRRTRTRRTTTTT": 0.00052,
+    "TTRRTTTTTRTTTTRTTTT": 0.00048,
+    "TTRRTTTTTRTTTRTTTRTTTTTRTTTTT": 0.00025
+   }
+  },
+  "no rear films, as the lens was drawn up to model v0.15.4": {
+   "light": 0.0921,
+   "wrong": 2.5831,
+   "lamp": 0.0037,
+   "window": 0.1217,
+   "sky_mean": 0.1062,
+   "sky_most": 0.5928,
+   "face": 0.0117,
+   "contrast": 3,
+   "ways": {
+    "TTTTTTT": 2.10776,
+    "TTTTTTTRTTTTRTTTT": 0.0842,
+    "TTTRRTTTT": 0.05164,
+    "TTRRTTTTTRTTTTRTTTT": 0.03995,
+    "TTTTTTRTTTRTTTT": 0.03654,
+    "TTTTTTTRTTTTTRTTTTT": 0.03021,
+    "TTRRRRTTTTT": 0.0289,
+    "TTRRTRRTTTT": 0.0245,
+    "TTTRTRTTTTT": 0.02415,
+    "TTRRTTTTRTTTRTTTT": 0.01734,
+    "TTTTTTRTTTTRTTTTT": 0.01709,
+    "TTTTTTTRTTTRTTT": 0.00952
+   }
+  }
+ },
+ "rough_mirror": {
+  "3 nm": {
+   "astray": 0.0115,
+   "contrast": 38
+  },
+  "5 nm": {
+   "astray": 0.032,
+   "contrast": 27
+  },
+  "7 nm": {
+   "astray": 0.0628,
+   "contrast": 19
+  }
+ },
+ "strongest": {
+  "TTRRRRTTTTT": {
+   "share": 0.01531,
+   "spread_mm": [
+    1.66,
+    1.81
+   ]
+  },
+  "TTRRRRRRTTTTT": {
+   "share": 0.00509,
+   "spread_mm": [
+    2.73,
+    2.98
+   ]
+  },
+  "TTRRTTTTTRTTTRTTT": {
+   "share": 0.00452,
+   "spread_mm": [
+    1.74,
+    1.88
+   ]
+  },
+  "TTRRTTTTTRTTTTTRTTTTT": {
+   "share": 0.0043,
+   "spread_mm": [
+    2.71,
+    2.92
+   ]
+  },
+  "TTRRTTTTTRR": {
+   "share": 0.004,
+   "spread_mm": [
+    0.11,
+    0.11
+   ]
+  },
+  "TTRRTTTTRTTRTTT": {
+   "share": 0.00196,
+   "spread_mm": [
+    1.67,
+    1.8
+   ]
+  },
+  "TTTTTTT": {
+   "share": 0.00191,
+   "spread_mm": [
+    1.65,
+    1.43
+   ]
+  },
+  "TTRRRTRTRRTTTTT": {
+   "share": 0.00052,
+   "spread_mm": [
+    2.73,
+    3.0
+   ]
+  },
+  "TTRRTTTTTRTRT": {
+   "share": 0.00046,
+   "spread_mm": [
+    0.42,
+    0.52
+   ]
+  },
+  "TTRRTTTTTRTTRTT": {
+   "share": 0.00046,
+   "spread_mm": [
+    1.58,
+    1.67
+   ]
+  },
+  "TTRRTTRRTTT": {
+   "share": 0.00025,
+   "spread_mm": [
+    0.08,
+    0.32
+   ]
+  },
+  "TTRRTTTRTRTTT": {
+   "share": 0.00025,
+   "spread_mm": [
+    1.67,
+    1.88
+   ]
+  }
+ }
+}

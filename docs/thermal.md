@@ -134,9 +134,9 @@ and how long the heat waits by day, on average and at most ([`model/limits.py`](
 | **6.3 mm,** 34 x 28° | 47 %, *2.7 to 5.0 ms* | 56 %, *3.2 to 6.0 ms* |
 | 9.1 mm, 24 x 19° | 69 %, *3.9 to 7.5 ms* | 76 %, *4.4 to 8.3 ms* |
 | 13.8 mm, 16 x 13° | 88 %, *5.0 to 9.7 ms* | 94 %, *5.3 to 10.4 ms* |
-| 18 mm, 12 x 10° | 98 %, *5.6 to 10.8 ms* | Only with a lower low-light picture |
+| 18 mm, 12 x 10° | 98 %, *5.6 to 10.8 ms* | 100 %, *5.7 to 11.0 ms* |
 | 25 mm, 9 x 7° | No room | No room |
-| Boson+ 640, 9.2 mm, 50 x 39° | 34 %, *0.5 to 0.7 ms* | 85 %, *1.2 to 2.1 ms* |
+| Boson+ 640, 9.2 mm, 50 x 39° | 34 %, *0.5 to 0.7 ms* | 86 %, *1.2 to 2.1 ms* |
 
 - **The label tells it.** 20320A034-6 and three letters: 34 degrees, so 6.3 mm, and 60 pictures a second. 20320A050-6: 4.3 mm. With a 9 after the dash it sends 9 pictures a second at most, and is no use here.
 - **The FPGA's design is the same** as in the goggle. One bit tells it that the core has 320 columns, and [`bench.toml`](https://github.com/aqsnyder/fusion_nods/blob/main/firmware/tools/bench.toml) tells the calibration which core and lens it is (D-102).

@@ -28,7 +28,7 @@ Four more are cut from 7075, a harder aluminium, because they carry the load:
 
 A mill and a lathe can cut all 25 metal parts, but for a few slits that do no harm: the next page. They are hard anodised black, 0.025 mm thick. The eyecups, the keys and the boots of the pod cables are cast in black silicone, the lens flaps are printed in nylon. An optician cuts the near lens for one of them.
 
-The drawings of all metal parts are in [appendix F](#c-F).
+The drawings of all metal parts and of the eyepiece's lens are in [appendix F](#c-F). One of them, FN-145, is only for a goggle with the eyepiece that can be bought ([chapter 5](#c-05)).
 
 ## Before any metal is cut
 

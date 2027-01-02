@@ -15,8 +15,10 @@ enum { EVERY = 100000, SURE = 30,               /* us; readings in a row */
 #define COOL 57
 #define SUDDEN 5
 #define NONE 4.0f                               /* volts: less than that is no battery */
-#define EMPTY 5.8f                              /* two cells in series, under load. The pack's own protection waits below */
-#define AT_LAST 6.2f                            /* volts, when there is little left */
+/* Two cells in series, under load. Below that not much is left in them: they have 2.86 V each then, and the pack's own switch may open at 5.0 V on its board, the gauge at 2.6 a
+ * cell. Nor would its limiter let enough through for the thermal core's shutter */
+#define EMPTY 5.4f
+#define AT_LAST 5.85f                           /* volts at the gauge, when there is little left */
 #define USUAL 7.7f                              /* watts, with a picture and without infrared light: 7.5 here, and what gets lost on the way from the gauge */
 /* The pack's limiter lets 2.05 A through for certain, and above that the whole goggle would go dark. Without infrared light it takes 8.7 W from the battery
  * at the most (docs/power.md). Both screens all white at their brightest take 1.9 W more, one step darker half of that, and so on. And the thermal core's
@@ -28,7 +30,7 @@ enum { EVERY = 100000, SURE = 30,               /* us; readings in a row */
 /* Cold cells give their current at a lower voltage, and nearly empty ones too. There a light would pull it below EMPTY though the goggle alone could go on for
  * up to an hour (mechanical/heat/cold.py). So the lights get no more than what leaves DIM volts. Cells at -40 degrees and the way from them have RESISTS ohm at
  * the most. With fewer the lights take a few more steps until they have what they may */
-#define DIM 5.95f
+#define DIM 5.55f
 #define RESISTS 1.2f
 struct battery battery = {.share = 1, .minutes = -1};
 static uint32_t since;
@@ -39,7 +41,7 @@ static int empties, others;
 /* Our cells at the usual load in a warm room: volts here, and the share of their hours that is left (mechanical/heat/cold.py). Only a guess, for when the
  * gauge is silent. In the frost there is more left than it says */
 static float by_volts(float v) {
-    static const float at[][2] = {{EMPTY, 0}, {6.1f, 0.07f}, {6.5f, 0.19f}, {7.1f, 0.43f}, {7.7f, 0.77f}, {8.15f, 1}};
+    static const float at[][2] = {{EMPTY, 0}, {6, 0.09f}, {6.5f, 0.2f}, {7.1f, 0.43f}, {7.7f, 0.76f}, {8.15f, 1}};
     if (v <= at[0][0]) return 0;
     for (int i = 1; i < 6; i++)
         if (v < at[i][0]) return at[i - 1][1] + (at[i][1] - at[i - 1][1]) * (v - at[i - 1][0]) / (at[i][0] - at[i - 1][0]);

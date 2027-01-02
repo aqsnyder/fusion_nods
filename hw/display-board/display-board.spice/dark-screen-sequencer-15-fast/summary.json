@@ -5,7 +5,7 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2027-01-01T06:08:46Z",
+ "generated": "2027-01-02T02:00:42Z",
  "schematic": {
   "file": "display-board.kicad_sch",
   "sha256": "fec694764f38ced1f956d8ab4c684ecc3b391653dc6a5380d09c529f842231a5",
@@ -20,13 +20,13 @@
    "control.kicad_sch"
   ],
   "git": {
-   "commit": "ac9c3ed235c5708f61451e8851fb130d0d5363cd",
-   "dirty": true
+   "commit": "4c8ccb1cde7f80f7ecbe23631184cc1837a50558",
+   "dirty": false
   }
  },
  "sidecar": {
   "file": "display-board.spice.toml",
-  "sha256": "dbe65f2f7eeddc773cc524c9f6463a7a2174bd4ad25f479afc719abd051cc428"
+  "sha256": "50e458d175a514cbb92467f7e948f5deede0a1949709f7f3f21297643ce98dab"
  },
  "models_sha256": "d4701969cee3e7212f3d4f932b33fca8fc0c9b2d6580400f9429d9d750884593",
  "simulator": "ngspice 42",
@@ -364,7 +364,7 @@
      "value": 1.79591376,
      "unit": "V",
      "passed": true,
-     "since": "-0.1 %"
+     "since": "same"
     },
     {
      "probe": "SCR_RESET",
@@ -374,17 +374,16 @@
      "value": 1.46623206e-06,
      "unit": "V",
      "passed": true,
-     "since": "-0.6 %"
+     "since": "same"
     }
    ]
   }
  ],
  "since": {
-  "record": "2027-01-01T06:03:17Z",
+  "record": "2027-01-01T06:08:46Z",
   "changed": [
-   "the schematic",
-   "the models"
+   "the sidecar"
   ],
-  "moved": 2
+  "moved": 0
  }
 }

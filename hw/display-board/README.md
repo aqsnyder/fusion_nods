@@ -161,7 +161,7 @@ or stability, and the screen is three resistors.
 | All white, sequencer 15 % slow, and all that holds the reset too | The same. The reset goes 148 ms after `POD_EN` |
 | Battery plug pulled, all white | Reset falls and AVEE goes off 0.2 ms after the pull, AVDD 2.8 ms later. 1.8 V stands *5 ms* longer than AVDD |
 | Battery plug pulled, dark screen | The same order. 1.8 V stands longer still |
-| Battery plug pulled, battery nearly empty (6.0 V), all white | The same as with a full one |
+| Battery plug pulled, battery nearly empty (5.4 V), all white | The same as with a full one |
 | Pod cable pulled at 4.75 V, all white | The tightest case: 1.8 V stands *2.1 ms* longer than AVDD. When AVDD has gone the store still holds *3.2 V*, and U2 needs 2.7 |
 | Battery plug bounces, with U8 as quick and C3 as slow as they may be | Down in order at the first bounce. It stays down for at least 0.18 s, then starts anew in order, if board A still holds `POD_EN` high. U10 lets *0.9 A* through at most |
 | The store fills, 20 % over its name and as quickly as U10 may let it | *0.19 A* at most, and nothing else starts |

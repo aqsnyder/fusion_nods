@@ -410,7 +410,8 @@ function element(context is Context, id is Id, a is array, b is array, R)
                 pts = append(pts, S(s[0] + sagAt(s, s[6] * i / 16), s[6] * i / 16));
             skFitSpline(sk, k[0] ~ "s", { "points" : pts });
         }
-        skLineSegment(sk, k[0] ~ "r", { "start" : S(rimAt(s), s[6]), "end" : S(rimAt(s), R) });
+        if (R > s[6] + 1e-6)
+            skLineSegment(sk, k[0] ~ "r", { "start" : S(rimAt(s), s[6]), "end" : S(rimAt(s), R) });
     }
     skLineSegment(sk, "axis", { "start" : S(a[0], 0), "end" : S(b[0], 0) });
     skLineSegment(sk, "edge", { "start" : S(rimAt(a), R), "end" : S(rimAt(b), R) });
@@ -535,15 +536,67 @@ function podEars(context is Context, id is Id, from, to)
     }
 }
 
+// The eyepiece that can be bought with its screen, as its maker draws it (SY103WAG01, docs/display-optics.md). All lengths count from its front rim, the others from its axis.
+// Measure the one in hand before metal is cut, and correct these (Q-119)
+const READY = { "base" : 16.68, "wide" : 18.9,           // the rear face of the flange that carries it, 1 mm thick, and its radius. The tube before the flange may turn with the focus ring
+        "feet" : 20.83, "foot" : [[-15.0, 0], [14.5, 5.5], [0, -15.0]],         // where its three feet end and stand, each with a plain hole for a screw that cuts its own thread
+        "tail" : 18.28, "plate" : [19.8, 20.83], "fins" : 25.37 };              // the screen's tail, the plate that holds the screen, and the end of the fins that cool it
+
+function readyEyepiece(context is Context, id is Id, f0)
+{
+    const R = READY.wide;
+    const b = f0 + READY.base;
+    var p = id + "tube";
+    turned(context, p + "a" + "t", 0, 0, [[f0, f0 + 1.9, 17.8], [f0 + 1.8, b - 1.05, R]]);
+    cylF(context, p + "c" + "hole", 0, 0, f0 - 1, f0 + 0.8, 15.2);
+    cylF(context, p + "c" + "lens", 0, 0, f0 + 0.7, b, 14.25);
+    for (var i = 0; i < 36; i += 1)                 // the focus ring
+        cylF(context, p + "c" + ("k" ~ i), 19.3 * cos(i * 10 * degree), 19.3 * sin(i * 10 * degree), f0 + 2.6, f0 + 5.2, 0.7);
+    finish(context, p);
+    shop(context, B(p), "FN-382", "Ready-made eyepiece, tube with its focus ring", C_CHIP, 12);
+    p = id + "lens";
+    cylF(context, p + "a" + "l", 0, 0, f0 + 0.8, b - 1.1, 14.2);
+    shop(context, B(p), "FN-382", "Ready-made eyepiece, lens", C_GLASS, 9);
+
+    p = id + "base";
+    cylF(context, p + "a" + "flange", 0, 0, b - 1, b, R);
+    for (var i = 0; i < 3; i += 1)
+        cylF(context, p + "a" + ("foot" ~ i), READY.foot[i][0], READY.foot[i][1], b - 0.1, f0 + READY.feet, 1.75);
+    const screws = [[-12.7, 7.8], [-12.7, -4.2], [13.0, 0]];
+    for (var i = 0; i < 3; i += 1)
+    {
+        cylF(context, p + "a" + ("post" ~ i), screws[i][0], screws[i][1], b - 0.1, f0 + READY.plate[0], 1.6);
+        cylF(context, p + "a" + ("head" ~ i), screws[i][0], screws[i][1], f0 + READY.plate[1] - 0.1, f0 + READY.plate[1] + 1, 1.6);
+    }
+    rbox(context, p + "a" + "plate", -14.6, 14.6, f0 + READY.plate[0], f0 + READY.plate[1], -12.5, 12.5, 2.9, "f");
+    join(context, p + "j0", B(p + "a"));
+    cylF(context, p + "c" + "hole", 0, 0, b - 2, b + 1, 14.2);
+    for (var i = 0; i < 3; i += 1)
+        cylF(context, p + "c" + ("drill" ~ i), READY.foot[i][0], READY.foot[i][1], f0 + READY.feet - 4, f0 + READY.feet + 1, 0.725);
+    block(context, p + "c" + "screen", -11.3, 11.3, b - 2, f0 + READY.plate[1] + 1, -12.45, 12.45);         // through which the fins show
+    finish(context, p);
+    shop(context, B(p), "FN-382", "Ready-made eyepiece, base with its three feet", C_LENS, 4);
+    p = id + "sink";
+    block(context, p + "a" + "p", -11.2, 11.2, f0 + READY.plate[1] - 1.2, f0 + READY.plate[1], -12.44, 12.44);
+    for (var i = 0; i < 9; i += 1)
+        block(context, p + "a" + ("f" ~ i), (i - 4) * 2.55 - 0.55, (i - 4) * 2.55 + 0.55, f0 + READY.plate[1] - 0.1, f0 + READY.fins, -12.44, 12.44);
+    finish(context, p);
+    shop(context, B(p), "FN-382", "Ready-made eyepiece, the fins behind its screen", C_AL2, 5);
+}
+
 annotation { "Feature Type Name" : "Display pod" }
 export const displayPod = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
         annotation { "Name" : "Show" }
         definition.draw is PodDraw;
+        annotation { "Name" : "Ready-made eyepiece" }
+        definition.ready is boolean;
     }
     {
+        const ready = definition.ready;             // the pod for the eyepiece that can be bought: another body, FN-145, and all behind its wall the same (D-152)
         const er = V(context, "eye_relief");        // flat face of the lens
+        const gl = er - 1.31;                       // front of the cover glass: 0.7 mm of it, 0.25 of gel, 0.36 of films on the lens
         const scr = V(context, "disp_plane");       // emitting plane of the screen
         const pf = scr - 0.75;                      // front glass of the panel
         const seat = pf + 1.58;                     // back of the panel = eye-side face of the carrier
@@ -554,27 +607,31 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
         const p1 = [V(context, "pin1_f"), V(context, "pin1_z")];
         const p2 = [V(context, "pin2_f"), V(context, "pin2_z")];
         const e2 = rimAt(LENS[2]);                  // where the front pair sits in the cell
-        const e3 = rimAt(LENS[3]);                  // where the field lens sits
-        const n0 = e2 + 0.7;                        // end of the cell's grip
-        const ef = er - 2.0;                        // the cell's front, with the ring that holds the front pair
-        // rear end of the body, where the cell's grip stops. With the cover glass in front, -4 dioptres stand 0.68 mm forward and +2 0.70 back;
-        // 0.94 forward the field lens would touch the screen
-        const c0 = n0 + 0.75;
+        const e3 = rimAt(LENS[4]);                  // where the field lens sits; between the two lie the rear films (LENS[3])
+        const n0 = 28.69;                           // end of the cell's grip
+        const ef = gl - 1.05;                       // the cell's front, with the ring that holds the glass and the front pair
+        const cu = 10.0;                            // the eyecup's rim
+        // rear end of the body, where the cell's grip stops. -4 dioptres stand 0.71 mm forward and +2 0.66 back (optics/ring.py); 1.07 forward the field lens would touch the screen
+        const c0 = n0 + 0.85;
         const t1 = 33.1;                            // the focus thread ends here in the body, in a groove of its own
         const g1 = t1 + 1.4;                        // the groove's end, where the bore for the cell's O-ring begins
         const ce = 37.5;                            // forward end of the cell in the middle of its way, near -1 dioptre; the ring behind the field lens ends at re
-        const re = 37.0;
+        const re = rimAt(LENS[5]) + 0.87;
         const be = 38.5;                            // the bore ends here: at -4 dioptres the cell comes within 0.3 mm of it
-        // A nylon line lies in that groove and stops the cell 0.15 mm behind +2 dioptres, before its O-ring leaves the bore (D-122). It bridges the step between the thread's
+        // A nylon line lies in that groove and stops the cell 0.2 mm behind +2 dioptres, before its O-ring leaves the bore (D-122). It bridges the step between the thread's
         // edge, 18.1 from the axis, and the cell's land, 17.62
         const LINE = 0.64;                          // half its thickness
         const lr = 18.52;                           // the groove's floor, which it lies against
+        // the ready-made one: its flange stands on the same collar's end, sunk 0.6 mm and sealed with silicone, and two screws pull on two of its feet from behind the wall. The third can't be
+        // reached. Nothing may hold its tube, which may turn
+        const rw = 37.2;                            // the wall in its pod, thicker for the screws: the ends of the fins stand in its window
+        const rh = 38.4;                            // the seat of their heads, and a step in that window
         const s0 = 32.4;                            // the cell's thread ends here
         const s1 = 35.13;                           // and its land begins here, which comes to the line
 
-        // ---- FN-101 pod body
+        // ---- FN-101 pod body, FN-145 for the ready-made eyepiece
         var p = id + "body";
-        cylF(context, p + "a" + "collar", 0, 0, c0, g1 + 0.6, 19.6);
+        cylF(context, p + "a" + "collar", 0, 0, ready ? c0 - 0.6 : c0, g1 + 0.6, 19.6);
         cylF(context, p + "a" + "collar2", 0, 0, g1, be + 0.6, 18.8);
         rbox(context, p + "a" + "box", -POD[0], POD[0], seat - 3.55, cv, PODFLOOR, POD[2], 3, "f");
         breakEdges(context, p + "a" + "boxb", B(p + "a" + "box"), "f", seat - 3.55, 2.2);               // as far as the threads behind it allow
@@ -585,13 +642,32 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
         podEars(context, p + "a", cv - 5, cv);
         join(context, p + "j0", B(p + "a"));
         pocketCorners(context, p + "eb", B(p + "a"), "f", cv - 5, cv, 1.5);
-        cylF(context, p + "c" + "bore", 0, 0, c0 - 1, t1 + 0.1, 18.1);                  // M37 x 0.75 - 6H, minor diameter
-        cylF(context, p + "c" + "line", 0, 0, t1, g1, lr);                              // free groove behind the thread, and the place of the line
-        block(context, p + "c" + "slot", -5, 5, t1, g1, -21, -17.6);                    // through which it is pushed in, from below, 15 degrees up
-        cylF(context, p + "c" + "seal", 0, 0, g1 - 0.1, be, 17.65);                     // the cell's O-ring runs in here
-        fCone(context, p + "c" + "lead", { "bottomCenter" : P(0, g1 - 0.01, 0), "topCenter" : P(0, g1 + 0.45, 0), "bottomRadius" : 18.1 * mm, "topRadius" : 17.65 * mm });     // over this edge
-        rbox(context, p + "c" + "window", -12.5, 12.5, be - 0.1, seat + 0.1, -12.0, 13.0, 1.5, "f");        // for the screen
-        rbox(context, p + "c" + "fold", -11.4, 11.4, be - 0.1, seat + 1, 9.0, 14.15, 1.5, "f");             // for the first fold of its tail
+        if (!ready)
+        {
+            cylF(context, p + "c" + "bore", 0, 0, c0 - 1, t1 + 0.1, 18.1);              // M37 x 0.75 - 6H, minor diameter
+            cylF(context, p + "c" + "line", 0, 0, t1, g1, lr);                          // free groove behind the thread, and the place of the line
+            block(context, p + "c" + "slot", -5, 5, t1, g1, -21, -17.6);                // through which it is pushed in, from below, 15 degrees up
+            cylF(context, p + "c" + "seal", 0, 0, g1 - 0.1, be, 17.65);                 // the cell's O-ring runs in here
+            fCone(context, p + "c" + "lead", { "bottomCenter" : P(0, g1 - 0.01, 0), "topCenter" : P(0, g1 + 0.45, 0), "bottomRadius" : 18.1 * mm, "topRadius" : 17.65 * mm });     // over this edge
+            rbox(context, p + "c" + "window", -12.5, 12.5, be - 0.1, seat + 0.1, -12.0, 13.0, 1.5, "f");    // for the screen
+            rbox(context, p + "c" + "fold", -11.4, 11.4, be - 0.1, seat + 1, 9.0, 14.15, 1.5, "f");         // for the first fold of its tail
+        }
+        else
+        {
+            cylF(context, p + "c" + "seat", 0, 0, c0 - 2, c0, READY.wide + 0.075);      // the flange's seat
+            cylF(context, p + "c" + "bore", 0, 0, c0 - 0.1, g1 + 0.6, 18.1);
+            for (var i = 0; i < 4; i += 1)          // the corners of its plate pass here
+                cylF(context, p + "c" + ("corner" ~ i), [1, 1, -1, -1][i] * 11.75, [1, -1, 1, -1][i] * 9.6, c0 - 0.1, g1 + 0.6, 3.2);
+            cylF(context, p + "c" + "bore2", 0, 0, g1 + 0.5, rw, 17.4);
+            rbox(context, p + "c" + "window", -11.9, 11.9, rw - 0.1, rh, -13.0, 13.0, 1.5, "f");            // for the fins
+            rbox(context, p + "c" + "window2", -10.8, 10.8, rh - 0.1, seat + 0.1, -13.0, 13.0, 1.5, "f");   // for the gel between them and the carrier
+            rbox(context, p + "c" + "fold", -11.4, 11.4, g1 + 0.5, seat + 1, 9.0, 14.5, 1.5, "f");          // for the tail
+            for (var i = 0; i < 2; i += 1)
+            {
+                cylF(context, p + "c" + ("sh" ~ i), READY.foot[i][0], READY.foot[i][1], rw - 1, rh + 0.1, 1.0);
+                cylF(context, p + "c" + ("sk" ~ i), READY.foot[i][0], READY.foot[i][1], rh, seat + 1, 2.1);
+            }
+        }
         rbox(context, p + "c" + "cav", PODMOUTH[0], PODMOUTH[1], seat, cv + 1, PODFLOOR + 1.05, PODMOUTH[3], PODMOUTH[4], "f");
         ebox(context, p + "c" + "cav2", "f", PODMOUTH, 0, dr - 0.5, cv + 1);
         const apart = sqrt((p2[0] - p1[0]) ^ 2 + (p2[1] - p1[1]) ^ 2);
@@ -608,7 +684,10 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
         }
         finish(context, p);
         leadIn(context, p + "li", B(p + "a"), "f", PODMOUTH, cv);
-        label(context, B(p), "FN-101", "Pod body", C_AL, "Aluminium 6061-T6", AL);
+        if (ready)
+            label(context, B(p), "FN-145", "Pod body for the ready-made eyepiece", C_AL, "Aluminium 6061-T6", AL);
+        else
+            label(context, B(p), "FN-101", "Pod body", C_AL, "Aluminium 6061-T6", AL);
 
         // ---- FN-102 pod cover: its rim plugs into the body with an O-ring, and the pod cable leaves through it
         p = id + "cover";
@@ -638,58 +717,70 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
         finish(context, p);
         label(context, B(p), "FN-102", "Pod cover", C_AL2, "Aluminium 6061-T6", AL);
 
-        // ---- FN-103 lens cell: holds the three lenses and screws in the pod for focus, 0.23 mm per dioptre. The thread is on the wet side,
-        // an O-ring behind it
-        p = id + "cell";
-        cylF(context, p + "a" + "grip", 0, 0, ef + 0.3, n0, 20.2);
-        fCone(context, p + "a" + "edge", { "bottomCenter" : P(0, ef, 0), "topCenter" : P(0, ef + 0.3, 0), "bottomRadius" : 19.9 * mm, "topRadius" : 20.2 * mm });      // beside the nose
-        turned(context, p + "a" + "t", 0, 0, [[n0 - 0.1, n0 + 0.75, 17.95],         // free groove, for the tool that cuts the thread
-                [n0 + 0.7, s0, 18.45],                                              // M37 x 0.75 - 6g
-                [s0 - 0.1, s1 + 0.1, 17.1],                                         // here the line lies
-                [s1, 35.55, 17.65 - PLAY], [35.45, 37.0, 17.65 - GLAND], [36.95, ce, 17.65 - PLAY]]);        // the O-ring's groove: at the stop the ring is still in its bore
-        cylF(context, p + "c" + "front", 0, 0, ef - 1, er - 0.7, 19.23);            // M39 x 0.5 - 6H for the ring, minor diameter
-        cylF(context, p + "c" + "free", 0, 0, er - 0.75, er - 0.05, 19.6);          // and the free groove behind it, which the silicone round the glass fills
-        cylF(context, p + "c" + "pair", 0, 0, er - 1, e2, 18.95);
-        fCone(context, p + "c" + "cone", { "bottomCenter" : P(0, e2 - 0.01, 0), "topCenter" : P(0, e3 + 0.01, 0), "bottomRadius" : 17.65 * mm, "topRadius" : 15.5 * mm });
-        cylF(context, p + "c" + "field", 0, 0, e3, ce + 1, 16.15);
-        for (var i = 0; i < 30; i += 1)
-            cylF(context, p + "c" + ("k" ~ i), 20.75 * cos(i * 12 * degree), 20.75 * sin(i * 12 * degree), er + 5.5, e2 + 1, 1.0);
-        finish(context, p);
-        label(context, B(p), "FN-103", "Lens cell", C_AL2, "Aluminium 6061-T6", AL);
-
-        // ---- FN-104 pancake lens, from mechanical/optics/designs/pancake-20.json
-        const specs = [["Lens 1, with the polariser film on its flat face", 0, 1, 18.9, "COP", 1.01], ["Lens 2, half mirror on the cemented face", 1, 2, 18.9, "Polycarbonate", 1.20],
-                ["Lens 3, field lens", 3, 4, 16.1, "COP", 1.01]];
-        for (var i = 0; i < 3; i += 1)
+        if (!ready)
         {
-            p = id + ("lens" ~ i);
-            element(context, p, LENS[specs[i][1]], LENS[specs[i][2]], specs[i][3]);
-            label(context, B(p), "FN-104", specs[i][0], C_GLASS, specs[i][4], specs[i][5]);
+            // ---- FN-103 lens cell: holds the three lenses and screws in the pod for focus, 0.23 mm per dioptre. The thread is on the wet side,
+            // an O-ring behind it
+            p = id + "cell";
+            cylF(context, p + "a" + "grip", 0, 0, ef + 0.3, n0, 20.2);
+            fCone(context, p + "a" + "edge", { "bottomCenter" : P(0, ef, 0), "topCenter" : P(0, ef + 0.3, 0), "bottomRadius" : 19.9 * mm, "topRadius" : 20.2 * mm });      // beside the nose
+            turned(context, p + "a" + "t", 0, 0, [[n0 - 0.1, n0 + 0.75, 17.95],         // free groove, for the tool that cuts the thread
+                    [n0 + 0.7, s0, 18.45],                                              // M37 x 0.75 - 6g
+                    [s0 - 0.1, s1 + 0.1, 17.1],                                         // here the line lies
+                    [s1, 35.55, 17.65 - PLAY], [35.45, 37.0, 17.65 - GLAND], [36.95, ce, 17.65 - PLAY]]);        // the O-ring's groove: at the stop the ring is still in its bore
+            cylF(context, p + "c" + "front", 0, 0, ef - 1, ef + 1.3, 19.23);            // M39 x 0.5 - 6H for the ring, minor diameter
+            cylF(context, p + "c" + "free", 0, 0, ef + 1.25, er - 0.05, 19.6);           // and the free groove behind it, which the silicone round the glass fills
+            cylF(context, p + "c" + "pair", 0, 0, er - 1, e2, 18.95);
+            fCone(context, p + "c" + "cone", { "bottomCenter" : P(0, e2 - 0.01, 0), "topCenter" : P(0, e3 + 0.01, 0), "bottomRadius" : 17.65 * mm, "topRadius" : 15.7 * mm });      // the picture's edge passes 0.25 mm inside it
+            cylF(context, p + "c" + "field", 0, 0, e3, ce + 1, 16.35);
+            for (var i = 0; i < 30; i += 1)
+                cylF(context, p + "c" + ("k" ~ i), 20.75 * cos(i * 12 * degree), 20.75 * sin(i * 12 * degree), n0 - 3.2, n0 + 0.3, 1.0);
+            finish(context, p);
+            label(context, B(p), "FN-103", "Lens cell", C_AL2, "Aluminium 6061-T6", AL);
+
+            // ---- FN-104 pancake lens, from mechanical/optics/designs/pancake-21.json
+            const specs = [["Lens 1, half mirror on the cemented face", 0, 1, 18.9, "COP", 1.01], ["Lens 2, behind the half mirror", 1, 2, 18.9, "COP", 1.01],
+                    ["Lens 3, field lens", 4, 5, 16.3, "COP", 1.01]];
+            for (var i = 0; i < 3; i += 1)
+            {
+                p = id + ("lens" ~ i);
+                element(context, p, LENS[specs[i][1]], LENS[specs[i][2]], specs[i][3]);
+                label(context, B(p), "FN-104", specs[i][0], C_GLASS, specs[i][4], specs[i][5]);
+            }
+
+            // the two stacks of films that fold the light: polarisers and quarter-wave films on the flat faces of the front pair (optics/README.md)
+            const films = [["Front films: polariser, reflecting polariser, quarter-wave film", er - 0.36, er - 0.005, 18.4], ["Rear films: polariser between two quarter-wave films", e2 + 0.005, LENS[3][0], 17.45]];
+            for (var i = 0; i < 2; i += 1)
+            {
+                p = id + ("films" ~ i);
+                cylF(context, p + "a" + "f", 0, 0, films[i][1], films[i][2], films[i][3]);
+                label(context, B(p), "FN-104", films[i][0], C_GLASS, "Polarising film", 1.25);
+            }
+
+            // the glass that the outside touches: laminated on the front films with a soft gel, and sealed in the cell with silicone, which doesn't reach
+            // the plastic lenses: they lie loose, because heat makes them grow more than the cell. The lens behind the glass carries the water's weight
+            p = id + "glass";
+            cylF(context, p + "a" + "g", 0, 0, gl, er - 0.37, 18.75);
+            label(context, B(p), "FN-104", "Cover glass 0.7 mm on optical gel", C_GLASS, "Strengthened glass", 2.4);
+
+            // ---- FN-142 ring in front of it, on 0.12 mm of silicone, and with silicone in its thread: that is the widest way for damp into the pod (D-135). In an aircraft's hold without
+            // pressure the air in the pod pushes the front pair outwards with 93 N.
+            // The lens's own rim lets no light through that this hole would stop
+            p = id + "front";
+            cylF(context, p + "a" + "r", 0, 0, ef, gl - 0.12, 19.5);
+            cylF(context, p + "c" + "b", 0, 0, ef - 1, er, 18.1);
+            for (var s in [1, -1])                      // for a spanner; the silicone that comes up in them shows that the bed is full
+                block(context, p + "c" + ("k" ~ s), s > 0 ? 17 : -18.7, s > 0 ? 18.7 : -17, ef - 1, er, -0.8, 0.8);
+            finish(context, p);
+            label(context, B(p), "FN-142", "Eyepiece front ring", C_AL2, "Aluminium 7075-T651", 2.81);
+
+            // ---- FN-107 retaining ring behind the field lens
+            p = id + "ring";
+            cylF(context, p + "a" + "r", 0, 0, rimAt(LENS[5]) + 0.02, re, 16.3);
+            cylF(context, p + "c" + "b", 0, 0, rimAt(LENS[5]) - 1, re + 1, 14.5);
+            finish(context, p);
+            label(context, B(p), "FN-107", "Field lens retaining ring", C_AL2, "Aluminium 6061-T6", AL);
         }
-
-        // the glass that the outside touches: laminated on the polariser film with a soft gel, and sealed in the cell with silicone, which doesn't reach
-        // the plastic lenses: they lie loose, because heat makes them grow more than the cell. The lens behind the glass carries the water's weight
-        p = id + "glass";
-        cylF(context, p + "a" + "g", 0, 0, er - 0.95, er - 0.01, 18.75);
-        label(context, B(p), "FN-104", "Cover glass 0.7 mm on optical gel", C_GLASS, "Strengthened glass", 2.4);
-
-        // ---- FN-142 ring in front of it, on 0.12 mm of silicone, and with silicone in its thread: that is the widest way for damp into the pod (D-135). In an aircraft's hold without
-        // pressure the air in the pod pushes the front pair outwards with 93 N.
-        // The lens's own rim lets no light through that this hole would stop
-        p = id + "front";
-        cylF(context, p + "a" + "r", 0, 0, ef, er - 1.07, 19.5);
-        cylF(context, p + "c" + "b", 0, 0, ef - 1, er, 18.1);
-        for (var s in [1, -1])                      // for a spanner; the silicone that comes up in them shows that the bed is full
-            block(context, p + "c" + ("k" ~ s), s > 0 ? 17 : -18.7, s > 0 ? 18.7 : -17, ef - 1, er, -0.8, 0.8);
-        finish(context, p);
-        label(context, B(p), "FN-142", "Eyepiece front ring", C_AL2, "Aluminium 7075-T651", 2.81);
-
-        // ---- FN-107 retaining ring behind the field lens
-        p = id + "ring";
-        cylF(context, p + "a" + "r", 0, 0, rimAt(LENS[4]) + 0.02, re, 16.1);
-        cylF(context, p + "c" + "b", 0, 0, rimAt(LENS[4]) - 1, re + 1, 14.5);
-        finish(context, p);
-        label(context, B(p), "FN-107", "Field lens retaining ring", C_AL2, "Aluminium 6061-T6", AL);
 
         // ---- FN-105 eyecup, turns with the cell. It narrows towards the eye: a straight one 9 mm shorter would still press on the side of the
         // nose (mechanical/helmet). At its rim the picture's light is 11.5 mm from the axis at most, with the eye 4 mm off it. Its sleeve is the ring that one turns to focus:
@@ -698,7 +789,7 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
         p = id + "cup";
         turned(context, p + "a" + "sleeve", 0, 0, [[ef - 0.1, n0 - 1.35, 20.95], [n0 - 1.4, c0 + 0.15, 20.45], [c0 + 0.1, c0 + 1.0, 20.0]]);
         cylF(context, p + "a" + "root", 0, 0, ef - 1.8, ef, 21.8);         // a hex key for the drag screw passes over it
-        fCone(context, p + "a" + "cup", { "bottomCenter" : P(0, er - 10, 0), "topCenter" : P(0, ef - 1.8, 0), "bottomRadius" : 17.5 * mm, "topRadius" : 21.8 * mm });
+        fCone(context, p + "a" + "cup", { "bottomCenter" : P(0, cu, 0), "topCenter" : P(0, ef - 1.8, 0), "bottomRadius" : 17.5 * mm, "topRadius" : 21.8 * mm });
         cylF(context, p + "c" + "s", 0, 0, ef - 0.05, n0 + 0.02, 20.0);
         cylF(context, p + "c" + "skirt", 0, 0, n0, c0 + 2, 19.2);
         fCone(context, p + "c" + "mouth", { "bottomCenter" : P(0, c0 + 0.59, 0), "topCenter" : P(0, c0 + 1.01, 0), "bottomRadius" : 19.19 * mm, "topRadius" : 19.61 * mm });
@@ -706,12 +797,12 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
             cylF(context, p + "c" + ("k" ~ i), 21.65 * cos((9 + i * 18) * degree), 21.65 * sin((9 + i * 18) * degree), ef + 0.6, n0 - 0.9, 1.1);
         cylF(context, p + "c" + "lip", 0, 0, ef - 1.2, er, 18.95);
         cylF(context, p + "c" + "r", 0, 0, ef - 1.81, ef - 0.8, 20.47);
-        fCone(context, p + "c" + "v", { "bottomCenter" : P(0, er - 11, 0), "topCenter" : P(0, ef - 1.8, 0), "bottomRadius" : 15.0 * mm, "topRadius" : 20.47 * mm });
+        fCone(context, p + "c" + "v", { "bottomCenter" : P(0, cu - 1, 0), "topCenter" : P(0, ef - 1.8, 0), "bottomRadius" : 15.0 * mm, "topRadius" : 20.47 * mm });
         finish(context, p);
         for (var i = 0; i < 10; i += 1)
-            cylF(context, p + "r" + ("k" ~ i), 20.45 * cos(i * 36 * degree), 20.45 * sin(i * 36 * degree), er + 5.6, n0 - 1.4, 0.6);
+            cylF(context, p + "r" + ("k" ~ i), 20.45 * cos(i * 36 * degree), 20.45 * sin(i * 36 * degree), n0 - 3.1, n0 - 1.4, 0.6);
         join(context, p + "rj", qUnion([B(p + "a"), B(p + "r")]));
-        opFillet(context, p + "soft", { "entities" : qCoincidesWithPlane(qOwnedByBody(B(p), EntityType.EDGE), plane(P(0, er - 10, 0), vector(0, 1, 0))), "radius" : 0.6 * mm });
+        opFillet(context, p + "soft", { "entities" : qCoincidesWithPlane(qOwnedByBody(B(p), EntityType.EDGE), plane(P(0, cu, 0), vector(0, 1, 0))), "radius" : 0.6 * mm });
         label(context, B(p), "FN-105", "Eyecup", C_SIL, "Silicone 50A", SIL);
 
         // ---- FN-106 display carrier: the panel lies on it, in heat paste, with its tail at the top, and the tail folds over the upper edge
@@ -730,20 +821,32 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
         if (definition.draw == PodDraw.MADE)
             return;
 
-        // ---- FN-302 screen and its tail. Outline from the seller's page. The screen stands on its head, so that its tail comes
-        // over board D's upper edge with the contacts towards the board; its scan direction turns the picture back
-        p = id + "panel";
-        block(context, p + "a" + "p", -10.545, 10.545, pf, seat, -10.5, 12.1);
-        shop(context, B(p), "FN-302", "Screen, 1.03 inch micro-OLED 2560 x 2560", C_CHIP, 2);
-        p = id + "active";
-        block(context, p + "a" + "p", -9.216, 9.216, pf - 0.04, pf - 0.005, -9.216, 9.216);
-        label(context, B(p), "FN-302", "Screen, lit area", [0.15, 0.55, 0.95, 1], "None", 0.01);
+        if (ready)
+            readyEyepiece(context, id + "ready", c0 - READY.base);
+        else
+        {
+            // ---- FN-302 screen and its tail. Outline from the seller's page. The screen stands on its head, so that its tail comes
+            // over board D's upper edge with the contacts towards the board; its scan direction turns the picture back
+            p = id + "panel";
+            block(context, p + "a" + "p", -10.545, 10.545, pf, seat, -10.5, 12.1);
+            shop(context, B(p), "FN-302", "Screen, 1.03 inch micro-OLED 2560 x 2560", C_CHIP, 2);
+            p = id + "active";
+            block(context, p + "a" + "p", -9.216, 9.216, pf - 0.04, pf - 0.005, -9.216, 9.216);
+            label(context, B(p), "FN-302", "Screen, lit area", [0.15, 0.55, 0.95, 1], "None", 0.01);
+        }
         p = id + "tail";
-        folded(context, p, -10.2, 10.2, [[seat - 0.8, 12.12, 13.1], [seat + 0.63, 13.1, -13.0, seat + 3.2], [seat + 4.6, -13.0, 9.4], [df + 0.35, 9.4, 4.45]], 0.12);
+        if (ready)                                  // it leaves upwards ahead of the wall, goes back over the carrier's upper edge, and folds as the other does, 3 mm shorter
+        {
+            const t0 = c0 - READY.base + READY.tail;
+            prism(context, p + "a" + "over", "x", bent([[t0, 12.6], [t0, 14.2], [seat + 0.63, 14.2], [seat + 0.63, 13.0]], 0.12, 0.9), -10.2, 10.2);
+            folded(context, p + "a" + "down", -10.2, 10.2, [[seat + 0.63, 13.1, -9.9, seat + 3.2], [seat + 4.6, -9.9, 9.4], [df + 0.35, 9.4, 4.45]], 0.12);
+        }
+        else
+            folded(context, p, -10.2, 10.2, [[seat - 0.8, 12.12, 13.1], [seat + 0.63, 13.1, -13.0, seat + 3.2], [seat + 4.6, -13.0, 9.4], [df + 0.35, 9.4, 4.45]], 0.12);
         for (var s in [1, -1])                      // narrower for its connector
             block(context, p + "c" + ("n" ~ s), s > 0 ? 8.2 : -11, s > 0 ? 11 : -8.2, dr, df + 2, 2, 12);
         finish(context, p);
-        label(context, B(p), "FN-302", "Screen tail", C_FLEX, "Polyimide flex", 1.9);
+        label(context, B(p), ready ? "FN-382" : "FN-302", "Screen tail", C_FLEX, "Polyimide flex", 1.9);
 
         // ---- FN-202 board D
         p = id + "bd";
@@ -794,10 +897,22 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
             shop(context, B(p), "FN-357", "Screw M1.6 x 3, countersunk, pod cover", C_STEEL, 0.06);
         }
         rimRing(context, id + "coring", "f", PODMOUTH, cv, -1, "FN-344", "O-ring 41 x 1, pod cover");
-        roundRing(context, id + "loring", "f", 0, 0, 35.65, 36.85, 16.97, 17.63, "FN-345", "O-ring 33 x 1, lens cell");
-        p = id + "line";                            // its ends meet in the slot, 3 mm apart
-        roundLine(context, p, (t1 + g1) / 2, lr - LINE - 0.02, LINE, 3);
-        shop(context, B(p), "FN-370", "Stop line of the eyepiece, nylon 1.28 mm", [0.95, 0.95, 0.92, 1], 0.15);
+        if (!ready)
+        {
+            roundRing(context, id + "loring", "f", 0, 0, 35.65, 36.85, 16.97, 17.63, "FN-345", "O-ring 33 x 1, lens cell");
+            p = id + "line";                        // its ends meet in the slot, 3 mm apart
+            roundLine(context, p, (t1 + g1) / 2, lr - LINE - 0.02, LINE, 3);
+            shop(context, B(p), "FN-370", "Stop line of the eyepiece, nylon 1.28 mm", [0.95, 0.95, 0.92, 1], 0.15);
+        }
+        else
+            for (var i = 0; i < 2; i += 1)
+            {
+                p = id + ("fscr" ~ i);
+                cylF(context, p + "a" + "h", READY.foot[i][0], READY.foot[i][1], rh, rh + 1.35, 1.9);
+                cylF(context, p + "a" + "s", READY.foot[i][0], READY.foot[i][1], rh - 8, rh + 0.01, 0.72);
+                finish(context, p);
+                shop(context, B(p), "FN-383", "Screw 1.8 x 8 that cuts its own thread, ready-made eyepiece", C_STEEL, 0.17);
+            }
         p = id + "drag";
         cylF(context, p + "a" + "s", 0, p1[1], p1[0] - 6.55, p1[0] - 3.55, 1.0);
         cylF(context, p + "c" + "hex", 0, p1[1], p1[0] - 7, p1[0] - 5.35, 0.65);
@@ -812,7 +927,7 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
 
         opMateConnector(context, id + "slide", { "owner" : B(id + "body"),
                     "coordSystem" : coordSystem(P(0, p2[0], p2[1]), vector(0, 1, 0), vector(1, 0, 0)) });
-    }, { draw : PodDraw.ALL });
+    }, { draw : PodDraw.ALL, ready : false });
 
 // ================================================================ camera module, on its own axis
 // The low-light lens as its maker draws it, both kinds alike: [radius, how far ahead of the picture that it makes] of its rear end, its thread, the cone from there to its head, the head

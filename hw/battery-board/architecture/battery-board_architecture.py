@@ -27,7 +27,7 @@ def build():
     d.region(66, 4, 248, 84, 'CHARGER AND OUTPUT')
     u1 = d.block('U1', 126, 22, 66, 'Boost charger', ['U1 BQ25886: 8.4 V, 1.5 A for the cells.', 'No firmware: resistors set it.',
                                                         'JP1 bridged: 8.2 V, longer life'], h=52)
-    u3 = d.block('U3', 232, 22, 58, 'Output switch', ['U3 TPS259571: 2.24 A at most,', 'starts slowly, off under 5.3 V'], h=28)
+    u3 = d.block('U3', 232, 22, 58, 'Output switch', ['U3 TPS259571: 2.24 A at most,', 'starts slowly, off under 4.7 V'], h=28)
     d.line('power', [j1.pin('r', 42, 'VBUS'), u1.L(42)])
     u4 = d.pill('U4', 92, 54, 'U4')
     d.line('usb', [j1.pin('r', 54, 'D+, D-'), u4.L()], arrow='none')

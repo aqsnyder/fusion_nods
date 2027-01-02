@@ -771,6 +771,7 @@ static int stuck() {
       w.run(0.3);
       expect(w.screen[0].level == level + (k ? 1 : -1), "and with the other one %s", k ? "brighter" : "darker");
     } else {
+      with(2, 0.15);                                    // on from the heat alone, in which no light goes on (D-151)
       with(2, 1.2);
       expect(w.pin[ILLUM_ARM] && w.lamp_watts() > 0, "the rear key held: infrared light on");
       with(2, 1.2);
@@ -1149,6 +1150,98 @@ static int faults() {
   return w.finish();
 }
 
+// What nobody looks at sleeps, so that the battery lasts longer: the cameras with the heat alone in the picture or flipped up, the thermal core without any heat
+static int saves() {
+  Goggle w;
+  w.light[0] = w.light[1] = 8;
+  w.begin();
+  w.run(5);
+  auto send = [&] { return w.camera[0].sends() + w.camera[1].sends(); };
+  auto rear = [&] { w.press(2, 0.15); w.run(0.1); };
+  double all = w.battery.watts, s;
+  int minutes = battery.minutes;
+  w.press(2, 1.2);                                      // with the infrared light
+  w.run(1);
+  expect(w.lamp_watts() > 0, "infrared light on");
+  for (int i = 0; i < 3; i++) rear();
+  expect(w.text(170) == "THERMAL" && w.lamp_watts() == 0, "the heat alone: the infrared light goes off at once, for nobody sees by it [%s]", w.line().c_str());
+  s = w.until([&] { return !send(); }, 10);
+  expect(s > 4 && s < 6, "the cameras sleep %.1f s later", s);
+  w.run(10);
+  expect(w.core.alive() && w.drawing(0) && w.drawing(1) && w.text(312).empty(), "the heat goes on, and nothing is said to be out [%s]", w.line().c_str());
+  number("without_cameras_w", all - w.battery.watts);
+  expect(all - w.battery.watts > 1.4, "%.1f W instead of %.1f", w.battery.watts, all);
+  w.run(8);
+  expect(battery.minutes > 1.15 * minutes, "and the hours say so: %d minutes instead of %d", battery.minutes, minutes);
+  w.press(2, 0.15);
+  s = w.until([&] { return w.both(); }, 3);
+  number("scene_back_s", s);
+  expect(s >= 0 && s < 0.35, "one press further: the cameras' pictures are back after %.2f s [%s]", s, w.line().c_str());
+  w.run(1);
+  expect(w.lamp_watts() > 0 && w.text(170) == "NO HEAT", "and the infrared light with them [%s]", w.line().c_str());
+  w.press(2, 1.2);
+  w.run(50);
+  expect(w.core.power, "no heat for 50 s: the thermal core still waits");
+  s = w.until([&] { return !w.core.power; }, 20) + 52;
+  expect(s > 58 && s < 66, "it is off after %.0f s", s);
+  w.run(15);
+  number("without_core_w", all - w.battery.watts);
+  expect(w.both() && w.text(312).empty() && all - w.battery.watts > 1.2, "the picture goes on with %.1f W, and nothing is said to be out [%s]", w.battery.watts, w.line().c_str());
+  w.press(1, 0.15);                                     // aim mode wants its outline
+  w.run(1);
+  expect(w.both() && w.text(170) == "AIM" && w.text(312) == "HEAT WAKES", "aim mode: the scene stays, and the line says that the heat comes [%s]", w.line().c_str());
+  s = w.until([&] { return w.core.alive(); }, 10) + 1;
+  number("heat_back_s", s);
+  expect(s < 4.5, "it is there after %.1f s", s);
+  w.run(4);
+  w.heat_off();
+  w.run(2);
+  expect(w.core.sync_mode == 2 && w.core.flat_mode == 0 && w.heat_off() < Goggle::SPARE && w.text(312).empty(), "it has been told everything again, and its pictures come when they are due [%s]", w.line().c_str());
+  w.press(1, 0.15);
+  s = w.until([&] { return !w.pin[CORE_EN]; }, 70);
+  expect(s > 55, "out of aim mode: off again after %.0f s", s);
+  w.press(2, 0.15);                                     // just when it goes off
+  s = w.until([&] { return w.core.alive(); }, 10);
+  expect(s >= 0 && s < 5, "and heat is wanted that very moment: there after %.1f s", s);
+  w.run(3);
+  expect(w.text(170) == "HEAT" && w.text(312).empty(), "[%s]", w.line().c_str());
+  w.head.flip(w.t, 130, 0.5);
+  s = w.until([&] { return !send(); }, 10);
+  expect(s > 4 && s < 7 && w.core.power, "flipped up: the cameras sleep after %.1f s, the thermal core doesn't", s);
+  w.run(5);
+  w.head.flip(w.t, 0, 0.4);
+  s = w.until([&] { return w.both(); }, 3);
+  number("down_again_s", s);
+  expect(s >= 0 && s < 0.8, "flipped down in 0.4 s: everything is there %.2f s after it began", s);
+  w.run(2);
+  for (int i = 0; i < 3; i++) rear();
+  w.until([&] { return !send(); }, 10);
+  w.light[0] = w.light[1] = 4000;                       // somebody switches the lights on, and nobody measures that
+  w.run(5);
+  w.press(1, 0.15);
+  s = w.until([&] { return w.both() && !light_is_night(); }, 5);
+  expect(s >= 0 && s < 1.5, "the cameras sleep through the change to daylight: the right picture after %.2f s", s);
+  w.press(1, 0.15);
+  w.run(0.5);
+  w.light[0] = w.light[1] = 8;
+  w.socket = 5;                                         // a computer wants to speak with the thermal core
+  rear();
+  w.run(75);
+  expect(w.text(170) == "NO HEAT" && w.core.power && w.pin[USB_SEL], "with a computer at the socket the thermal core stays awake [%s]", w.line().c_str());
+  w.socket = 0;
+  s = w.until([&] { return !w.core.power; }, 5);
+  expect(s >= 0, "and sleeps when that is gone: after %.1f s", s);
+  w.press(3, 1.2);
+  s = w.until([&] { return !w.pin[PWR_EN]; }, 5);
+  expect(s >= 0, "switched off meanwhile: off in order after %.2f s", s);
+  w.run(2);
+  w.press(3, 1.2);
+  s = w.until([&] { return w.both(); }, 5);
+  w.run(8);
+  expect(s >= 0 && w.core.alive() && w.text(170) == "NO HEAT" && w.text(312).empty(), "on again after %.2f s, and the thermal core starts with it, though no heat is shown [%s]", s, w.line().c_str());
+  return w.finish();
+}
+
 // Does the sign tell the truth about the hours left, at once and calmly? Then the warning, and the end
 static int battery_runs_out() {
   Goggle w;
@@ -1191,7 +1284,7 @@ static int battery_runs_out() {
   for (int i = 0; i < 40; i++) { w.run(0.1); (w.sign()[0] == '#' ? on : off)++; }
   expect(on > 12 && off > 12, "its sign blinks");
   w.battery.last(8 * 60, w.battery.watts);
-  w.press(2, 1.2);                                      // the flood light now would leave no more than 5.7 V
+  w.press(2, 1.2);                                      // the flood light now would leave no more than 5.3 V
   w.run(10);
   expect(w.both() && w.lamp_watts() < 1, "8 minutes before the end the flood light gets no more than %.1f W, and the goggle goes on with %.2f V", w.lamp_watts(), w.battery.volts());
   w.press(2, 1.2);
@@ -1199,7 +1292,7 @@ static int battery_runs_out() {
   w.battery.last(60, w.battery.watts);
   double least = 9;
   s = w.until([&] { return least = std::min(least, w.battery.volts()), !w.pin[PWR_EN]; }, 400);
-  expect(s > 0 && least > 5.7, "switched off in order after another %.0f s, at %.2f V", s, least);
+  expect(s > 0 && least > 5.3, "switched off in order after another %.0f s, at %.2f V", s, least);
   number("empty_volts", least);
   w.run(2);
   expect(!keep.on, "and it stays off");
@@ -1556,7 +1649,7 @@ static int lamps() {
     if (w.both()) dimmest = std::min(dimmest, w.lamp_watts());
   }
   expect(amperes < Battery::LIMIT && dimmest > 1.8 && dimmest < 3.5, "battery nearly empty: no more than %.2f A, for which the lights are dimmed to %.1f W", amperes, dimmest);
-  for (double left = 0.215; left > 0.158; left -= 0.005) {
+  for (double left = 0.215; left > 0 && w.both() && w.lamp_watts() > 0.2; left -= 0.004) {
     w.battery.left = left;
     w.run(1);
   }
@@ -1685,12 +1778,18 @@ static int chance() {
   w.fast = seed % 2 ? Goggle::SLOWEST : Goggle::FASTEST;
   w.light[0] = w.light[1] = 8;
   w.begin();
-  int lost = 0, seen_off = 0, stuck = 0;
+  int lost = 0, seen_off = 0, stuck = 0, dozed[2] = {0, 0};
   double worst = 0;
   double shines = 0, shone = 0;
   w.each_ms = [&] { shone = std::max(shone, shines = w.lamp_watts() > 0 && !w.drawing(0) && !w.drawing(1) ? shines + 1 : 0); };
   for (int storm = 0; storm < 40; storm++) {
     std::string what;
+    if (storm % 5 == 4) {                               // now and then what isn't shown sleeps when the storm comes (D-151)
+      bool heat = storm % 10 == 9;
+      keep.mode = heat ? MODE_NO_HEAT : MODE_ONLY_HEAT;
+      w.run(heat ? 62 : 6);
+      dozed[heat] += heat ? core_rests() : cameras_rests();
+    }
     for (int i = 0; i < 14; i++) {
       int e = roll(2);
       switch (roll(9)) {
@@ -1720,14 +1819,21 @@ static int chance() {
       w.run(0.3);
     }
     auto says = [&](const char *what) { return w.text(312) == what || w.text(312).substr(0, 4) == "NEAR"; };
-    double s = w.until([&] { return w.both() && w.core.alive() && w.sign().substr(0, 3) == "###" && says(sticks < 3 ? "KEY STUCK" : ""); }, 60);
+    // What isn't shown may sleep (D-151): with the heat alone both screens draw without the cameras, without heat the core may be off
+    auto there = [&] { return (menu_shows_scene() ? w.both() : w.drawing(0) && w.drawing(1)) && (w.core.alive() || !menu_shows_heat()); };
+    double s = w.until([&] { return there() && w.sign().substr(0, 3) == "###" && says(sticks < 3 ? "KEY STUCK" : ""); }, 60);
     worst = std::max(worst, s);
     if (s < 0) { lost++; printf("    storm %d:%s: it doesn't come back [%s]\n", storm, what.c_str(), w.line().c_str()); }
     for (bool &k : w.keys) k = false;
     w.run(0.3);
     if (menu_aims()) { w.press(1, 0.15); w.run(0.3); }
+    for (int i = 0; i < 2 && !(menu_shows_scene() && menu_shows_heat()); i++) {           // and both have to come back when somebody looks
+      w.press(2, 0.15);
+      w.run(0.3);
+      if (w.until([&] { return there() && w.sign().substr(0, 3) == "###" && w.text(312) != "HEAT WAKES"; }, 8) < 0) { lost++; printf("    storm %d:%s: what slept doesn't wake [%s]\n", storm, what.c_str(), w.line().c_str()); }
+    }
   }
-  expect(!lost, "after 40 storms of keys, flips, light and faults everything came back, %.1f s after the quiet at the latest; %d times it had been switched off, and %d times a key stayed down", worst + 3, seen_off, stuck);
+  expect(!lost, "after 40 storms of keys, flips, light and faults everything came back, %.1f s after the quiet at the latest; %d times it had been switched off, %d times a key stayed down. %d storms met sleeping cameras, %d a sleeping core", worst + 3, seen_off, stuck, dozed[0], dozed[1]);
   expect(shone < 1500, "the infrared lights shone for %.0f ms at most while both eyepieces were dark", shone);
   number("back_after_a_storm_s", worst + 3);
   number("core_pulled_up_s", w.pulled / SECOND);
@@ -1803,7 +1909,7 @@ static int same() {
 
 int main(int n, char **a) {
   static const std::map<std::string, int (*)()> tests = {{"frames", frames}, {"start", start}, {"night", night}, {"still", still}, {"shot", shot}, {"dusk", dusk}, {"step", step}, {"keys", keys}, {"stuck", stuck}, {"signs", signs}, {"stow", stow},
-    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"sun", sun}, {"reckons", reckons}, {"beside", beside}, {"pack", pack}, {"lamps", lamps}, {"volts", volts}, {"gyro", gyro}, {"chance", chance}, {"same", same}, {"update", update},
+    {"saves", saves}, {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"sun", sun}, {"reckons", reckons}, {"beside", beside}, {"pack", pack}, {"lamps", lamps}, {"volts", volts}, {"gyro", gyro}, {"chance", chance}, {"same", same}, {"update", update},
 #ifdef CHIP
     {"doze", doze}, {"paints", paints}, {"crash", crash}, {"bench", bench}, {"kit", kit},
 #else

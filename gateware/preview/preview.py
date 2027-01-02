@@ -170,7 +170,7 @@ class Goggle:
 
     def seen(self, x, lifted=0, view=(20, 36.0, 24.5)):
         """Through the eyepiece: points to a degree, and degrees to the side and up."""
-        return np.round(path.view(path.draw(self.where, self.corrected(x, lifted), self.nothing, "low-light", skip=self.unit.skip), *view)).astype(np.uint8)
+        return np.round(path.view(path.draw(self.where, self.corrected(x, lifted), self.nothing, "low-light", skip=self.unit.skip, blue=self.unit.blue), *view)).astype(np.uint8)
 
     @functools.lru_cache(2)
     def _strips(self, per_degree, wide, high, rows=20):

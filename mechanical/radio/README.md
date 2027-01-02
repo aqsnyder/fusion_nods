@@ -112,9 +112,9 @@ python3 spark.py --test    # the spark against its standard, the ring against a 
 | Button lid | C2 of board F | 0.59 mm | 2,910 V |
 | Rear cover | C64 of board B | 0.64 mm | 3,080 V |
 | Key plate | C1 of board F | 0.80 mm | 3,660 V |
-| Lens cell | The screen | 0.81 mm | 3,680 V |
 | Thermal window | The thermal core | 0.82 mm | 3,730 V |
-| The other rings, caps and nuts | | 1.3 mm and more | 5,340 V and more |
+| Lens cell | The screen | 0.85 mm | 3,840 V |
+| The other rings, caps and nuts | | 2.4 mm and more | 8,690 V and more |
 
 **Into the battery socket.** That is a study of kicad-spice, [with the board's own copper](../../hw/main-board/main-board.spice/a-spark-on-the-battery-socket/report.md).
 

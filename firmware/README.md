@@ -16,7 +16,8 @@ it, how an update goes in, and what came out of the simulation: [docs/firmware.m
 | Thermal core | FLIR's serial commands: outer sync, flat field, the table for its temperature. Its output format is set [once, with FLIR's own app](../docs/thermal.md#what-has-to-be-set-once), over the USB-C socket. That leads to the core while the goggle runs and 4.4 to 5.1 V stand there |
 | Wearer | Three buttons, the line with the signs, five ways to show heat, near setting, trim, brightness (D-84) |
 | Infrared lights | Current and pulses for each, dimmed by the thermistor beside the flood light, and on a nearly empty battery by what the pack can still give: its limiter's current (`battery_spare()`) and its voltage (`battery_slack()`) |
-| Battery | The pack's gauge over I2C, its voltage if the gauge is silent, warning at 30 minutes, orderly stop |
+| Battery | The pack's gauge over I2C, its voltage if the gauge is silent, warning at 30 minutes, orderly stop at 5.4 V (D-150) |
+| Sleep | What isn't shown sleeps (D-151): `saves()` in `app/goggle.c` decides, `cameras_rest()` and `core_rest()` do it. Whatever asks whether a part works takes a sleeping one for a good one |
 | Settings | Kept in two pages of the flash, written a few seconds after a change. A battery that is pulled in the middle costs only the last one |
 | Update | Of both chips, through the battery's socket: [below](#updates). On the open bench also over the debug pads or the USB-C socket |
 
@@ -69,7 +70,7 @@ The workflow `firmware` keeps a `goggle.zip` with the newest program for two wee
 | GND | Ground contact | |
 | GP4, GP5 | `SDA`, `SCL` | Straight through. Board A pulls both up to 3.3 V |
 
-On the bench the same four wires go to J1 of board A. The goggle takes whatever has 3.5 to 5.5 V there for the adapter: all that USB allows, less the diode. A pack doesn't switch itself on below 5.8 V.
+On the bench the same four wires go to J1 of board A. The goggle takes whatever has 3.5 to 5.5 V there for the adapter: all that USB allows, less the diode. Even an empty pack has about 6 V once the goggle is off.
 
 | In the flash from | Bytes | What | Written by |
 |---|---|---|---|
@@ -118,6 +119,9 @@ Each of the screen's eight steps of brightness there has to be at least twice as
 The simulation takes invented ones from `sim/stand_in/` (D-87).
 
 Which thermal core it is and which lens it has stands there too, `core` and `lens` under `[thermal]`. [`tools/bench.toml`](tools/bench.toml) says it for the bench, where a used Boson 320 stands in for the goggle's (D-102).
+
+Which eyepiece its wearer looks through says `kind` under `[eyepieces]`: `"custom"`, or `"ready-made"` for the [one that can be bought](../docs/display-optics.md#the-eyepiece-that-can-be-bought) (D-152), as on the bench. That one draws the picture 15 % smaller on the screen, so all of the FPGA's tables and
+the places of the signs hang on it.
 
 Which of the two lenses a goggle has says `lens` in `goggle.toml`, until photographs have measured them. How many rows its screens show, and how many empty ones follow, hangs on them (D-98). So in the screen's commands
 words may stand in place of those bytes, such as `"rows high"`: `calibration.py` puts the numbers in.

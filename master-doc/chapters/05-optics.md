@@ -11,20 +11,22 @@ own_numbers = ["400"]
 
 A screen an inch across has to fill 72 degrees of view from 20 mm away. A plain magnifier that does this is thick and heavy. A **pancake lens** folds the light: it crosses the lens, bounces off a half mirror, bounces off a polariser film, and crosses again. The mirror does most of the bending and adds no colour error, and the path fits into about two thirds of the depth.
 
-Four lenses were designed and traced in two independent programs, which agree to 0.0004 µm. The goggle uses the custom one, `pancake-20`.
+Five lenses were designed and traced in two independent programs, which agree to 0.0004 µm. The goggle uses the custom one, `pancake-21`, and its drawing for a lens maker is ready ([appendix F](#c-F)).
 
-- It is sharp to the pixel out to about 22 degrees either side and still usable at 36.
+- It is sharp to the pixel out to 20 degrees either side. Beside that it gets softer, where only the corner of the eye looks.
 - It leaves 20 mm of room, enough for eye protection.
-- It lets a tenth of the screen's light through: at the eye 180 cd/m2 at the brightest of eight steps, 1.4 at the darkest.
-- It can be made: out of 400 paper builds with ordinary machining, nine in ten stay at or under 1.0 pixel of blur at 20 degrees.
+- It lets 8.5 % of the screen's light through: at the eye 150 cd/m2 at the brightest of eight steps, 1.2 at the darkest.
+- It can be made: out of 400 paper builds with ordinary machining, nine in ten stay under 1.2 pixels of blur at 20 degrees.
 
-**It is expensive to start with.** By one lens house's rule of thumb a first pair costs $10,000 to $18,000. So the goggle starts with ready-made screens that have a pancake lens on them, at $569 to $595 each. They show 90 degrees but want the eye at 12 mm, which leaves no room for glasses.
+**It is expensive to start with.** By one lens house's rule of thumb a first pair costs $10,000 to $18,000. So the goggle starts with an eyepiece that can be bought, at $569 to $595 for each eye. It is softer than an image tube, and it leaves no room for glasses: what one gains and loses stands three pages on.
 
 </div>
 <div>
 
 {{ fig("docs/assets/img/optics-layout.png", "Three eyepieces at one scale, with rays from the eye to the screen. Right: the one chosen.", 5.6) }}
-{{ page_table("docs/display-optics.md", "Eyepiece: ray-trace results (2026-12-22)", cls="tight") }}
+{{ page_table("docs/display-optics.md", "Eyepiece: ray-trace results", cls="tight") }}
+
+The middle one is a stand-in, drawn after what the shops tell of theirs. Its size is right, its sharpness isn't: the real one is far softer, and three pages on you see by how much.
 
 </div>
 </div>
@@ -36,21 +38,92 @@ Four lenses were designed and traced in two independent programs, which agree to
 <div class="split">
 <div>
 
-{{ fig("docs/assets/img/optics-spots.png", "Where the rays from one point of the scene land. The grey square is one screen pixel; the number is the blur in pixels.", 4.7) }}
+{{ fig("docs/assets/img/optics-spots.png", "Where the rays from one point of the scene land. The grey square is one screen pixel; the number is the blur in pixels. The middle row is a stand-in: the lens on sale is far softer.", 4.7) }}
 
 </div>
 <div>
 
 {{ fig("docs/assets/img/optics-sharpness.png", "Blur against view angle. Left with the eye straight ahead, right with the eye turned to look at the point.", 4.7) }}
 
-The right-hand curves show a limit of every design here: when the eye turns more than about 18 degrees, its pupil leaves the sharp zone. Beyond that the wearer turns the head, as with any night vision goggle.
+The right-hand curves show a limit of every design here: when the eye turns more than about 20 degrees, its pupil leaves the sharp zone. Beyond that the wearer turns the head, as with any night vision goggle.
 
-Two things are not in the ray trace: ghost images of bright lamps, which every pancake lens has to some degree, and the flatness of its polariser film, which must be about 0.3 arcminutes.
+Not known is how bright and how blue the screen looks from the side. For the edge of the picture its light has to leave it at 41 degrees from straight ahead, and no maker says what is left there. The first screen on the bench will show it (Q-116).
 
 An eyepiece works backwards too. What the sun does to the screen behind it stands in [chapter 8](#c-08).
 
 </div>
 </div>
+
+<div class="new"></div>
+
+## Light that goes astray
+
+{{ fig("docs/assets/img/optics-ghosts.png", "Left: the right way of the light, and the wrong one that matters most. Middle and right: a night scene as the eye would see it, with the films as planned and without the second polariser. Calculated, not photographed.", height=2.9) }}
+
+<div class="split w57">
+<div>
+
+**A pancake lens sorts the light by its polarisation,** the direction in which it swings. On the right way the light passes the half mirror, comes back from the polariser film, comes back from the mirror, and then the film lets it through. The screen's own light swings in all directions. So half of it would pass the film at once and lie over the picture, blurred.
+
+**A second polariser between the screen and the mirror stops that.** The lens that stood in the model up to version 0.15.4 had none: a fault that came to light when its drawing for a maker was begun (D-148). Two more came with it. The screen's own cover glass had been forgotten in the ray trace, and the focus ring stopped too early for very short-sighted eyes. The new lens has the same size and puts all three right.
+
+**All three lenses are of one plastic.** Stress in a lens turns the light too, and polycarbonate does so far more than this one.
+
+</div>
+<div>
+
+{{ page_table("mechanical/optics/README.md", "The films, and the light that goes astray", nth=1, head=["White beside black, calculated", ""], cls="tight") }}
+
+**What is left is a faint veil.** No film is perfect, and every face throws a little light back. A program follows each way that the light can take to the eye. A bright lamp leaves no second picture of itself. The face under the mirror has to be smoother than makers usually promise, and that is the first thing that two of them were asked, on 1 January 2027 (Q-117).
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## An eyepiece that can be bought
+
+{{ fig("docs/assets/img/optics-readymade.png", "Left: how much of the step between white and black is left in fine stripes. Right: a letter chart as the eye would see it through each. Calculated, for the ready-made eyepiece from its maker's data sheet. Its letters are an estimate.", height=3.05) }}
+
+<div class="two">
+<div>
+
+**The maker of our screen also sells it with a lens on it,** for a tenth of what the first pair of the custom lens would cost. So the goggle can begin with that one, and everything else be tried on a head: the boards, the calibration, the heat laid over the low light. The FPGA's tables and the calibration know both eyepieces, and both camera lenses fit either.
+
+**Its maker promises little contrast.** In the middle of the picture 29 % of the step between white and black are left in fine stripes. An image tube keeps at least 61 %, the custom lens 93 % by calculation.
+
+</div>
+<div>
+
+**If all of that loss is plain blur, you read about 20/60 through it,** and 20/32 through the custom lens, where the screen's pixels are the limit. The thermal picture suffers least, because it is no finer than those stripes itself. Of the low light at night the finer half loses most of its contrast.
+
+**So it is the way to begin, and not where to end.** It wants the eye nearer, which leaves no room for glasses, and nobody promises that it bears rain or frost. A goggle that is no worse than an AN/PVS-31A needs the custom lens (D-152).
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## Two pods, one metal part apart
+
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/section-pods.svg", "Both pods cut open at the height of the eye, seen from above. The one metal part that differs is orange.", height=3.1) }}
+
+</div>
+<div>
+
+**Only the pod's body is another one,** FN-145 in place of FN-101. Cover, carrier, board D, cable, seals and eyecup are the same, so little is lost when the custom lens comes.
+
+**The pod holds this eyepiece by its flange alone.** By its drawing the tube in front of that may turn with the ring that focuses it. Silicone round the flange keeps rain out of the pod, but not the sea.
+
+**Nothing is cut yet.** The drawing leaves its sizes open by 0.3 mm and names no weight. So the first one is measured and looked through on a desk, with the driver board that its shops offer (Q-119).
+
+</div>
+</div>
+
+{{ page_table("docs/display-optics.md", "The eyepiece that can be bought", cls="tight") }}
 
 <div class="new"></div>
 

@@ -46,6 +46,7 @@ READ = HERE / "read.json"
 PROOF = ROOT / "docs/proof.md"
 STATES = "Drawn", "Calculated", "Simulated", "Falls short", "Open", "Rule"
 TITLES = {}           # headings by their place in the document
+PLATES = {}           # the shop drawings by the fingerprint of the plate that keeps their place in the print
 DPI = 230
 COVER = ("docs/assets/img/exploded/cover.png", "width: 8.3in; right: -0.3in; top: 0.5in")
 
@@ -288,17 +289,22 @@ class Tools:
         return self.table(["Item", "For", "Order", "Build", "Where", "Note"], rows, "tight")
 
     def drawings(self):
-        """The shop drawings as vector pictures, one to a page."""
+        """The shop drawings, each sheet on a page of its own. What is printed is a plate of one colour; put_in() lays the sheet over it."""
         names, out = {p["part"]: p["name"] for p in repo.goggle_parts()}, []
-        for pdf in sorted((ROOT / "mechanical/parts").glob("*.pdf")):
-            to = OUT / "img" / f"{pdf.stem}.svg"
-            if self.printing and (not to.exists() or to.stat().st_mtime < pdf.stat().st_mtime):
-                subprocess.run(["pdftocairo", "-svg", str(repo.path(str(pdf.relative_to(ROOT)))), str(to)], check=True)
-                to.write_text(re.sub(r' (?:d|x|y)="[^"]*"', lambda a: re.sub(r"-?\d+\.\d{3,}", lambda n: f"{float(n[0]):.2f}", a[0]), to.read_text(encoding="utf-8")), encoding="utf-8")
-                # to a hundredth of a millimetre instead of a millionth: a tenth less to send
+        sheets = [(pdf, n, of) for pdf in sorted((ROOT / "mechanical/parts").glob("*.pdf")) for of in [len(re.findall(rb"/Type\s*/Page(?![a-zA-Z])", pdf.read_bytes()))] for n in range(1, of + 1)]
+        for n, (pdf, sheet, of) in enumerate(sheets):
+            to = OUT / "img" / (f"{pdf.stem}-{sheet}.png" if of > 1 else f"{pdf.stem}.png")
+            if self.printing:
+                import pikepdf
+                with pikepdf.open(pdf) as p:
+                    size = tuple(round(float(s)) for s in p.pages[sheet - 1].mediabox[2:])
+                plate = Image.new("RGB", size, (n, 255 - n, 200))
+                plate.save(to, optimize=True)
+                PLATES[hashlib.sha256(plate.tobytes()).digest()] = pdf, sheet
             repo.path(str(pdf.relative_to(ROOT)))
             self.figures += 1
-            out.append(self.figure(f'<img src="img/{to.name}" alt="Drawing {pdf.stem}">', f"{pdf.stem}, {names[pdf.stem][0].lower()}{names[pdf.stem][1:]}", "page" if out else "page first"))
+            out.append(self.figure(f'<img src="img/{to.name}" alt="Drawing {pdf.stem}">', f"{pdf.stem}, {names[pdf.stem][0].lower()}{names[pdf.stem][1:]}" + f", sheet {sheet} of {of}" * (of > 1),
+                                   "page" if out else "page first"))
         return "".join(out)
 
     def board_drawings(self):
@@ -418,8 +424,26 @@ def unswell(w):
                                                                   NameObject("/Columns"): o["/Width"]})
 
 
+def put_in(p):
+    """Each shop drawing over its plate, as its own file holds it: Chromium would turn its letters into outlines, three times as heavy and not to be searched."""
+    import pikepdf
+    left = dict(PLATES)
+    for page in p.pages:
+        pictures = page.obj.Resources.get("/XObject", {})
+        for name, o in list(pictures.items()):
+            if o.get("/Subtype") == "/Image" and o.get("/Filter") == "/FlateDecode" and (held := left.pop(hashlib.sha256(o.read_bytes()).digest(), None)):
+                with pikepdf.open(held[0]) as drawing:
+                    sheet = drawing.pages[held[1] - 1]
+                    w, h = (float(s) for s in sheet.mediabox[2:])
+                    form = p.copy_foreign(sheet.as_form_xobject())
+                form["/Matrix"] = pikepdf.Array([1 / w, 0, 0, 1 / h, 0, 0])         # a picture's place is a square of 1 by 1
+                pictures[name] = form
+    if left:
+        sys.exit(f"Not in the print: {', '.join(f'{pdf.stem} sheet {sheet}' for pdf, sheet in left.values())}.")
+
+
 def finish(pdf, to, pages):
-    """Bookmarks of our own, because Chromium's repeat some headings, the title, and the pictures as small as they were."""
+    """Bookmarks of our own, because Chromium's repeat some headings, the title, the shop drawings, and the pictures as small as they were."""
     import pikepdf
     from pypdf import PdfReader, PdfWriter
     w = PdfWriter(clone_from=PdfReader(pdf))
@@ -432,7 +456,8 @@ def finish(pdf, to, pages):
                 w.add_outline_item(TITLES[f"c-{c.key}-{n}"], pages[f"c-{c.key}-{n}"] - 1, parent=top)
     w.add_metadata({"/Title": "Fusion NODs: master document", "/Author": "Aaron Snyder", "/Subject": f"Built from version {repo.version()['commit']}"})
     w.write(to)
-    with pikepdf.open(to, allow_overwriting_input=True) as p:       # thousands of small objects, packed together: a tenth less to send
+    with pikepdf.open(to, allow_overwriting_input=True) as p:
+        put_in(p)                                                   # then thousands of small objects, packed together: a tenth less to send
         p.save(to, object_stream_mode=pikepdf.ObjectStreamMode.generate)
 
 

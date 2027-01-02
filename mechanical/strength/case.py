@@ -43,8 +43,8 @@ CASE = {"name": "Nanuk T20", "inside": (274, 180, 229), "base": 184, "kg": 1.9} 
 SHEETS = (0, 25, 51, 76, 102, 127, 152, 178, 229)                                                # seven sheets of one inch in the base; two more, glued together, in the lid
 # Grams, and the centre of mass: x to the wearer's left, ahead of the eye, up. From strength.weight()
 WEIGHS = {BEFORE: {"goggle": (445.3, (1.6, 66.1, 4.6)), "pack": (419.0, (-2.9, -222.1, 44.3))},
-          NOW: {"goggle": (439.7, (1.8, 66.0, 4.6)), "pack": (437.5, (-2.9, -222.1, 44.2))}}
-PODS = 117                              # g of these are the two pods. Their carrier holds them to the rest
+          NOW: {"goggle": (438.2, (1.8, 66.1, 4.6)), "pack": (437.5, (-2.9, -222.1, 44.2))}}
+PODS = 115                              # g of these are the two pods. Their carrier holds them to the rest
 MOUNT = ("Mount bridge", "Dovetail", "Shoe screw", "Socket chamber", "Battery socket", "Battery plug", "Ring nut of the battery")                   # and these stand on the mount's foot
 SOFT = ("Lens flap", "Near lens", "Key")                                                         # the foam doesn't press on these
 PLUGS = ("Battery plug", "Battery cable")                                                        # and these are pulled out before the goggle goes in. The 3D file has them, which is a little worse

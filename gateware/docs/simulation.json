@@ -1,51 +1,51 @@
 {
  "about": "Results of gateware/sim/run.py",
- "design": "ab5ff2a02b2d74d3",
+ "design": "90d1cbfd7066b2fc",
  "made_with": {
   "left": {
-   "rows_most": 54,
-   "rows_mean": 44.8,
-   "memory_used": 0.627,
-   "screen_after_camera_us": 586.5
+   "rows_most": 83,
+   "rows_mean": 63.8,
+   "memory_used": 0.86,
+   "screen_after_camera_us": 546.2
   },
   "right": {
-   "rows_most": 51,
-   "rows_mean": 43.1,
-   "memory_used": 0.601,
-   "screen_after_camera_us": 499.2
+   "rows_most": 80,
+   "rows_mean": 62.2,
+   "memory_used": 0.845,
+   "screen_after_camera_us": 460.0
   },
   "registers": {
    "CTRL": 115,
    "FRAME": 2475000,
    "CAM_AT": 0,
-   "SCR_LEFT": 87099,
-   "SCR_RIGHT": 74137,
-   "HEAT_AT": 1322387,
+   "SCR_LEFT": 81107,
+   "SCR_RIGHT": 68311,
+   "HEAT_AT": 1322104,
    "CORE_320": 0,
    "CAM_ROW": 1100,
    "CAM_ROWS": 2160,
    "CAM_SKIP": 43,
    "LAMP_EVERY": 99000,
-   "SCR_ROW": 1471,
-   "SCR_SKIP": 72,
+   "SCR_ROW": 1484,
+   "SCR_SKIP": 64,
    "HOT": 64,
    "SMOOTH": 0,
    "GAIN": 256,
    "AGC_LO": 20023,
    "AGC_SHIFT": 0,
-   "REACH_RED": 1238,
-   "REACH_GREEN": 1230,
-   "REACH_BLUE": 1221,
+   "REACH_RED": 1216,
+   "REACH_GREEN": 1205,
+   "REACH_BLUE": 1191,
    "SIGN_LIGHT": 230,
    "SIGN_A": 17039360,
    "SIGN_B": 16271360,
-   "SIGN_A_LEFT": 369558526,
-   "SIGN_A_RIGHT": 369034244,
+   "SIGN_A_LEFT": 503907326,
+   "SIGN_A_RIGHT": 503383044,
    "SIGN_B_LEFT": 56624366,
    "SIGN_B_RIGHT": 56755443
   },
   "thermal_rows": 33,
-  "heat_due": 101386
+  "heat_due": 101103
  },
  "control_works": true,
  "rows_cut_out_as_they_should": true,
@@ -53,37 +53,37 @@
   "heat": {
    "left": {
     "mean": 0.009,
-    "rms": 0.432,
-    "99.9_percent_within": 1.38,
-    "most": 10.6,
+    "rms": 0.438,
+    "99.9_percent_within": 1.42,
+    "most": 21.1,
     "99.9_percent_of_the_heat_within": 1.42,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
-    "mean": 0.009,
-    "rms": 0.432,
-    "99.9_percent_within": 1.38,
-    "most": 6.1,
-    "99.9_percent_of_the_heat_within": 1.41,
+    "mean": 0.01,
+    "rms": 0.439,
+    "99.9_percent_within": 1.41,
+    "most": 26.6,
+    "99.9_percent_of_the_heat_within": 1.42,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
   },
   "highlight": {
    "left": {
-    "mean": -0.007,
-    "rms": 0.383,
-    "99.9_percent_within": 1.06,
-    "most": 11.4,
+    "mean": -0.008,
+    "rms": 0.389,
+    "99.9_percent_within": 1.12,
+    "most": 21.1,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
     "mean": -0.007,
-    "rms": 0.382,
-    "99.9_percent_within": 1.06,
-    "most": 10.0,
+    "rms": 0.388,
+    "99.9_percent_within": 1.12,
+    "most": 26.6,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
@@ -91,35 +91,35 @@
   "outline": {
    "left": {
     "mean": -0.008,
-    "rms": 0.479,
-    "99.9_percent_within": 1.05,
-    "most": 191.0,
+    "rms": 0.501,
+    "99.9_percent_within": 1.11,
+    "most": 193.1,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
     "mean": -0.008,
-    "rms": 0.53,
-    "99.9_percent_within": 1.05,
-    "most": 214.3,
+    "rms": 0.463,
+    "99.9_percent_within": 1.11,
+    "most": 177.2,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
   },
   "heat-only": {
    "left": {
-    "mean": -0.339,
-    "rms": 0.467,
+    "mean": -0.338,
+    "rms": 0.46,
     "99.9_percent_within": 1.2,
-    "most": 33.8,
+    "most": 36.1,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
-    "mean": -0.339,
+    "mean": -0.337,
     "rms": 0.465,
     "99.9_percent_within": 1.2,
-    "most": 35.8,
+    "most": 35.0,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
@@ -127,17 +127,17 @@
   "low-light": {
    "left": {
     "mean": -0.008,
-    "rms": 0.381,
-    "99.9_percent_within": 1.04,
-    "most": 10.6,
+    "rms": 0.386,
+    "99.9_percent_within": 1.08,
+    "most": 21.1,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
     "mean": -0.008,
-    "rms": 0.38,
-    "99.9_percent_within": 1.04,
-    "most": 6.1,
+    "rms": 0.387,
+    "99.9_percent_within": 1.08,
+    "most": 26.6,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
@@ -145,17 +145,17 @@
   "starlight": {
    "left": {
     "mean": -0.063,
-    "rms": 0.397,
-    "99.9_percent_within": 1.16,
-    "most": 11.5,
+    "rms": 0.401,
+    "99.9_percent_within": 1.19,
+    "most": 22.9,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
     "mean": -0.063,
-    "rms": 0.397,
-    "99.9_percent_within": 1.16,
-    "most": 6.9,
+    "rms": 0.403,
+    "99.9_percent_within": 1.19,
+    "most": 27.6,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
@@ -163,45 +163,45 @@
   "starlight, the camera still exposing": {
    "left": {
     "mean": -0.063,
-    "rms": 0.397,
-    "99.9_percent_within": 1.16,
-    "most": 6.8,
+    "rms": 0.401,
+    "99.9_percent_within": 1.18,
+    "most": 25.5,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
-    "mean": -0.064,
-    "rms": 0.397,
-    "99.9_percent_within": 1.16,
-    "most": 4.1,
+    "mean": -0.063,
+    "rms": 0.4,
+    "99.9_percent_within": 1.18,
+    "most": 26.4,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
   },
   "starlight, exposed for two pictures": {
    "left": {
-    "mean": -0.063,
-    "rms": 0.406,
-    "99.9_percent_within": 1.22,
-    "most": 16.3,
+    "mean": -0.062,
+    "rms": 0.418,
+    "99.9_percent_within": 1.26,
+    "most": 39.4,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
-    "mean": -0.063,
-    "rms": 0.406,
-    "99.9_percent_within": 1.22,
-    "most": 7.2,
+    "mean": -0.062,
+    "rms": 0.418,
+    "99.9_percent_within": 1.26,
+    "most": 31.7,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
   },
   "another goggle": {
    "left": {
-    "mean": 0.005,
-    "rms": 0.423,
+    "mean": 0.006,
+    "rms": 0.425,
     "99.9_percent_within": 1.4,
-    "most": 4.0,
+    "most": 3.6,
     "99.9_percent_of_the_heat_within": 1.43,
     "groups_missing": 0,
     "light_outside_the_field": 0
@@ -209,8 +209,8 @@
    "right": {
     "mean": -0.009,
     "rms": 0.455,
-    "99.9_percent_within": 1.35,
-    "most": 3.3,
+    "99.9_percent_within": 1.36,
+    "most": 3.9,
     "99.9_percent_of_the_heat_within": 1.37,
     "groups_missing": 0,
     "light_outside_the_field": 0
@@ -219,18 +219,18 @@
   "another goggle, its cameras not steady yet": {
    "left": {
     "mean": 0.002,
-    "rms": 0.119,
+    "rms": 0.12,
     "99.9_percent_within": 0.85,
-    "most": 4.3,
-    "99.9_percent_of_the_heat_within": 0.96,
+    "most": 3.7,
+    "99.9_percent_of_the_heat_within": 0.95,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
     "mean": 0.002,
-    "rms": 0.113,
-    "99.9_percent_within": 0.82,
-    "most": 3.7,
+    "rms": 0.114,
+    "99.9_percent_within": 0.83,
+    "most": 3.3,
     "99.9_percent_of_the_heat_within": 0.91,
     "groups_missing": 0,
     "light_outside_the_field": 0
@@ -239,18 +239,18 @@
   "another goggle, its left camera missing": {
    "left": {
     "mean": 0.002,
-    "rms": 0.119,
+    "rms": 0.12,
     "99.9_percent_within": 0.85,
-    "most": 4.3,
-    "99.9_percent_of_the_heat_within": 0.96,
+    "most": 3.7,
+    "99.9_percent_of_the_heat_within": 0.95,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
     "mean": -0.009,
     "rms": 0.455,
-    "99.9_percent_within": 1.35,
-    "most": 3.3,
+    "99.9_percent_within": 1.36,
+    "most": 3.9,
     "99.9_percent_of_the_heat_within": 1.37,
     "groups_missing": 0,
     "light_outside_the_field": 0
@@ -260,8 +260,8 @@
    "left": {
     "mean": -0.061,
     "rms": 0.391,
-    "99.9_percent_within": 1.16,
-    "most": 3.0,
+    "99.9_percent_within": 1.17,
+    "most": 2.7,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
@@ -269,7 +269,7 @@
     "mean": -0.044,
     "rms": 0.466,
     "99.9_percent_within": 1.38,
-    "most": 2.6,
+    "most": 2.8,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
@@ -277,19 +277,19 @@
   "a thermal core of 320 x 256": {
    "left": {
     "mean": -0.006,
-    "rms": 0.38,
-    "99.9_percent_within": 1.27,
-    "most": 3.7,
-    "99.9_percent_of_the_heat_within": 1.85,
+    "rms": 0.377,
+    "99.9_percent_within": 1.16,
+    "most": 3.1,
+    "99.9_percent_of_the_heat_within": 1.63,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
-    "mean": -0.016,
-    "rms": 0.458,
-    "99.9_percent_within": 1.35,
-    "most": 4.8,
-    "99.9_percent_of_the_heat_within": 1.83,
+    "mean": -0.014,
+    "rms": 0.454,
+    "99.9_percent_within": 1.31,
+    "most": 3.3,
+    "99.9_percent_of_the_heat_within": 1.62,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
@@ -297,19 +297,19 @@
   "a thermal core of 320 x 256, its next picture": {
    "left": {
     "mean": -0.006,
-    "rms": 0.38,
-    "99.9_percent_within": 1.27,
-    "most": 3.7,
-    "99.9_percent_of_the_heat_within": 1.85,
+    "rms": 0.377,
+    "99.9_percent_within": 1.16,
+    "most": 3.1,
+    "99.9_percent_of_the_heat_within": 1.63,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
-    "mean": -0.016,
-    "rms": 0.458,
-    "99.9_percent_within": 1.35,
-    "most": 4.8,
-    "99.9_percent_of_the_heat_within": 1.83,
+    "mean": -0.014,
+    "rms": 0.454,
+    "99.9_percent_within": 1.31,
+    "most": 3.3,
+    "99.9_percent_of_the_heat_within": 1.62,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
@@ -318,36 +318,36 @@
  "delay_us_least_mean_most": {
   "left": {
    "camera_to_screen_link": [
-    53.6,
-    200.9,
-    347.2
+    123.2,
+    311.0,
+    505.0
    ],
    "thermal_to_screen_link": [
-    458.0,
-    726.5,
-    996.9
+    664.4,
+    837.9,
+    1011.6
    ],
    "camera_to_screen_link_by_starlight": [
-    138.5,
-    287.9,
-    437.0
+    212.4,
+    398.0,
+    594.5
    ]
   },
   "right": {
    "camera_to_screen_link": [
-    47.7,
-    189.6,
-    329.7
+    131.3,
+    301.5,
+    474.6
    ],
    "thermal_to_screen_link": [
-    370.8,
-    639.2,
-    909.6
+    578.3,
+    751.7,
+    926.4
    ],
    "camera_to_screen_link_by_starlight": [
-    130.8,
-    276.4,
-    418.6
+    216.3,
+    388.3,
+    566.2
    ]
   }
  },
@@ -359,42 +359,42 @@
  "grid_off_mrad": {
   "left": {
    "red": {
-    "mean": 0.001,
-    "rms": 0.1,
-    "most": 0.361
+    "mean": -0.003,
+    "rms": 0.068,
+    "most": 0.354
    },
    "green": {
-    "mean": 0.0,
-    "rms": 0.113,
-    "most": 0.417
+    "mean": 0.001,
+    "rms": 0.078,
+    "most": 0.398
    },
    "blue": {
-    "mean": -0.0,
-    "rms": 0.141,
-    "most": 0.745
+    "mean": 0.001,
+    "rms": 0.11,
+    "most": 0.588
    }
   },
   "right": {
    "red": {
     "mean": 0.001,
-    "rms": 0.098,
-    "most": 0.358
+    "rms": 0.065,
+    "most": 0.346
    },
    "green": {
-    "mean": 0.003,
-    "rms": 0.11,
-    "most": 0.421
+    "mean": 0.001,
+    "rms": 0.08,
+    "most": 0.393
    },
    "blue": {
-    "mean": -0.0,
-    "rms": 0.137,
-    "most": 0.732
+    "mean": 0.003,
+    "rms": 0.111,
+    "most": 0.574
    }
   }
  },
  "tables_off_mrad": {
-  "lens": 0.984,
-  "heat": 0.611
+  "lens": 0.964,
+  "heat": 0.305
  },
  "light_meter_off_percent": {
   "left": -0.01,
@@ -405,16 +405,14 @@
  "rows": {
   "this goggle": {
    "in_a_camera_frame": 2250,
-   "left_out_above_and_below": 72,
-   "empty_between_two_pictures": 66,
+   "left_out_above_and_below": 64,
+   "empty_between_two_pictures": 35,
    "best": true,
    "memory_needed": {
-    "2250, 48 left out": 0.71,
-    "2250, 56 left out": 0.64,
-    "2250, 64 left out": 0.64,
-    "2250, 72 left out": 0.64,
-    "2250, 80 left out": 0.64,
-    "2250, 88 left out": 0.64
+    "2250, 56 left out": 0.93,
+    "2250, 64 left out": 0.89,
+    "2250, 72 left out": 0.89,
+    "2250, 80 left out": 0.89
    }
   },
   "another goggle": {
@@ -423,35 +421,52 @@
    "empty_between_two_pictures": 24,
    "best": true,
    "memory_needed": {
-    "1400, 0 left out": 1.31,
-    "1450, 0 left out": 1.0,
-    "1500, 0 left out": 0.68,
-    "1550, 0 left out": 0.77,
+    "1400, 0 left out": 1.44,
+    "1450, 0 left out": 1.16,
+    "1500, 0 left out": 0.84,
+    "1550, 0 left out": 0.78,
     "1600, 0 left out": null
+   }
+  },
+  "the bench's": {
+   "in_a_camera_frame": 1650,
+   "left_out_above_and_below": 72,
+   "empty_between_two_pictures": 24,
+   "best": true,
+   "memory_needed": {
+    "1650, 0 left out": 1.53,
+    "1700, 0 left out": 1.23,
+    "1750, 0 left out": 1.01,
+    "1800, 0 left out": 1.02,
+    "1850, 0 left out": 1.03,
+    "1900, 0 left out": null,
+    "1650, 72 left out": 1.0,
+    "1650, 96 left out": 1.0,
+    "1650, 120 left out": null
    }
   }
  },
  "another_goggle": {
   "made_with": {
    "left": {
-    "rows_most": 45,
-    "rows_mean": 30.9,
-    "memory_used": 0.327,
-    "screen_after_camera_us": 197.5
+    "rows_most": 78,
+    "rows_mean": 54.2,
+    "memory_used": 0.522,
+    "screen_after_camera_us": 382.2
    },
    "right": {
-    "rows_most": 61,
-    "rows_mean": 52.4,
-    "memory_used": 0.498,
-    "screen_after_camera_us": 427.4
+    "rows_most": 56,
+    "rows_mean": 49.0,
+    "memory_used": 0.46,
+    "screen_after_camera_us": 399.8
    },
    "registers": {
     "CTRL": 115,
     "FRAME": 2476900,
     "CAM_AT": 0,
-    "SCR_LEFT": 29332,
-    "SCR_RIGHT": 63476,
-    "HEAT_AT": 1265102,
+    "SCR_LEFT": 56751,
+    "SCR_RIGHT": 59363,
+    "HEAT_AT": 1265077,
     "CORE_320": 0,
     "CAM_ROW": 1598,
     "CAM_ROWS": 1456,
@@ -464,61 +479,61 @@
     "GAIN": 256,
     "AGC_LO": 20026,
     "AGC_SHIFT": 0,
-    "REACH_RED": 1238,
-    "REACH_GREEN": 1230,
-    "REACH_BLUE": 1221,
+    "REACH_RED": 1216,
+    "REACH_GREEN": 1205,
+    "REACH_BLUE": 1191,
     "SIGN_LIGHT": 230,
     "SIGN_A": 17039360,
     "SIGN_B": 16271360,
-    "SIGN_A_LEFT": 369558526,
-    "SIGN_A_RIGHT": 369034244,
+    "SIGN_A_LEFT": 503907326,
+    "SIGN_A_RIGHT": 503383044,
     "SIGN_B_LEFT": 56624366,
     "SIGN_B_RIGHT": 56755443
    },
    "thermal_rows": 74,
-   "heat_due": 42201
+   "heat_due": 42176
   },
   "by_starlight": {
    "left": {
-    "rows_most": 47,
-    "rows_mean": 32.9,
-    "memory_used": 0.352,
-    "screen_after_camera_us": 315.9
+    "rows_most": 80,
+    "rows_mean": 56.2,
+    "memory_used": 0.534,
+    "screen_after_camera_us": 500.5
    },
    "right": {
-    "rows_most": 63,
-    "rows_mean": 54.4,
-    "memory_used": 0.503,
-    "screen_after_camera_us": 545.8
+    "rows_most": 58,
+    "rows_mean": 51.0,
+    "memory_used": 0.48,
+    "screen_after_camera_us": 518.1
    }
   },
   "tables_off_mrad": {
-   "lens": 0.253,
-   "heat": 0.735
+   "lens": 0.713,
+   "heat": 0.387
   },
   "delay_us_least_mean_most": {
    "left": {
     "camera_to_screen_link": [
-     105.8,
-     224.1,
-     379.8
+     135.6,
+     408.7,
+     720.6
     ],
     "thermal_to_screen_link": [
-     452.6,
-     1143.1,
-     1814.8
+     665.0,
+     1328.5,
+     1980.6
     ]
    },
    "right": {
     "camera_to_screen_link": [
-     76.3,
-     340.5,
-     614.7
+     83.1,
+     312.9,
+     551.5
     ],
     "thermal_to_screen_link": [
-     682.5,
-     1373.1,
-     2044.7
+     682.6,
+     1346.0,
+     1998.1
     ]
    }
   },
@@ -527,79 +542,80 @@
  "core_of_320_x_256": {
   "made_with": {
    "left": {
-    "rows_most": 45,
-    "rows_mean": 30.9,
-    "memory_used": 0.327,
-    "screen_after_camera_us": 197.5
+    "rows_most": 75,
+    "rows_mean": 57.4,
+    "memory_used": 0.554,
+    "screen_after_camera_us": 337.3
    },
    "right": {
-    "rows_most": 61,
-    "rows_mean": 52.4,
-    "memory_used": 0.498,
-    "screen_after_camera_us": 427.4
+    "rows_most": 30,
+    "rows_mean": 25.8,
+    "memory_used": 0.275,
+    "screen_after_camera_us": 234.5
    },
    "registers": {
     "CTRL": 115,
-    "FRAME": 2476900,
+    "FRAME": 2475000,
     "CAM_AT": 0,
-    "SCR_LEFT": 29332,
-    "SCR_RIGHT": 63476,
-    "HEAT_AT": 324462,
+    "SCR_LEFT": 50082,
+    "SCR_RIGHT": 34824,
+    "HEAT_AT": 323344,
     "CORE_320": 1,
-    "CAM_ROW": 1598,
-    "CAM_ROWS": 1456,
+    "CAM_ROW": 1500,
+    "CAM_ROWS": 1552,
     "CAM_SKIP": 1,
-    "LAMP_EVERY": 99076,
-    "SCR_ROW": 1388,
-    "SCR_SKIP": 0,
+    "LAMP_EVERY": 99000,
+    "SCR_ROW": 1509,
+    "SCR_SKIP": 72,
     "HOT": 64,
     "SMOOTH": 0,
     "GAIN": 256,
-    "AGC_LO": 20114,
+    "AGC_LO": 20112,
     "AGC_SHIFT": 0,
-    "REACH_RED": 1238,
-    "REACH_GREEN": 1230,
-    "REACH_BLUE": 1221
+    "REACH_RED": 1042,
+    "REACH_GREEN": 1038,
+    "REACH_BLUE": 1032
    },
    "thermal_rows": 204,
-   "heat_due": 1774562
+   "heat_due": 1775344
   },
-  "lens": "17 mm",
+  "lens": "16 mm",
   "tables_off_mrad": {
-   "lens": 0.253,
-   "heat": 0.215
+   "lens": 0.046,
+   "heat": 0.068
   },
   "delay_us_least_mean_most": {
    "left": {
     "camera_to_screen_link": [
-     105.8,
-     224.1,
-     379.8
+     84.0,
+     367.6,
+     682.9
     ],
     "thermal_to_screen_link": [
-     609.6,
-     5877.6,
-     11210.5
+     683.1,
+     6017.2,
+     11351.7
     ]
    },
    "right": {
     "camera_to_screen_link": [
-     76.3,
-     340.5,
-     614.7
+     57.7,
+     159.9,
+     263.3
     ],
     "thermal_to_screen_link": [
-     839.5,
-     6106.5,
-     11440.4
+     580.3,
+     5912.4,
+     11249.0
     ]
    }
   },
   "rows_late": 0,
+  "eyepiece": "ready-made",
   "too_early_and_too_late_by_us": 90,
   "the_fpga_says_of_it": {
    "rows": 256,
-   "late_us": 90.1
+   "late_us": 90.0
   }
  },
  "thermal_pixels_not_as_calculated": {
@@ -608,30 +624,30 @@
  },
  "width_mrad": {
   "left": {
-   "outline_mean": 0.95,
+   "outline_mean": 0.94,
    "outline_95_percent": 1.22,
    "dot": [
     3.4,
-    3.23
+    3.4
    ]
   },
   "right": {
-   "outline_mean": 0.93,
-   "outline_95_percent": 1.13,
+   "outline_mean": 0.97,
+   "outline_95_percent": 1.19,
    "dot": [
     3.32,
-    3.23
+    3.4
    ]
   }
  },
  "heat_off_mrad_right_and_down": {
   "left": [
-   0.44,
-   -0.02
+   0.39,
+   0.02
   ],
   "right": [
-   -0.16,
-   -0.01
+   -0.21,
+   0.03
   ]
  },
  "core_lost_leaves_the_low_light_picture": true,

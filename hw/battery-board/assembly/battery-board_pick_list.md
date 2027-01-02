@@ -23,7 +23,7 @@ The rows are sorted for kitting and for finding a part. The top side comes first
 | 6 | ERJ-2RKF5231X | 5k23 | 0402 | Top | R5 | 1 |  |
 | 7 | ERJ-2RKF3012X | 30k1 | 0402 | Top | R6 | 1 |  |
 | 8 | ERJ-2RKF2201X | 2k2 | 0402 | Top | R7 | 1 |  |
-| 9 | ERJ-2RKF3833X | 383k | 0402 | Top | R8 | 1 |  |
+| 9 | ERJ-2RKF3243X | 324k | 0402 | Top | R8 | 1 |  |
 | 10 | ERJ-2RKF1003X | 100k | 0402 | Top | R9 | 1 |  |
 | 11 | ERJ-2RKF9090X | 909R | 0402 | Top | R10 | 1 |  |
 | 12 | ERJ-2RKF1000X | 100R | 0402 | Top, Bottom | R11-R14, R21-R23 | 7 |  |

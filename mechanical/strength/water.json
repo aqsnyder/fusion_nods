@@ -1302,18 +1302,6 @@
    },
    {
     "unit": "left pod",
-    "ring": "O-ring 41 x 1, pod cover",
-    "between": "walls",
-    "touches": 1.0,
-    "gap": 0.02,
-    "at": [
-     47.8,
-     48.4,
-     13.0
-    ]
-   },
-   {
-    "unit": "left pod",
     "ring": "O-ring 33 x 1, lens cell",
     "between": "walls",
     "touches": 1.0,
@@ -1322,6 +1310,18 @@
      45.2,
      36.2,
      -10.7
+    ]
+   },
+   {
+    "unit": "left pod",
+    "ring": "O-ring 41 x 1, pod cover",
+    "between": "walls",
+    "touches": 1.0,
+    "gap": 0.02,
+    "at": [
+     47.8,
+     48.4,
+     13.0
     ]
    },
    {
@@ -1344,18 +1344,6 @@
    },
    {
     "unit": "right pod",
-    "ring": "O-ring 41 x 1, pod cover",
-    "between": "walls",
-    "touches": 1.0,
-    "gap": 0.02,
-    "at": [
-     -47.8,
-     48.4,
-     13.0
-    ]
-   },
-   {
-    "unit": "right pod",
     "ring": "O-ring 33 x 1, lens cell",
     "between": "walls",
     "touches": 1.0,
@@ -1364,6 +1352,18 @@
      -45.2,
      36.2,
      -10.7
+    ]
+   },
+   {
+    "unit": "right pod",
+    "ring": "O-ring 41 x 1, pod cover",
+    "between": "walls",
+    "touches": 1.0,
+    "gap": 0.02,
+    "at": [
+     -47.8,
+     48.4,
+     13.0
     ]
    },
    {
@@ -1932,12 +1932,12 @@
   "Eyepiece": {
    "dry": true,
    "washes": {
-    "Eyecup": 6490,
+    "Eyecup": 6469,
     "Pod carrier": 6209,
-    "Pod body": 4994,
+    "Pod body": 4954,
     "Pod cover": 1602,
-    "Lens cell": 1016,
-    "Cover glass 0.7 mm on optical gel": 950,
+    "Lens cell": 1040,
+    "Cover glass 0.7 mm on optical gel": 955,
     "Stop line of the eyepiece, nylon 1.28 mm": 595,
     "Pod cable, micro-coax": 536,
     "Eye-spacing pin, 3 mm ground": 601,
@@ -1952,29 +1952,29 @@
    },
    "creeps between": [
     [
-     "Lens cell",
      "Eyecup",
-     1716
+     "Lens cell",
+     1860
     ],
     [
      "Lens cell",
      "Pod body",
-     444
+     484
     ],
     [
-     "Pod body",
      "Eyecup",
-     211
-    ],
-    [
-     "Lens cell",
-     "Eyepiece front ring",
-     197
-    ],
-    [
      "Pod body",
+     213
+    ],
+    [
      "Pod cover",
+     "Pod body",
      194
+    ],
+    [
+     "Eyepiece front ring",
+     "Lens cell",
+     138
     ],
     [
      "Eye-spacing pin, 3 mm ground",
@@ -1992,11 +1992,6 @@
      67
     ],
     [
-     "Eyepiece front ring",
-     "Eyecup",
-     66
-    ],
-    [
      "Stop line of the eyepiece, nylon 1.28 mm",
      "Pod body",
      60
@@ -2012,33 +2007,38 @@
      38
     ],
     [
-     "Pod body",
+     "Eyecup",
+     "Eyepiece front ring",
+     34
+    ],
+    [
+     "Pod cable frame",
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     10
+    ],
+    [
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     "Pod cable frame",
+     10
+    ],
+    [
+     "Pod cable frame screw M1.6 x 3, countersunk, pod",
+     "Pod cable frame",
+     10
+    ],
+    [
+     "Pod cover",
+     "Screw M1.6 x 3, countersunk, pod cover",
+     10
+    ],
+    [
+     "Pod cover",
+     "Screw M1.6 x 3, countersunk, pod cover",
+     10
+    ],
+    [
      "Set screw M2.5 x 3, drag on the eye-spacing pin",
-     10
-    ],
-    [
-     "Pod cable frame",
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     10
-    ],
-    [
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     "Pod cable frame",
-     10
-    ],
-    [
-     "Pod cable frame screw M1.6 x 3, countersunk, pod",
-     "Pod cable frame",
-     10
-    ],
-    [
-     "Screw M1.6 x 3, countersunk, pod cover",
-     "Pod cover",
-     10
-    ],
-    [
-     "Screw M1.6 x 3, countersunk, pod cover",
-     "Pod cover",
+     "Pod body",
      10
     ],
     [
@@ -2057,18 +2057,18 @@
      9
     ],
     [
-     "Pod body",
-     "Screw M1.6 x 3, countersunk, pod cover",
-     7
-    ],
-    [
      "Screw M1.6 x 3, countersunk, pod cover",
      "Pod body",
      7
     ],
     [
-     "Pod body",
      "Screw M1.6 x 3, countersunk, pod cover",
+     "Pod body",
+     7
+    ],
+    [
+     "Screw M1.6 x 3, countersunk, pod cover",
+     "Pod body",
      5
     ],
     [
@@ -2082,13 +2082,13 @@
      4
     ],
     [
-     "Drag pellet, nylon 2 x 1",
      "Drag spring, rubber 1.5 x 1.5",
+     "Drag pellet, nylon 2 x 1",
      3
     ],
     [
-     "Lens cell",
-     "Stop line of the eyepiece, nylon 1.28 mm",
+     "Drag spring, rubber 1.5 x 1.5",
+     "Set screw M2.5 x 3, drag on the eye-spacing pin",
      3
     ],
     [
@@ -2097,23 +2097,23 @@
      3
     ],
     [
-     "Set screw M2.5 x 3, drag on the eye-spacing pin",
-     "Drag spring, rubber 1.5 x 1.5",
+     "Stop line of the eyepiece, nylon 1.28 mm",
+     "Lens cell",
      3
     ],
     [
-     "Pod body",
      "Drag pellet, nylon 2 x 1",
+     "Pod body",
      2
+    ],
+    [
+     "Drag spring, rubber 1.5 x 1.5",
+     "Pod body",
+     1
     ],
     [
      "Eye-spacing pin, 3 mm ground",
      "Drag pellet, nylon 2 x 1",
-     1
-    ],
-    [
-     "Pod body",
-     "Drag spring, rubber 1.5 x 1.5",
      1
     ]
    ],

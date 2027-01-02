@@ -12,8 +12,9 @@ package goggle_pkg;
 
   // A stretch of 64 pixels in one row: where it starts in the other picture, and how far each pixel moves on.
   typedef struct packed {
-    logic        [22:0] u, v;               // 12.11: column and row of the first pixel
-    logic        [16:0] du;                 // 1.16: columns per pixel
+    logic        [21:0] u;                  // 12.10: column of the first pixel
+    logic        [22:0] v;                  // 12.11: its row
+    logic        [17:0] du;                 // 2.16: columns per pixel
     logic signed [16:0] dv;                 // 0.16: rows per pixel
     logic signed [13:0] slope;              // 1.12: rows per column, dv / du
   } stretch_t;

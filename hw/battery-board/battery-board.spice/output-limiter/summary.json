@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2027-01-01T00:16:10Z",
+ "generated": "2027-01-01T22:58:06Z",
  "schematic": {
   "file": "battery-board.kicad_sch",
-  "sha256": "f5c164ba470b423b0522d5f59d7bf24e23a521362010e894c4a79b32dd7e97bd",
+  "sha256": "eb4ef2faace8f29420300d2e5c11168f7041e41fd9357847e5e6289011cde26b",
   "files": [
    "battery-board.kicad_sch",
    "charger.kicad_sch",
@@ -18,13 +18,13 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "e101e679bb227d45bbcec89fc07beb7c5b33ebc3",
+   "commit": "b0098321842900b2b39f02e36088d52066b3e28b",
    "dirty": false
   }
  },
  "sidecar": {
   "file": "battery-board.spice.toml",
-  "sha256": "11cb7ac6fe3b1d32ea64073ac0fe2eae993ba9ee6e2c6812161252592e9b59ab"
+  "sha256": "37f8d61817e86022799181f0aca861a97b2f0eb0a21efde2c6f34ab039e03311"
  },
  "models_sha256": "9c65d12f6d5348e0674c42c3bf6df11319fd8f2f547f333aa43aaff1f197a504",
  "simulator": "ngspice 44.2",
@@ -75,7 +75,7 @@
      "measure": "max",
      "to": 0.019,
      "max": 2.4,
-     "value": 1.7705514,
+     "value": 1.77064591,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -123,7 +123,7 @@
      "measure": "max",
      "to": 0.015,
      "max": 0.3,
-     "value": 1.05833927e-11,
+     "value": 2.47529412e-11,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -133,8 +133,8 @@
      "measure": "min",
      "from": 0.035,
      "to": 0.04,
-     "min": 6.0,
-     "value": 6.1755845,
+     "min": 5.3,
+     "value": 5.47834767,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -144,8 +144,8 @@
      "measure": "min",
      "from": 0.05,
      "to": 0.06,
-     "min": 5.5,
-     "value": 5.62775569,
+     "min": 4.9,
+     "value": 5.03012309,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -155,7 +155,7 @@
      "measure": "max",
      "from": 0.085,
      "max": 0.3,
-     "value": 1.16532927e-07,
+     "value": 1.10778988e-07,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -164,7 +164,7 @@
   }
  ],
  "since": {
-  "record": "2026-12-26T13:20:43Z",
+  "record": "2027-01-01T22:38:24Z",
   "changed": [
    "the schematic"
   ],

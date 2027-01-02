@@ -116,8 +116,8 @@ def check(settings):
     equal("a full cell, V", at("Standard Temp Charging: Voltage") / 1e3, FULL)
     order("a cell's highest voltage", "V", (at("COV: Recovery Standard Temp") / 1e3, "again"), (FULL * 1.005, "charger"),
           (at("COV: Threshold Standard Temp") / 1e3, "this chip"), (MOST, "cell"), (at("SOV: Threshold") / 1e3, "for good"))
-    order("a cell's lowest voltage", "V", (at("Shutdown Voltage") / 1e3, "asleep"), (EMPTY, "cell"), (at("CUV: Threshold") / 1e3, "this chip"), (opens, "U3"),
-          (at("CUV: Recovery") / 1e3, "again"), (at("Term Voltage") / 2e3, "goggle"))
+    order("a cell's lowest voltage", "V", (at("Shutdown Voltage") / 1e3, "asleep"), (opens, "U3"), (EMPTY, "cell"), (at("CUV: Threshold") / 1e3, "this chip"),
+          (at("Term Voltage") / 2e3, "goggle"), (at("CUV: Recovery") / 1e3, "again"))
     order("current out", "A", (limit * 1.09, "U3"), (-at("OCD: Threshold") / 1e3, "this chip"), (part["F1"], "F1"))
     order("current in", "A", (charge * 1.1, "charger"), (at("OCC: Threshold") / 1e3, "this chip"))
     order("end of a charge", "mA", (charge * 100, "charger"), (at("Charge Term Taper Current"), "this chip"))

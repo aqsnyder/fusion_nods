@@ -2,66 +2,66 @@
  "eyepiece": {
   "times plain sunlight before the films, by dioptres, 0 to 40 degrees off the axis": {
    "-4": [
-    1558,
-    2004,
-    1955,
-    1644,
-    1516
+    710,
+    1793,
+    1798,
+    1479,
+    1946
    ],
    "-3": [
-    4525,
-    3169,
-    2842,
-    2156,
-    2491
+    2438,
+    3363,
+    2581,
+    1907,
+    2632
    ],
    "-2": [
-    16532,
-    6259,
-    4968,
-    3702,
-    2918
+    8857,
+    6230,
+    4485,
+    2762,
+    2861
    ],
    "-1": [
-    13269,
-    17054,
-    11935,
-    7907,
-    3380
+    15729,
+    17182,
+    9908,
+    6325,
+    2790
    ],
    "+0": [
-    7254,
-    7043,
-    8580,
-    10152,
-    4477
+    10606,
+    9827,
+    10517,
+    9390,
+    3775
    ],
    "+1": [
-    2627,
-    2374,
-    3045,
-    4037,
-    1995
+    3611,
+    3120,
+    3702,
+    3528,
+    1450
    ],
    "+2": [
-    1205,
-    1008,
-    1015,
-    1447,
-    618
+    1430,
+    1094,
+    1208,
+    1140,
+    544
    ]
   },
   "worst": {
    "dioptres": -1,
    "degrees off the axis": 10,
-   "sun on the front lens, W": 1.09,
+   "sun on the front lens, W": 0.99,
    "of that on the screen, W": 0.08,
-   "times plain sunlight": 1925,
-   "colour filters, K": 12.8,
-   "light-giving layers, K": 3.8,
-   "colour filters if infrared light gets through as well, K": 16.9,
-   "it wanders on after, minutes": 2.5,
-   "hours of sunshine in that time": 79
+   "times plain sunlight": 1912,
+   "colour filters, K": 12.6,
+   "light-giving layers, K": 3.7,
+   "colour filters if infrared light gets through as well, K": 16.7,
+   "it wanders on after, minutes": 2.3,
+   "hours of sunshine in that time": 74
   }
  },
  "a pancake like those on sale": {

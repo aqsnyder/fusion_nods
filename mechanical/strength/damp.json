@@ -157,26 +157,26 @@
    }
   },
   "Eyepiece": {
-   "air, cm3": 12.9,
+   "air, cm3": 13.1,
    "bag, g": 0.3,
    "fluorosilicone": {
     "ways": {
      "O-ring 41 x 1": 1.49e-05,
      "O-ring 33 x 1": 1.21e-05,
-     "Sealant round windows and sockets": 2.94e-06,
-     "Pod cable seal": 2.09e-06
+     "Sealant round windows and sockets": 2.46e-06,
+     "Pod cable seal": 1.98e-06
     },
-    "all": 3.2e-05,
+    "all": 3.14e-05,
     "rooms": [
      [
-      231,
-      0.962
+      228,
+      0.965
      ]
     ],
     "mg a day": {
-     "a room": 2.2,
-     "a jungle": 6.13,
-     "ENV-7": 17.0
+     "a room": 2.16,
+     "a jungle": 6.02,
+     "ENV-7": 16.69
     },
     "hours without a bag": 1.5,
     "days with a bag": {
@@ -187,28 +187,28 @@
    },
    "EPDM": {
     "ways": {
-     "Sealant round windows and sockets": 2.94e-06,
-     "Pod cable seal": 2.09e-06,
+     "Sealant round windows and sockets": 2.46e-06,
+     "Pod cable seal": 1.98e-06,
      "O-ring 41 x 1": 4.16e-07,
      "O-ring 33 x 1": 3.37e-07
     },
-    "all": 5.78e-06,
+    "all": 5.19e-06,
     "rooms": [
      [
-      231,
-      0.962
+      228,
+      0.965
      ]
     ],
     "mg a day": {
-     "a room": 0.39,
-     "a jungle": 1.13,
-     "ENV-7": 3.49
+     "a room": 0.35,
+     "a jungle": 1.02,
+     "ENV-7": 3.18
     },
-    "hours without a bag": 8.2,
+    "hours without a bag": 9.2,
     "days with a bag": {
-     "a room": 61,
-     "a jungle": 21,
-     "ENV-7": 7
+     "a room": 68,
+     "a jungle": 24,
+     "ENV-7": 8
     }
    }
   },

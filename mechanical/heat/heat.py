@@ -46,7 +46,7 @@ STUFF = [
     ((100, 2.4), "Flood light board", "Spot light board", "Infrared LED"), ((20, 2.6), "Image sensor IMX585"), ((10, 2.2), "Low-light lens, 8"), ((0.6, 1.5), "Insulating thermal film"),
     (((60, 10, 60), 1.8), "Screen, 1.03"), (GLASS, "Screen, lit", "Image sensor, cover", "Low-light lens, front", "Cover glass"),
     ((60, 3.2), "Battery socket, ", "Battery plug"), (BRASS, "Ring nut"), ((0.1, 0.8), "Drying bag"), ((150, 1.7), "Copper braid"),
-    (RUBBER, "O-ring", "Drag spring", "Magnetic foil", "Key", "Eyecup", "Pod cable boot", "Pod cable seal", "Silicone strip", "Silicone bead", "Battery plug, moulded"), (PLASTIC, "Lens", "Near lens", "Spot lens", "Drag pellet", "Stop line"),
+    (RUBBER, "O-ring", "Drag spring", "Magnetic foil", "Key", "Eyecup", "Pod cable boot", "Pod cable seal", "Silicone strip", "Silicone bead", "Battery plug, moulded"), (PLASTIC, "Lens", "Front films", "Rear films", "Near lens", "Spot lens", "Drag pellet", "Stop line"),
     (WIRES, "Pod cable, ", "Camera flex", "Board C", "Flat cable", "Battery wires", "Battery cable", "Light wires", "Screen tail"),
 ]
 MIXED = 15.0, 2.2           # a chip or connector on its solder

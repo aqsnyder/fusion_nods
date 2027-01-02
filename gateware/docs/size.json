@@ -1,6 +1,6 @@
 {
  "about": "Results of gateware/synth/count.py",
- "design": "7db8a6ebb9b1bcca",
+ "design": "da80e16b7a937757",
  "blocks": {
   "row_in": {
    "name": "Cutting the picture out of what a camera sends",
@@ -70,10 +70,10 @@
   "mesh": {
    "name": "Lens tables",
    "times": 2,
-   "cells": 2142,
-   "lut": 818,
-   "add": 702,
-   "ff": 1050,
+   "cells": 2212,
+   "lut": 851,
+   "add": 727,
+   "ff": 1074,
    "shift": 10,
    "memories": 19,
    "multiplications": 2,
@@ -96,10 +96,10 @@
   "lens_map": {
    "name": "Lens correction",
    "times": 2,
-   "cells": 27002,
-   "lut": 22335,
-   "add": 2747,
-   "ff": 11182,
+   "cells": 27097,
+   "lut": 22363,
+   "add": 2813,
+   "ff": 11187,
    "shift": 535,
    "memories": 0,
    "multiplications": 113,
@@ -213,10 +213,10 @@
   "heat_layer": {
    "name": "Laying the heat over both pictures",
    "times": 1,
-   "cells": 5662,
+   "cells": 5665,
    "lut": 3352,
-   "add": 1485,
-   "ff": 2923,
+   "add": 1486,
+   "ff": 2925,
    "shift": 66,
    "memories": 81,
    "multiplications": 42,
@@ -289,10 +289,10 @@
   }
  },
  "all_blocks_together": {
-  "cells": 96292,
-  "lut": 62089,
-  "add": 18515,
-  "ff": 45594,
+  "cells": 96572,
+  "lut": 62157,
+  "add": 18698,
+  "ff": 45654,
   "shift": 1602,
   "memories": 869,
   "multiplications": 341,
@@ -311,7 +311,7 @@
   "levels": 3.0
  },
  "total": {
-  "cells": 114584,
+  "cells": 114864,
   "shift": 1602,
   "memories": 1023,
   "dsp": 341
@@ -323,7 +323,7 @@
   "dsp": 640
  },
  "share_percent": {
-  "cells": 66.3,
+  "cells": 66.5,
   "shift": 5.0,
   "memories": 79.9,
   "dsp": 53.3

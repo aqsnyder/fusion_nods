@@ -6,7 +6,7 @@ from parts an individual in the US can buy. The final unit is binocular: one the
 
 <p align="center">
 <a href="https://aqsnyder.github.io/fusion_nods/inside.html"><img src="docs/assets/video/apart.webp" width="85%" alt="The goggle comes apart, turns once and goes back together"></a>
-<br><sub>Model v0.15.4, 1 January 2027, with the real circuit boards in it. A click leads to the films.</sub>
+<br><sub>Model v0.15.6, 2 January 2027, with the real circuit boards in it. A click leads to the films.</sub>
 </p>
 
 <p align="center">
@@ -45,10 +45,10 @@ for anyone, no account needed. It is rebuilt from this repository after every ch
 | Display | 2 x SeeYA 1.03" micro-OLED, 2560x2560 | 1 (plus a spare) |
 | Eyepiece | Pancake lens: custom, 72 degrees and 20 mm eye relief, or ready made, 90 degrees and 12 mm | Ready made, on its screen |
 | Processing | 1 x Efinix Titanium Ti180 FPGA with LPDDR4 on a custom main board, plus a small MCU and IMU | Ti180 J484 development kit |
-| Power | Rear 2S Li-ion pack, about 6.2-8.7 W, 6.9-10.0 h on four 21700 cells | Bench supply or the same pack, 3.9-5.8 W |
+| Power | Rear 2S Li-ion pack, about 6.2-8.7 W, 7.3-10.5 h on four 21700 cells | Bench supply or the same pack, 3.9-5.8 W |
 | Field of view | 72 x 45 degrees at 1.00x, or 72 x 50 with the shorter lens; thermal in the middle 50 x 40 | Same low light; the Boson 320 covers 34 x 28 degrees with [the lens that it should have](https://aqsnyder.github.io/fusion_nods/thermal.html#which-lens-the-stand-in-should-have) |
-| Latency (design) | Under 5 ms low light, 8-10 ms thermal; the FPGA adds [less than 0.4 ms](https://aqsnyder.github.io/fusion_nods/picture-path.html) of it in simulation | Low light the same; thermal 27-31 ms (older core) |
-| Head-unit mass | 440 g as modelled, about 442 g with glue and solder | Bench rig |
+| Latency (design) | Under 5 ms low light, 8-10 ms thermal; the FPGA adds [at most 0.6 ms](https://aqsnyder.github.io/fusion_nods/picture-path.html) of it in simulation | Low light the same; thermal 27-31 ms (older core) |
+| Head-unit mass | 438 g as modelled, about 441 g with glue and solder | Bench rig |
 | Toughness (design) | 20 m of water for 2 hours, -40 to 49 °C, 75 g at the mount: [what holds and what falls short](https://aqsnyder.github.io/fusion_nods/toughness.html) | Bench rig |
 | Parts cost | About $17-21k for the whole programme with ready-made lenses; a custom pair adds an estimated $10-18k | About $3.8-5.3k of that |
 
@@ -66,7 +66,7 @@ flowchart LR
     A -- "MIPI DSI, 2 x 4 lane" --> D2[D: display<br/>1.03 inch OLED right]
     F[F: UI<br/>buttons, IR illuminator] <--> A
   end
-  E[E: battery pack<br/>2S Li-ion, rear of helmet] -- "6.0-8.4 V cable" --> A
+  E[E: battery pack<br/>2S Li-ion, rear of helmet] -- "5.4-8.4 V cable" --> A
 ```
 
 ## Where things are
@@ -80,7 +80,7 @@ flowchart LR
 | [`gateware/`](gateware/) | Efinix Ti180 FPGA design: every pixel from sensor to panel | Picture path for both eyes, with noise reduction and signs, written and simulated at full size; it fits the chip by our count. The Efinity project is missing |
 | [`firmware/`](firmware/) | The microcontroller's program: buttons, cameras, screens, thermal core, exposure, motion sensor, battery, and updates of both chips without opening the goggle | Written, and run in simulation down to the finished program on a simulated chip |
 | [`calibration/`](calibration/) | Measures a finished goggle by photographs through its eyepieces, so that both eyes and the heat line up | Written, and tried on goggles that exist only in the computer |
-| [`mechanical/`](mechanical/) | The scripts that build the Onshape model, the eyepiece ray trace, and the board interface files | Head unit and battery pack modelled as real parts, v0.15, on their helmet, with drawings for the metal ones; strength, heat and aiming calculated on them |
+| [`mechanical/`](mechanical/) | The scripts that build the Onshape model, the eyepiece ray trace, and the board interface files | Head unit and battery pack modelled as real parts, v0.15, on their helmet, with drawings for the metal ones and the eyepiece's lens; strength, heat and aiming calculated on them |
 | [`order/`](order/) | Parts and bare boards for one goggle, added up from every board's schematic | Nothing ordered |
 
 ## Documentation

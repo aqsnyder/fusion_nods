@@ -4446,10 +4446,10 @@
 		)
 		(uuid "442a9aec-138a-53f1-9f26-a7ee1a481220")
 	)
-	(text_box "OUTPUT SETTINGS\nR10: 2000 / 909 + 0.04 = 2.24 A. R8, R9: on above 5.8 V, off below 5.3 V (2.65 V per cell). C12: 4.2 V/ms, so\n100 uF in the head unit draws 0.4 A at switch-on. J2: two contacts each way."
+	(text_box "OUTPUT SETTINGS\nR10: 2000 / 909 + 0.04 = 2.24 A. R8, R9: on above 5.1 V, off below 4.7 V. The goggle stops before, at 5.4 V,\nand U2 at 2.6 V per cell. C12: 4.2 V/ms, so 100 uF in the head unit draws 0.4 A at switch-on. J2: two contacts\neach way."
 		(exclude_from_sim no)
 		(at 154.94 162.56 0)
-		(size 116.84 8.77)
+		(size 116.84 10.83)
 		(margins 1 1 1 1)
 		(stroke
 			(width 0.6)
@@ -12078,7 +12078,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "383k"
+		(property "Value" "324k"
 			(at 329.184 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12122,7 +12122,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF3833X"
+		(property "MPN" "ERJ-2RKF3243X"
 			(at 331.47 76.2 0)
 			(hide yes)
 			(show_name no)

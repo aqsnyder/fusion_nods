@@ -84,7 +84,7 @@ def system_map():
         d.box(800, y, 170, 140, f"Display pod, {side} eye", ["Board D: supplies in", "their safe order", "Screen: 1.03 inch OLED,", "2560 x 2560", "Lens: pancake, 72° view,", "20 mm from the eye"], INK)
     # battery and buttons
     d.text(0, 356, "FEED AND CONTROL", 10, SOFT, 600, letter_spacing="1.2")
-    d.box(0, 366, 250, 78, "Battery pack, rear of the helmet", ["Board E: protects, measures and charges", "four 21700 cells, USB-C, 6 to 8.4 V"], POWER)
+    d.box(0, 366, 250, 78, "Battery pack, rear of the helmet", ["Board E: protects, measures and charges", "four 21700 cells, USB-C, 5.4 to 8.4 V"], POWER)
     d.box(420, 366, 240, 78, "Buttons and light drivers", ["Board F: three buttons, two constant-", "current drivers"])
     d.box(800, 366, 170, 78, "Infrared lights", ["Two flood LEDs and a", "spot, 858 nm"])
     # links

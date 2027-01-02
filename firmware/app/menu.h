@@ -19,6 +19,8 @@ bool menu_key(struct key_event e);              /* true: the wearer switches it 
 void menu_poll(void);
 void menu_hidden(bool hidden);                  /* nobody looks: no light leaves the goggle, neither by the eyepieces nor from its lights */
 bool menu_aims(void);
+bool menu_shows_scene(void);                    /* the cameras' pictures are looked at: not with the heat alone, and not flipped up */
+bool menu_shows_heat(void);                     /* and the thermal core's, or they may be wanted at once */
 
 /* What goggle.c knows and the wearer should */
 enum menu_fault { FAULT_LEFT = 1, FAULT_RIGHT = 2, FAULT_HEAT = 4, FAULT_MOTION = 8, FAULT_HOT = 16, FAULT_SYNC = 32, FAULT_ROWS = 64, FAULT_KEY = 128, FAULT_DAMP = 256 };    /* SYNC and ROWS: core.h */

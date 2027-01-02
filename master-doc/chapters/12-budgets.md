@@ -11,7 +11,7 @@ own_numbers = []
 
 {{ draw("power", "Where the battery's power goes, finished goggle. Dark: at least; pale: at most.") }}
 
-The goggle takes 6.2-8.7 W with the infrared lights off. Four 21700 cells hold 72 Wh. In a warm room that is 6.9 to 10.0 h, with 8 h required, so it falls short if the goggle takes more than 7.6 W. With the flood light at full power it is 5.1 to 6.7 h. At -20 °C it runs about 7.4 h, at -40 °C 5.7 ([chapter 8](#c-08)). A full charge from a USB-C charger takes about 8 h. Switched off, goggle and pack take about 1 mA together, so a full battery lasts about a year.
+The goggle takes 6.2-8.7 W with the infrared lights off. Four 21700 cells hold 72 Wh. In a warm room that is 7.3 to 10.5 h, with 8 h required, so it falls short if the goggle takes more than 8.0 W. With the flood light at full power it is 5.4 to 7.0 h. At -20 °C it runs about 7.9 h, at -40 °C 6.3 ([chapter 8](#c-08)). What isn't shown sleeps (D-151): with the low light alone, or the heat alone, a charge lasts two to three hours longer. A full charge from a USB-C charger takes about 8 h. Switched off, both take about 1 mA, so a full battery lasts about a year.
 
 {{ page_table("docs/power.md", "Battery", cls="tight") }}
 
@@ -25,7 +25,7 @@ Four cells and not two, because an AN/PVS-31A runs at least 8 hours on its batte
 {{ page_table("docs/processing.md", "Latency budget", nth=0, cls="tight") }}
 {{ page_table("docs/processing.md", "Latency budget", nth=1, cls="tight") }}
 
-One row takes 7.4 µs. The low-light picture is at most 0.5 ms behind the world, 0.6 ms at night, plus whatever the screen adds of its own (Q-14). Heat is older, because the thermal core itself takes about 8 ms.
+One row takes 7.4 µs. The low-light picture is at most 0.6 ms behind the world, 0.7 ms at night, plus whatever the screen adds of its own (Q-14). Heat is older, because the thermal core itself takes about 8 ms.
 
 **How it will be measured:** a light that blinks before the camera, hot water behind a turning disc with a slot before the thermal core, a light sensor where the eye would be, and an oscilloscope on all of them. This rig is one of the first things to be built.
 
@@ -44,7 +44,7 @@ One row takes 7.4 µs. The low-light picture is at most 0.5 ms behind the world,
 
 ## Weight
 
-The head unit weighs 440 g as modelled, with the battery's plug in it. Glue, solder and grease bring it to about 442 g. The aim is to stay under 450 g, like an AN/PVS-31A.
+The head unit weighs 438 g as modelled, with the battery's plug in it. Glue, solder and grease bring it to about 441 g. The aim is to stay under 450 g, like an AN/PVS-31A.
 
 {{ page_table("docs/mechanical.md", "Mass budget (head unit)", cls="tight") }}
 

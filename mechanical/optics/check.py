@@ -11,7 +11,7 @@ What is scored, for an eye with a 5 mm pupil (a dim screen at night):
   straight   the eye looks straight ahead and the point is off to the side
   gaze       the eye turns to look at the point, which moves its pupil sideways (it turns about a point 10 mm behind)
 Red, green and blue are each centred before they are added, because the processor warps each colour on its own; the colour
-spread inside each one stays as blur.
+spread inside each one stays as blur. The screen stands where the focus ring would bring it: see focused().
 """
 import json
 import os
@@ -21,6 +21,7 @@ import tempfile
 import numpy as np
 
 import designs
+import ring
 import trace as T
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -143,10 +144,17 @@ def look(t, deg, shift=(0.0, 0.0), eye=EYE, freqs=(9.0, 18.0)):
                 colour_split_pixels=round(abs(mid["red"] - mid["blue"]) / pix, 1))
 
 
+def focused(d):
+    """The same lens with its screen where 0, 10 and 20 degrees together are sharpest, as in tolerance.py, for an eye that looks straight ahead."""
+    edge, steps = d["edge_deg"], np.linspace(-0.3, 0.3, 121)
+    blur = sum(w * ring.blurs(d, 0, a, 0.0, steps) ** 2 for a, w in ((0, 2.0), (min(10.0, 0.5 * edge), 2.0), (min(20.0, 0.85 * edge), 1.4)))
+    last = max(i for i, q in enumerate(d["surfaces"]) if "part" not in q)                   # after it comes the gap that the ring changes
+    return dict(d, surfaces=[dict(q, thickness=q["thickness"] + (float(steps[np.argmin(blur)]) if i == last else 0)) for i, q in enumerate(d["surfaces"])])
+
+
 def score(name, relief=None):
     d = designs.load(name)
-    if relief:
-        d = dict(d, eye_relief=relief)
+    d = focused(dict(d, eye_relief=relief) if relief else d)
     t = Tracer(d)
     edge = d["edge_deg"]
     out = dict(design=name, eye_relief_mm=d["eye_relief"], eye_pupil_mm=EYE)

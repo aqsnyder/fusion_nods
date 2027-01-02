@@ -68,7 +68,7 @@ def disc(mm, suns):
 
 
 class Eyepiece:
-    def __init__(self, name="pancake-20"):
+    def __init__(self, name="pancake-21"):
         self.d = designs.load(name)
         self.sys, self.media, self.mirrors = designs.arrays(self.d)
         self.clear = np.array([self.d["surfaces"][j]["semi"] for j, *_ in designs.steps(self.d)])

@@ -142,14 +142,14 @@
    "V that jump there": 2060.0
   },
   "Lens cell": {
-   "mm": 0.81,
+   "mm": 0.85,
    "to": "Screen, 1.03 inch micro-OLED 2560 x 2560",
-   "V that jump there": 3680.0
+   "V that jump there": 3840.0
   },
   "Field lens retaining ring": {
-   "mm": 1.3,
+   "mm": 2.37,
    "to": "Screen, 1.03 inch micro-OLED 2560 x 2560",
-   "V that jump there": 5340.0
+   "V that jump there": 8690.0
   }
  }
 }

@@ -6,10 +6,10 @@ Steady state: the temperature of the board's copper once it has stopped changing
 
 | Case | Air (°C) | Heat (W) | Hottest (°C) | Rise (K) | Hottest at | Result |
 |---|---|---|---|---|---|---|
-| Both channels without a pause, still air at 40 C, no pad | 40 | 1.05 | 188.2 | 148.2 | U1 on B.Cu | no limit set |
+| Both channels without a pause, still air at 40 C, no pad | 40 | 1.05 | 188.5 | 148.5 | U1 on B.Cu | no limit set |
 | Both channels without a pause, soft pad to the housing at 45 C | 45 | 1.05 | 68.9 | 23.9 | U1 on B.Cu | ok |
 
-No heat case has moved since the record of 2026-12-26 10:21 UTC (the board file has changed since).
+No heat case has moved since the record of 2026-12-26 13:26 UTC (same board file).
 
 ## Both channels without a pause, still air at 40 C, no pad
 
@@ -19,42 +19,42 @@ No heat case has moved since the record of 2026-12-26 10:21 UTC (the board file 
 
 |  |  |
 |---|---|
-| Heat into the board | 1.05 W: 1.01 W from the parts and 36 mW made in the rails' copper |
+| Heat into the board | 1.05 W: 1.01 W from the parts and 38.7 mW made in the rails' copper |
 | Air | 40 °C; the top face loses 8 W/(m² K) to it and the bottom face 8 |
-| Hottest copper | 188.2 °C, 148.2 K over the air, on B.Cu at (141.5, 93.0) mm, by `U1:2` |
-| Heat leaves by | the top face 0.52 W, the bottom face 0.526 W |
-| Grid | 0.25 mm, 60356 nodes; on a 0.5 mm grid the hottest point is at 186.3 °C (-1.3 % of the rise) |
+| Hottest copper | 188.5 °C, 148.5 K over the air, on B.Cu at (141.5, 93.0) mm, by `U1:2` |
+| Heat leaves by | the top face 0.522 W, the bottom face 0.527 W |
+| Grid | 0.25 mm, 60356 nodes; on a 0.5 mm grid the hottest point is at 186.6 °C (-1.3 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
-| `U1` | 0.36 | 180.7 | 188.2 |
-| `U2` | 0.19 | 168.2 | 173.3 |
-| `L1` | 0.13 | 173.7 | 177.5 |
-| `L2` | 0.13 | 173.1 | 173.5 |
-| `R25` | 0.1 | 174.0 | 176.1 |
-| `R35` | 0.1 | 165.0 | 169.3 |
+| `U1` | 0.36 | 180.9 | 188.5 |
+| `U2` | 0.19 | 168.4 | 173.6 |
+| `L1` | 0.13 | 174.0 | 177.8 |
+| `L2` | 0.13 | 173.4 | 173.8 |
+| `R25` | 0.1 | 174.3 | 176.3 |
+| `R35` | 0.1 | 165.2 | 169.6 |
 
 | Rail whose copper loss is in the case | A | mW |
 |---|---|---|
-| VBAT_IN: J1 to the fuse | 1.08 | 2.9 |
-| +BATT: fuse to both drivers | 1.08 | 8.6 |
+| VBAT_IN: J1 to the fuse | 1.2 | 3.5 |
+| +BATT: fuse to both drivers | 1.2 | 10.6 |
 | Spot LED anode: L2 to J2 | 0.94 | 13.4 |
 | Flood LED anode: L1 to J2 | 0.94 | 11.2 |
 
 | The ten hottest parts, by their pads | °C |
 |---|---|
-| `U1` | 188.1 |
-| `C25` | 178.9 |
-| `L1` | 176.2 |
-| `R25` | 175.1 |
-| `L2` | 173.2 |
-| `U2` | 173.2 |
-| `C35` | 171.4 |
-| `C24` | 171.3 |
-| `C36` | 170.6 |
-| `C23` | 170.2 |
+| `U1` | 188.3 |
+| `C25` | 179.1 |
+| `L1` | 176.4 |
+| `R25` | 175.4 |
+| `L2` | 173.5 |
+| `U2` | 173.5 |
+| `C35` | 171.7 |
+| `C24` | 171.6 |
+| `C36` | 170.9 |
+| `C23` | 170.4 |
 
-- the rails were solved with their copper at 25 °C; where it is at the 188 °C found here, copper has 63 % more resistance and makes that much more heat. Set temp_C for the rails and run again
+- the rails were solved with their copper at 25 °C; where it is at the 189 °C found here, copper has 63 % more resistance and makes that much more heat. Set temp_C for the rails and run again
 
 ## Both channels without a pause, soft pad to the housing at 45 C
 
@@ -64,10 +64,10 @@ No heat case has moved since the record of 2026-12-26 10:21 UTC (the board file 
 
 |  |  |
 |---|---|
-| Heat into the board | 1.05 W: 1.01 W from the parts and 36 mW made in the rails' copper |
+| Heat into the board | 1.05 W: 1.01 W from the parts and 38.7 mW made in the rails' copper |
 | Air | 45 °C; the top face loses 8 W/(m² K) to it and the bottom face 600 |
 | Hottest copper | 68.9 °C, 23.9 K over the air, on B.Cu at (141.5, 93.0) mm, by `U1:2` |
-| Heat leaves by | the top face 0.0141 W, the bottom face 1.03 W |
+| Heat leaves by | the top face 0.0142 W, the bottom face 1.03 W |
 | Grid | 0.25 mm, 60356 nodes; on a 0.5 mm grid the hottest point is at 67.4 °C (-6.0 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
@@ -81,15 +81,15 @@ No heat case has moved since the record of 2026-12-26 10:21 UTC (the board file 
 
 | Rail whose copper loss is in the case | A | mW |
 |---|---|---|
-| VBAT_IN: J1 to the fuse | 1.08 | 2.9 |
-| +BATT: fuse to both drivers | 1.08 | 8.6 |
+| VBAT_IN: J1 to the fuse | 1.2 | 3.5 |
+| +BATT: fuse to both drivers | 1.2 | 10.6 |
 | Spot LED anode: L2 to J2 | 0.94 | 13.4 |
 | Flood LED anode: L1 to J2 | 0.94 | 11.2 |
 
 | The ten hottest parts, by their pads | °C |
 |---|---|
 | `U1` | 68.7 |
-| `C25` | 60.7 |
+| `C25` | 60.8 |
 | `R25` | 59.5 |
 | `L1` | 58.8 |
 | `U2` | 58.3 |
@@ -120,10 +120,10 @@ No heat case has moved since the record of 2026-12-26 10:21 UTC (the board file 
 |---|---|
 | Board file | `ui-board.kicad_pcb` |
 | Board checksum (SHA-256) | `374e1b21e6d39155c6f430f092310dd13dfd9481df7635dcd290ef6f953754fe` |
-| Board commit | `1fa86563bc9d2153770c1fbd80580ad2315a0c35`, plus uncommitted changes to the board file |
+| Board commit | `4c8ccb1cde7f80f7ecbe23631184cc1837a50558` |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `ui-board.physics.toml` (SHA-256 `0131e94514bb77ae…`) |
+| Sidecar file | `ui-board.physics.toml` (SHA-256 `b34785d53dff454b…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
 | Command | `kicad-physics all ui-board.kicad_pcb` |
-| Run at | 2026-12-26 13:26:06 UTC |
+| Run at | 2027-01-02 01:59:59 UTC |

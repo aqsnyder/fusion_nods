@@ -14,7 +14,7 @@ RR25 n_Illuminator_drivers_FLOOD_LED_K 0 0.11
 XU1 n_Illuminator_drivers_FLOOD_LED_K n_Illuminator_drivers_FLOOD_DIM 0 n_BATT n_Illuminator_drivers_FLOOD_SW n_Net_U1_BOOT TPS92200D1
 
 * sources
-V_n_BATT n_BATT 0 DC 6
+V_n_BATT n_BATT 0 DC 5.4
 V_n_Illuminator_drivers_FLOOD_DIM n_Illuminator_drivers_FLOOD_DIM 0 PULSE(0 1.25 20u 100n 100n 1.5m 10m)
 
 * models
@@ -72,7 +72,7 @@ set wr_singlescale
 set wr_vecnames
 set noaskquit
 tran 2e-08 0.0015 0 2e-08
-wrdata empty-pack-6-0-v-highest-led-voltage.tran v(n_Illuminator_drivers_FLOOD_LED_K) v(n_Illuminator_drivers_FLOOD_LED_A)
+wrdata empty-pack-5-4-v-highest-led-voltage.tran v(n_Illuminator_drivers_FLOOD_LED_K) v(n_Illuminator_drivers_FLOOD_LED_A)
 quit
 .endc
 .end

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Which goggles the FPGA has room for: how long the screens may pause between two pictures, how crooked a camera may sit, with which lenses it fits, and
 how different the two of a goggle may be. Prints the tables of docs/picture-path.md: how full the memory for camera rows or the one for thermal rows gets,
-whichever gets fuller, and how far up and down the picture then reaches. The first table is about the thermal core, for docs/thermal.md: how full the memory
+whichever gets fuller, how far up and down the picture then reaches, and where the blue light ends if that has to be before the edge. The first table is about the thermal core, for docs/thermal.md: how full the memory
 for its rows gets, and how long its heat waits there.
 
     python3 limits.py       # two to three minutes on four cores
     python3 limits.py heat  # only the thermal core, a quarter of a minute
+    python3 limits.py ready # that and the eyepiece that can be bought, a minute
 """
 import concurrent.futures as cf
 import sys
@@ -26,11 +27,11 @@ CORES = [("Boson 320", *lens) for lens in ((4.3, 50.0), (6.3, 34.1), (9.1, 24.1)
 
 
 def fits(focal, *bent, apart=0, pause=g.SCR_PAUSE, **crooked):
-    """What a goggle needs at night with two such lenses, and how many degrees up and down it shows. It is as crooked as the one that all is worked out
-    for, if nothing else is said."""
+    """What a goggle needs at night with two such lenses, how many degrees up and down it shows, and how many from the middle the blue light ends. It is as crooked as
+    the one that all is worked out for, if nothing else is said."""
     unit = g.Unit(cam_bend=[g.lens(focal * (1 + s * apart / 200), *bent) for s in (-1, 1)], **crooked)
     tried = tables.choose(unit, pause)
-    return tried[unit.whole, unit.skip], tables.shows(unit)
+    return tried[unit.whole, unit.skip], tables.shows(unit), unit.blue
 
 
 def heat(core, *lens):
@@ -47,8 +48,10 @@ def heat(core, *lens):
 
 
 def cell(at):
-    share, *more = at.result()
-    return "no" if share > 1 else f"{100 * share:.0f} %, {more[0]:.1f}°" if len(more) == 1 else f"{100 * share:.0f} %, {more[0]:.1f} to {more[1]:.1f} ms"
+    share, one, two = at.result()
+    if share > 1:
+        return "no"
+    return f"{100 * share:.0f} %, " + (f"{one:.1f} to {two:.1f} ms" if two < 30 else f"{one:.1f}°" + (f", blue {two:g}°" if two < g.FIELD else ""))
 
 
 def table(title, heads, rows):
@@ -65,6 +68,11 @@ if __name__ == "__main__":
         table("Thermal core and its lens", [f"beside a low-light lens of {name}" for name, _ in lenses], cores)
         if "heat" in sys.argv:
             sys.exit()
+        large = [f"{100 * (s - 1):+g} %" if s != 1 else "as large" for s in SIZE]
+        ready = [(name, [pool.submit(fits, v[0] * s, *v[1:], eyepiece="ready-made") for s in SIZE]) for name, v in lenses]
+        table("Behind the eyepiece that can be bought, a lens draws, against its data sheet,", large, ready)
+        if "ready" in sys.argv:
+            sys.exit()
         pause = [(name, [pool.submit(fits, *v, pause=p) for p in PAUSES]) for name, v in lenses]
         turned = [(name, [pool.submit(fits, *v, cam_turn=(t, -t), cam_off=(0, 0)) for t in TURNS]) for name, v in lenses]
         beside = [(name, [pool.submit(fits, *v, cam_turn=0, cam_off=off) for off in ((0, 0), (1, 0), (0, 1), ((0, 0.5), (0, -0.5)))]) for name, v in lenses]
@@ -74,6 +82,6 @@ if __name__ == "__main__":
         table("Empty rows between two pictures of a screen, at least", [str(p) for p in PAUSES], pause)
         table("The cameras are turned against each other, each by", [f"{t:g}°" for t in TURNS], turned)
         table("The cameras look", ["straight ahead", "both 1° to the side", "both 1° down", "one 1° further down than the other"], beside)
-        table("It draws, against its data sheet,", [f"{100 * (s - 1):+g} %" if s != 1 else "as large" for s in SIZE], size)
+        table("It draws, against its data sheet,", large, size)
         table("One lens draws larger than the other by", [f"{a} %" for a in APART], apart)
         table("Focal length", [f"{100 * s:g} % shorter" for s in SHORT], others)

@@ -3659,7 +3659,7 @@
 				)
 			)
 		)
-		(property "Value" "383k"
+		(property "Value" "324k"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3705,7 +3705,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF3833X"
+		(property "MPN" "ERJ-2RKF3243X"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

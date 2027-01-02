@@ -12,7 +12,8 @@ enum { MS = 1000, SUPPLY = 20 * MS, BOOT_AT_MOST = 8000 * MS, GONE = 2000 * MS, 
 static enum { OFF, RISES, BOOTS, RUNS, FALLS, BROKEN } state;
 static uint32_t since, seen, asked, flat;       /* when its last picture was, it was asked last, and its last flat field began */
 static int failures;
-static bool may = true, wished, stops, flattens;        /* wished: by the wearer */
+static bool may = true, wished, stops = true, flattens; /* wished: by the wearer */
+static bool rests, slept;                       /* nobody looks at the heat, so it is off; it has been, and has no picture since */
 static bool wants_flat, wants_table;            /* by the core itself. A table belongs to a range of temperatures */
 static bool shutter;                            /* it moves, or may do so */
 static uint32_t moves;                          /* when that began */
@@ -91,7 +92,7 @@ static void forget(void) {                      /* what belongs to the time befo
 
 void core_start(void) {
     failures = 0;
-    stops = wished = false;
+    stops = wished = rests = slept = false;
     forget();
     if (!takes) takes = moved(unit->heat_takes, 0);
     fpga_set(FPGA_HEAT_AT, moved(due(), -(int32_t)takes));
@@ -112,6 +113,17 @@ void core_may_freeze(bool m) { may = m; }
 bool core_runs(void) { return state == RUNS && port_now() - seen < GONE; }
 bool core_flattens(void) { return flattens; }
 bool core_shutter(void) { return shutter; }
+bool core_rests(void) { return rests; }
+bool core_wakes(void) { return slept && !rests; }
+
+void core_rest(bool r) {
+    if (r == rests || (r && (leads || (state != RUNS && state != BOOTS)))) return;
+    if (r) {
+        slept = true;
+        down();
+    }
+    rests = r;
+}
 
 static void flatten(void) {
     question = wants_table ? SWITCH : FLAT;
@@ -190,10 +202,12 @@ void core_poll(void) {
     case BOOTS:
         if (alive && t > 100 * MS) {
             moves = port_now();
+            slept = false;
             now(RUNS);
         } else if (t > BOOT_AT_MOST) {
             failures += failures < 5;
             port_say("thermal core doesn't start");
+            slept = false;                      /* from here on it is a fault like others */
             down();
         }
         break;
@@ -206,7 +220,7 @@ void core_poll(void) {
         } else if (t > 10000 * MS) failures = 0;
         break;
     case FALLS:
-        if (t > EMPTIES) now(stops ? OFF : BROKEN);
+        if (t > EMPTIES) now(stops || slept ? OFF : BROKEN);
         break;
     case BROKEN:
         if (stops) now(OFF);
@@ -216,6 +230,10 @@ void core_poll(void) {
         }
         break;
     case OFF:
+        if (!stops && !rests) {
+            core_start();
+            slept = true;
+        }
         break;
     }
 }

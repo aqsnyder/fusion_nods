@@ -1,0 +1,17 @@
+{
+ "of": "a21a2f3a13109255",
+ "lenses": {
+  "1": {
+   "grams": 3.0,
+   "off_the_equation_um": 0.0005
+  },
+  "2": {
+   "grams": 4.75,
+   "off_the_equation_um": 0.0005
+  },
+  "3": {
+   "grams": 5.43,
+   "off_the_equation_um": 0.0008
+  }
+ }
+}

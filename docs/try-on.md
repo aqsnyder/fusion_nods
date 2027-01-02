@@ -27,7 +27,7 @@ Every piece has its settings in it. Choose your build plate and your filaments, 
 | 1. Head, chin and pods | `head.stl`, `chin.stl`, `pod.stl` twice | 5 h 01 min | 186 g of PLA |
 | 2. Small pieces | `carrier.stl`, `bridge.stl`, `shoe.stl`, `plug.stl`, `flap-hole.stl`, `flap-near.stl`, `camera-ring.stl` | 1 h 50 min | 42 g of PLA |
 | 3. Battery pack | `pack.stl` | 2 h 47 min | 63 g of PLA |
-| 4. Eyecups and their caps, soft | `eyecup.stl` twice, `day-cap.stl` twice | 1 h 00 min | 21 g of TPU |
+| 4. Eyecups and their caps, soft | `eyecup.stl` twice, `day-cap.stl` twice | 1 h 01 min | 21 g of TPU |
 
 - **Begin with plate 2.** It shows whether shoe, screws and rods fit, before the long one runs.
 - **PLA does for all but the eyecups and their caps.** It goes soft in a hot car.

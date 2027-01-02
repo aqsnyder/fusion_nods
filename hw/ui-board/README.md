@@ -28,7 +28,7 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
 
 ![Architecture: what is on it, what runs between, and where each supply comes from](architecture/ui-board_architecture.svg)
 
-- **Supply.** 2S battery (6.0-8.4 V) through a 3 A fuse. 3.4 V from board A for the logic.
+- **Supply.** 2S battery (5.4-8.4 V) through a 3 A fuse. 3.4 V from board A for the logic.
 - **Drivers.** One TPS92200D1 buck per channel. It holds 99 mV across a 0.11 ohm resistor, so 0.90 A, and 0.94 A
   at most, whatever the FPGA or firmware does.
 - **Inductors.** 2.2 uH. For a steady loop TI wants the inductor's current to [swing by more than 300 mA](https://www.ti.com/lit/ds/symlink/tps92200.pdf)
@@ -74,7 +74,7 @@ both anchor pads lie at the same places (Q-48, see [`hw/lib/CHECKED.md`](../lib/
 `spice-models/` holds stand-ins made from the data sheets. They answer whether the parts round the driver suit it, not
 how stable TI's own control loop is.
 
-- The LED current holds at 0.90 A from an empty pack (6.0 V, highest LED voltage) to a full one, and does not overshoot.
+- The LED current holds at 0.90 A from an empty pack (5.4 V, highest LED voltage) to a full one, and does not overshoot.
 - Light is steady *about 0.6 ms* after a cold start and gone *about 0.05 ms* after the strobe ends.
 - Level: 100 k at DIM loads the divider, so full current needs 84.5 % duty. At the 80 % first noted here it is 89 %.
 - The level settles in 2.5 ms and keeps between strobes. Without arm, the strobe does nothing.

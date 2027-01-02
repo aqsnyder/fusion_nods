@@ -71,7 +71,7 @@ REGISTERS = max(int(r["address"], 0) for r in tables.REGS.values()) + 1
 BENCH = [ROOT / "tools" / f for f in ("goggle.toml", "bench.toml")]
 UNITS = {"calibration.bin": g.Unit(), "other.bin": g.OTHER, "bench.bin": calibration.optics(calibration.read(BENCH))}           # what the calibrations are of
 TESTS = ["same", "chip:same", "other:same", "other:start", "other:night:walking", "other:still", "other:dusk", "other:lamps", "speed:largest", "speed:usual", "chip:start", "chip:bench", "chip:kit", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "chip:stuck", "chip:paints", "chip:update", "chip:crash", "chip:volts",
-         "wire", "update", "line", "refusals", "choice", "trial", *(f"cuts:{i}" for i in range(4)), "frames", "start", *(f"night:{h}" for h in WALKS), "still", "shot", "dusk", "step", "keys", "stuck", "signs", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "sun", "reckons", "beside", "pack", "lamps", "volts", "gyro", *(f"chance:{i}" for i in range(1, 5))]
+         "wire", "update", "line", "refusals", "choice", "trial", *(f"cuts:{i}" for i in range(4)), "frames", "start", *(f"night:{h}" for h in WALKS), "still", "shot", "dusk", "step", "keys", "stuck", "signs", "stow", "saves", "alone", "faults", "battery", "pulled", "cold", "hot", "sun", "reckons", "beside", "pack", "lamps", "volts", "gyro", *(f"chance:{i}" for i in range(1, 5))]
 
 
 def stamp():
@@ -223,7 +223,7 @@ def in_the_fpga(dump, said, unit):
     """Everything that stands in the FPGA after the start, against the tables' own calculation."""
     a = np.fromfile(dump, "<u4")
     reg, table = a[:REGISTERS], a[REGISTERS:].reshape(8, 65536)
-    want, _ = tables.make(unit, half=True, hot=160, smooth=64, noise=calm.settings(), sign=(signs.picture(), signs.registers(light=60)))
+    want, _ = tables.make(unit, half=True, hot=160, smooth=64, noise=calm.settings(), sign=(signs.picture(), signs.registers(light=60, eyepiece=unit.eyepiece)))
     differ = 0
     for address, v in ((int(x), int(y)) for x, y in want):
         if address >= 0x10000 and address >> 16 not in (tables.TABLE["SIGNS"] >> 16,):

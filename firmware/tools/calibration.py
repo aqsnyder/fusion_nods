@@ -58,7 +58,7 @@ def optics(t):
     cams, thermal, eyes = [t["camera_left"], t["camera_right"]], t["thermal"], t.get("eyepieces", {})
     by_its_sheet, core = g.lens(*g.LENSES[t["cameras"]["lens"]]), g.Core(*g.CORES[thermal["core"]], *thermal["lens"])
     made = g.Unit([c["turn"] for c in cams], [c["off"] for c in cams], thermal["turn"], thermal["off"], thermal["distance"], [c.get("bend", by_its_sheet) for c in cams],
-                  thermal.get("bend", g.STRAIGHT), eyes.get("fringe", ((0, 0), (0, 0))), eyes.get("bright", (1, 1)), core=core)
+                  thermal.get("bend", g.STRAIGHT), eyes.get("fringe", ((0, 0), (0, 0))), eyes.get("bright", (1, 1)), core=core, eyepiece=eyes.get("kind", "custom"))
     tables.choose(made)
     return made
 
@@ -74,6 +74,7 @@ bend = {n(goggle.thm_bend)}
 distance = {n(goggle.distance)}
 
 [eyepieces]
+kind = "{goggle.eyepiece}"
 fringe = {n(goggle.fringe)}
 bright = {n(goggle.bright)}
 """
@@ -103,7 +104,7 @@ def runs(words):
 
 def fpga(t, goggle):
     """What day and night have in common, what is only right by day, and at night. And when the thermal core's first pixel is due by day and at night."""
-    sign = signs.picture(), signs.registers(t["signs"]["off"], t["signs"]["line_off"], light=t["signs"]["light"])
+    sign = signs.picture(), signs.registers(t["signs"]["off"], t["signs"]["line_off"], light=t["signs"]["light"], eyepiece=goggle.eyepiece)
     keep = {int(r["address"], 0): n for n, r in tables.REGS.items() if n not in OURS}
     made, due = [], []
     for half in (False, True):

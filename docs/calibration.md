@@ -26,17 +26,17 @@ Six made-up goggles, each photographed and corrected once. Degrees, root of the 
 
 | | Before | After | At most, anywhere | Good enough |
 |---|---|---|---|---|
-| Between the eyes, up and down | 0.25 to 1.65 | **0.02 to 0.05** | 0.11 | *0.1* |
-| Between the eyes, sideways | 0.26 to 1.19 | **0.02 to 0.06** | 0.16 | *0.15* |
-| Heat, from what is warm | 0.36 to 1.30 | **0.03 to 0.06** | 0.17 | *0.1* |
-| Battery, mode and cross, between the eyes | 0.45 to 0.87 | **0.01 to 0.05** | 0.07 | *0.05* |
-| Things, from where they really are | 0.56 to 1.37 | **0.05 to 0.06** | 0.14 | |
+| Between the eyes, up and down | 0.25 to 1.66 | **0.02 to 0.05** | 0.18 | *0.1* |
+| Between the eyes, sideways | 0.28 to 1.21 | **0.03 to 0.07** | 0.21 | *0.15* |
+| Heat, from what is warm | 0.36 to 1.31 | **0.04 to 0.07** | 0.20 | *0.1* |
+| Battery, mode and cross, between the eyes | 0.45 to 0.87 | **0.01 to 0.06** | 0.07 | *0.05* |
+| Things, from where they really are | 0.57 to 1.38 | **0.05 to 0.08** | 0.17 | |
 
 Why that is good enough:
 
 - **Between the eyes** the AN/PVS-5 may have [at most half a degree up and down and 1 degree sideways](https://nightvisionequipmentemittedreflec.emilspec.com/MIL-PRF-49065/page5.html). In [a test with three observers](https://www.academia.edu/76538537/Comprehensive_Guidelines_for_Binocular_Display_Alignment)
   a quarter of a degree up and down was still comfortable.
-- **Signs** lie over the picture, and there the eye is stricter: in the same test 0.05° didn't disturb and 0.1° did.
+- **Signs** lie over the picture, and there the eye is stricter: in the same test 0.05° didn't disturb and 0.1° did. One of the six goggles came out at 0.06, because the two small cameras stood a little beside their places in the stand. No photograph shows that.
 - **Heat:** 0.1° is a little more than one of the core's pixels.
 
 Both screens come out equally bright as well. In the made-up goggles one was up to 1.4 times as bright as the other.
@@ -73,11 +73,12 @@ and all did as well as the others. At 0.3 °C the program doesn't find the dots 
 | | How exact | Why |
 |---|---|---|
 | The small cameras 64 mm apart | *0.3 mm* | 0.01° in the signs |
-| Each behind the middle of its eyepiece | *1 mm* | *0.04°* at most, by a ray trace of the eyepiece |
+| Each behind the middle of its eyepiece | *1 mm* | Up to *0.05°* in the outer parts of the picture, and 0.06° for every dioptre that the eyepiece isn't set to infinity ([ray trace](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/optics/README.md#when-an-eyepiece-is-turned)) |
 | The stand level with the board | *half a degree* | That puts 0.03° between your eyes, up and down |
 | 1.3 m to the board | *3 mm* | Hardly matters |
 
-These sizes are in [`calibration/board.toml`](https://github.com/aqsnyder/fusion_nods/blob/main/calibration/board.toml). Set the eyepieces 64 mm apart and sharp for your eyes, and take the eyecups off. Afterwards you can slide them to the width of your eyes: that [tilts a picture](mechanical.md#do-the-eyepieces-slide) by *one arcminute* as a rule, less than a pixel.
+These sizes are in [`calibration/board.toml`](https://github.com/aqsnyder/fusion_nods/blob/main/calibration/board.toml). Set the eyepieces 64 mm apart and take the eyecups off.
+**Both rings go to infinity:** screw each in as far as it goes, then back by one turn and 13 of the 30 grooves of its grip. The picture then stands as far away as the real things do, and it doesn't matter that a small camera never stands quite behind the middle. Afterwards you can turn them to your eyes, and slide them to the width of your eyes: that [tilts a picture](mechanical.md#do-the-eyepieces-slide) by *one arcminute* as a rule, less than a pixel.
 
 ## First: the lenses in the middle of their eyepiece
 
@@ -86,24 +87,26 @@ Turn an eyepiece to make it sharp, and its lenses turn with it. They never sit q
 
 | Up and down between the eyes, when both eyepieces were turned by | As drawn: half of all goggles, nine in ten | With the lenses pushed to their place |
 |---|---|---|
-| 1 dioptre, a third of a turn | *0.22, 0.53°* | *0.03, 0.06°* |
-| 2 dioptres | *0.25, 0.60°* | *0.03, 0.07°* |
-| 3 dioptres, nearly a whole turn | *0.07, 0.16°* | *0.01, 0.02°* |
+| 1 dioptre, a third of a turn | *0.24, 0.58°* | *0.03, 0.07°* |
+| 2 dioptres | *0.28, 0.65°* | *0.03, 0.08°* |
+| 3 dioptres, nearly a whole turn | *0.07, 0.17°* | *0.01, 0.02°* |
 
-For goggles in aircraft [the limit is 0.3°](https://inframet.com/Data_sheets/NCER.pdf), for this one 0.1 (DSP-6). What counts is the front pair of lenses, five times as much as the one behind it, and it lies in a bore that is up to 0.18 mm wider than its edge.
+For goggles in aircraft [the limit is 0.3°](https://inframet.com/Data_sheets/NCER.pdf), for this one 0.1 (DSP-6). What counts is the front pair of lenses, more than ten times as much as the one behind it, and it lies in a bore that is up to 0.18 mm wider than its edge.
 Those who mount lenses [do this about it](https://wp.optics.arizona.edu/optomech/wp-content/uploads/sites/53/2016/08/26-Mounting-of-lenses-1.pdf): turn, see how far the picture wanders, push, turn again, and only then glue (D-127).
 
 1. The goggle is together and runs. Only the front pair of each eyepiece, with the glass that lies on it in optical gel, has no silicone round it yet. Three strips of
    [polyester film](https://www.zoro.com/precision-brand-shim-stock-assortment-5-x-20-pk14-44905/i/G0396654/), as thick as just go in, hold it at its rim, a third of the circle from one to the next: *0.05 to 0.09 mm*.
 2. Lay the goggle on its front, so that the eyepieces look up, on a thick cloth that covers its lenses. A small camera looks into the eyepiece from above, as in the stand. The setting HEAT ACROSS shows the cross.
 3. Screw the eyepiece in as far as it goes and photograph the cross: `left-0.jpg`. Turn it anticlockwise by 6 of the 30 grooves of its grip: `left-6.jpg`, and so on to `left-24.jpg`. Neither goggle nor camera may move meanwhile.
-4. `python3 calibration/centre.py PHOTOS` says, of the first made-up eyepiece: *left: the lenses sit 0.128 mm off, and the picture moves by up to 0.78°. With the ring as it stands in left-24, push them that far to where an hour hand stands at 4:20, as you look into the eyepiece*.
+   The small camera's focus stays at 3.3 dioptres (`--lens-position 3.3`), in the middle of what the ring goes through.
+4. `python3 calibration/centre.py PHOTOS` says, of the first made-up eyepiece: *left: the lenses sit 0.125 mm off, and the picture moves by up to 0.88°. With the ring as it stands in left-24, push them that far to where an hour hand stands at 4:20, as you look into the eyepiece*.
 5. Set the three strips so that one of them lies right across from there. That one gets thicker by so much, the other two thinner by half of it. Then once more from 3, until the program says good:
    0.015 mm or less.
 6. Silicone round the glass, between the strips. When it has set, the strips come out, their three places are filled, and the eyepiece is unscrewed again and lies for a week, like
    [everything that is bonded](mechanical.md#glue-sealant-and-grease). No silicone on the plastic lenses themselves: in the heat they grow more than the cell.
 
-In the trial six made-up eyepieces sat *0.04 to 0.14 mm* off. One push, as far and to where the program says, leaves *0.003 to 0.007 mm*.
+In the trial six made-up eyepieces sat *0.04 to 0.14 mm* off. One push, as far and to where the program says, leaves *0.001 to 0.009 mm*. The small camera stood *0.4 to 1.4 mm* beside the eyepiece's middle. For such a camera
+the cross doesn't only run on a circle, it also drifts, because the ring moves the picture nearer or further away. The program takes that out, and it notices when two grooves were miscounted.
 
 ## How it goes
 
@@ -152,14 +155,14 @@ python3 firmware/tools/update.py send goggle.zip                                
 
 | | First photographs | Second photographs |
 |---|---|---|
-| Between the eyes, up and down | 0.942° TOO MUCH: 0.1° would be good | 0.014° good |
-| Between the eyes, sideways | 0.263° TOO MUCH: 0.15° would be good | 0.017° good |
-| Signs, between the eyes | 0.881° TOO MUCH: 0.05° would be good | 0.013° good |
-| Left: heat from what is warm | 0.284° TOO MUCH: 0.1° would be good | 0.029° good |
-| Right: heat from what is warm | 0.475° TOO MUCH: 0.1° would be good | 0.029° good |
+| Between the eyes, up and down | 0.920° TOO MUCH: 0.1° would be good | 0.025° good |
+| Between the eyes, sideways | 0.280° TOO MUCH: 0.15° would be good | 0.024° good |
+| Signs, between the eyes | 0.876° TOO MUCH: 0.05° would be good | 0.009° good |
+| Left: heat from what is warm | 0.285° TOO MUCH: 0.1° would be good | 0.032° good |
+| Right: heat from what is warm | 0.476° TOO MUCH: 0.1° would be good | 0.034° good |
 
 One round was enough for all six, of which four have the [longer lens](low-light.md#the-lens) and two the shorter one, and for a seventh whose data belonged to the other kind of lens, so that things appeared 9 degrees from where they are.
-An eighth had the bench's [Boson 320 behind its 6.3 mm lens](thermal.md#which-lens-the-stand-in-should-have), which sees 15 of the dots and not 50. Its heat still came out within 0.08° of what is warm (rms), 0.27 at most.
+An eighth was the bench, with its [Boson 320 behind a 6.3 mm lens](thermal.md#which-lens-the-stand-in-should-have), which sees 15 of the dots and not 50, and with the [ready-made eyepiece](display-optics.md#the-eyepiece-that-can-be-bought). Its heat still came out within 0.07° of what is warm (rms), 0.24 at most.
 
 ### What it refuses
 
@@ -176,7 +179,7 @@ It also says how crooked cameras and core sit, how far up and down the picture w
 
 ### On the bench, with one eye
 
-The prototype has one camera, one eyepiece and the Boson 320. The left photographs alone do for it: things came out within 0.07° of where they are and heat within 0.08° (rms), 0.16 and 0.25 at most.
+The prototype has one camera, one eyepiece and the Boson 320. The left photographs alone do for it: things came out within 0.08° of where they are and heat within 0.07° (rms), 0.25 and 0.24 at most.
 
 ## What only a real goggle can show
 

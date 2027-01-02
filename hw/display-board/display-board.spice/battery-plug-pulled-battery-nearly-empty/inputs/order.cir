@@ -10,7 +10,7 @@
 .param vldo=0.8
 .param ron=0.045
 .param cstore=80u
-.param vb=6.0
+.param vb=5.4
 .param prest=6
 .param t1=160m
 .param t2=21

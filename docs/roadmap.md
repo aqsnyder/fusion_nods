@@ -38,12 +38,12 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] The lens cell stops before a lens can touch the screen, 2026-12-23 ([Mechanical](mechanical.md#what-is-still-a-guess)).
 - [x] A near lens in one of the two flaps for hands and maps, ray traced and drawn, 2026-12-23 (D-83, [close work](low-light.md#close-work)). Left: which strength (Q-92).
 - [ ] Mount shoe measured (Q-32). **Done when** the model has its real holes and height.
-- [x] The battery cable unplugs at the goggle, as on an AN/PVS-31A: chosen by Aaron (D-57), 2026-12-22, under the mount since 2026-12-23 (D-65). Left: drawings and a quote (Q-72, Q-73).
+- [x] The battery cable unplugs at the goggle, as on an AN/PVS-31A, and under the mount, 2026-12-23 (D-57, D-65). Left: drawings and a quote (Q-72, Q-73).
 - [x] Board D takes its screen's supplies down in the right order when a plug is pulled, 2026-12-23 (D-71). Laid out again 2027-01-01 with a switch that limits its current and a sensor for warmth and damp (D-144). Left: to measure the first one (Q-102).
 - [x] Boards A, B, D, E and F drawn and laid out in their outlines from the model, 2026-12-22, and run through every KiCad tool. Each board's README says what is open.
 - [x] Thermal flex, camera flex and light boards drawn ([boards](boards.md)). Left before an order: Q-71.
 - [x] Each KiCad board in the model in place of its blocks, 2026-12-22 ([fit check](mechanical.md#mcad-and-ecad-stay-in-step)).
-- [x] Drawings with threads, fits and tolerances for the 25 metal parts, and STEP files for all 30 parts to make, 2026-12-23, for v0.15 on 2026-12-31, for v0.15.4 on 2027-01-01 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). No shop has seen them yet. The housing waits for FLIR's drawing of the core (Q-28).
+- [x] Drawings with threads, fits and tolerances for the 25 metal parts, and STEP files for all 30 parts to make, for v0.15.6 on 2027-01-02 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). No shop has seen them yet. The housing waits for FLIR's drawing of the core (Q-28).
 - [x] The data sheet of every chip read to its end and held against the design, 2026-12-25 (D-99 to D-113).
 - [x] Every sheet and layout of all ten boards looked at with [kicad-review](https://github.com/aqsnyder/kicad-review), and every circuit gone through once more,
   2026-12-31: none was wrong. Board A got capacitors at the FPGA's quiet balls, and each board an architecture drawing and [notes for a reviewer](boards.md#tool-flow).
@@ -52,7 +52,7 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] A [printed goggle to try on](try-on.md): thirteen files with the real outside, weight and balance, 2026-12-24 (D-92).
 - [ ] That goggle tried on the helmet and behind an unloaded rifle, before any metal is cut (Q-32). **Done when** its [nine questions](try-on.md#what-to-find-out) are answered.
 - [ ] Fog before its eyes and ice on its keys, tried in the cold (Q-110, Q-111).
-- [ ] A quote for the custom pancake lens (Q-21). Needs Aaron's go-ahead.
+- [ ] A quote for the custom pancake lens, by its [drawing](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/parts/FN-104.pdf) (Q-21, D-148). Asked 2027-01-01.
 
 ## Phase 1: monocular bench prototype
 
@@ -91,7 +91,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 - [ ] Efinity project for the kit, with Efinix's CSI-2 and DSI cores and its memory controller. The tool is free, but Aaron has to [register with Efinix and ask for the licence](https://www.efinixinc.com/products-efinity.html).
 - [ ] Trial place and route of the two-eye design (Q-15), and the power estimate from it (Q-57). Our own count says 66 % of the logic and 80 % of the memory blocks.
 - [ ] The screen adapter (D-95) built with board D and tried by [its list](https://github.com/aqsnyder/fusion_nods/blob/main/hw/screen-adapter/README.md#first-power-up). It is drawn, routed and through every check since 2026-12-24.
-- [ ] Screen over MIPI DSI, first from a test pattern: 1,616 rows and 66 empty ones, or 1,760 and 24, by the lens, turned by 180 degrees (Q-86). Then on the common frame counter (LAT-3). **Done when** the phase between sensor and panel is fixed and measured.
+- [ ] Screen over MIPI DSI, first from a test pattern: 1,632 rows and 35 empty ones, or 1,760 and 24, by the lens, turned by 180 degrees (Q-86). Then on the common frame counter (LAT-3). **Done when** the phase between sensor and panel is fixed and measured.
 - [ ] IMX585 over CSI-2: all its rows, then only those that are shown (Q-98). **Done when** frames are captured and checked.
 - [ ] A Boson's pixels in the picture. **Done when** heat lies where the low light shows its source (REG-1).
 - [ ] The slow lines tried on the kit: a camera and a screen switched on and set up through the FPGA.
@@ -113,7 +113,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 
 - [ ] [Latency rig](processing.md#measuring-it): a blink of light before the camera, hot water behind a turning disc before the core, a photodiode at the screen's lens, a scope on all of it (LAT-4). **Done when** the low-light figure is in [Processing and latency](processing.md).
 - [ ] Printed bench mount: the screen module straight behind one camera, and the Boson 31 mm beside it, as in the goggle (D-59).
-- [ ] Look through the ready-made pancake lens, with and without glasses, and decide on the custom pair (Q-21).
+- [ ] Look through the ready-made pancake lens at a letter chart, measure it (Q-119), and decide on the custom pair (Q-21).
 - [x] How a goggle is calibrated: a board with dots that low light and heat both see, photographs through the eyepieces, and the program that works out the goggle's data from them. Written and tried on made-up goggles 2026-12-24 (D-94): [how it goes, and what came out](calibration.md).
 - [x] How the lenses of an eyepiece get to the middle of the ring that turns them, so that the picture stays put when the wearer makes it sharp. Five photographs say which way to push. Tried on made-up eyepieces 2026-12-26 (D-127): [how it goes](calibration.md#first-the-lenses-in-the-middle-of-their-eyepiece).
 - [ ] The calibration on the bench: the board with dots made, one small camera behind the lens (REG-1, Q-99). **Done when** the program calls the second round good.
@@ -138,7 +138,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 
 ## Phase 4: optics and housing
 
-- [ ] Eyepieces: the custom pancake pair, or pods redrawn around the ready-made modules (Q-21).
+- [ ] Eyepieces: the custom pancake pair, or the ready-made ones in [their own pod body](mechanical.md#the-pod-for-the-ready-made-eyepiece) (Q-21, D-152).
 - [ ] The machined set, from a model that has the [measured lens](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) in it (Q-34), after the [printed one](try-on.md) has been on the helmet (0B). Each part [on a scale](mechanical.md#where-the-last-10-g-came-off) as it comes (MEC-1).
 - [ ] Bare battery socket at 20 m of water, before the bridge is cut ([what falls short](toughness.md#what-falls-short)).
 - [ ] The battery pack with one cell that is made to fail, outdoors or at a test house (PWR-5, Q-104), before anyone wears one. Until then a camera battery on a plate runs the goggle (D-132). One good cell in a freezer (Q-109).
@@ -164,7 +164,7 @@ From section 14 of the study, brought up to the wide layout.
 | # | Risk | What is done about it |
 |---|---|---|
 | 1 | The Boson+ is a single $5,847 part with no spare, and distributor stock is thin | Board C and the gateware are proven on a Boson 320 first (THM-4) |
-| 2 | The custom pancake lens costs more than the thermal core, and ghosts and film flatness are not in the ray trace | Start with ready-made pancake lenses; ask for a quote and one sample before a pair (Q-21) |
+| 2 | The custom pancake lens costs more than the thermal core, its films have to be flat and lie true, and one face has to be smoother than its makers promise (Q-117) | Start with ready-made pancake lenses; ask for a quote and one sample before a pair (Q-21) |
 | 3 | The f/1.0 board lenses may be soft wide open, or focus infrared elsewhere | Samples of both on a bought module before anything depends on them (Q-34). An 8 mm f/1.4 is the fallback, with a longer housing |
 | 4 | Ti180 factory lead time is 75 weeks | Buy the kit and loose devices early. The Topaz Tz170 fits the same pads, and its kit does for the bench (D-88) |
 | 5 | On dark nights the low-light picture doesn't match an image tube: in clear starlight the tube makes use of *4 times* as much light | [Noise reduction](picture-path.md#by-starlight) wins part of it back, [longer exposures](picture-path.md#longer-exposures-while-the-head-is-still) more while the head is still. SiOnyx's camera would be a better sensor (D-81). Heat and our own infrared light stand in below that. What to expect: [Low light](low-light.md#what-to-expect-at-night), [against the tube](pvs-31a.md#in-the-dark) |

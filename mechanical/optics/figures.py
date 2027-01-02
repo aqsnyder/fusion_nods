@@ -27,14 +27,16 @@ plt.rcParams.update({"font.family": ["Liberation Sans", "DejaVu Sans"], "font.si
                      "axes.titlesize": 13, "axes.titleweight": "bold", "figure.facecolor": PAGE, "savefig.facecolor": PAGE})
 SHOW = [("eyepiece-50", "Tube eyepiece, 50° view", "straight path, 22 mm eye relief"),
         ("pancake-12", "Pancake like those on sale, 90°", "folded path, 12 mm eye relief (stand-in design)"),
-        ("pancake-20", "Custom pancake lens, 72° view", "folded path, 20 mm eye relief, clears eye protection")]
+        ("pancake-21", "Custom pancake lens, 72° view", "folded path, 20 mm to the lens, 19 mm to the glass before it")]
 
 
 def lens(ax, d, z0):
     """Fill the lens elements of a design. z is the distance from the eye."""
     z, s = z0, d["surfaces"]
     for i, q in enumerate(s):
-        if q["material"]:
+        if q["material"] == "PMMA" and q["thickness"] < 0.5:    # the second stack of films, on the rear face of the front pair
+            ax.fill([z, z + 0.35, z + 0.35, z], [-17.45, -17.45, 17.45, 17.45], facecolor=ORANGE, lw=0, zorder=2)
+        elif q["material"]:
             r = max(q["semi"], s[i + 1]["semi"])
             y = np.linspace(-r, r, 201)
             a, b = z + designs.face(q, y), z + q["thickness"] + designs.face(s[i + 1], y)
@@ -56,7 +58,7 @@ def rays(ax, t, fracs, n=7, lw=0.8):
 
 def layout():
     """The lenses at one scale, with rays traced from the eye's pupil to the screen."""
-    data = [designs.load(n) for n, *_ in SHOW]
+    data = [check.focused(designs.load(n)) for n, *_ in SHOW]
     fig, axes = plt.subplots(1, 3, figsize=(15.5, 5.6), sharey=True)
     for ax, d, (_, title, sub) in zip(axes, data, SHOW):
         t = check.Tracer(d)
@@ -96,7 +98,7 @@ def spots():
     p = check.pupil(8) * check.EYE / 2
     box = 9
     for r, (name, title) in enumerate(rows):
-        d = designs.load(name)
+        d = check.focused(designs.load(name))
         t = check.Tracer(d)
         for c, frac in enumerate(fracs):
             ax, deg = axes[r, c], d["edge_deg"] * frac
@@ -118,7 +120,7 @@ def spots():
                 s.set(visible=True, color=HAIR)
             ax.set_title("%.0f°" % deg if frac else "straight ahead", fontsize=10.5, fontweight="normal", color=SOFT, pad=4,
                          loc="center")
-            ax.text(0.04, 0.04, "%.1f px" % q["blur_pixels"], transform=ax.transAxes, fontsize=10.5)
+            ax.text(0.04, 0.04, "%.1f px" % q["blur_pixels"], transform=ax.transAxes, fontsize=10.5, bbox=dict(fc="white", ec="none", pad=1.5, alpha=0.85))
         axes[r, 0].text(0, 1.2, title, transform=axes[r, 0].transAxes, fontsize=12.5, fontweight="bold")
     axes[-1, 0].plot([-5, 5], [-10.6, -10.6], color=INK, lw=1.5, clip_on=False)
     axes[-1, 0].text(0, -11.2, "10 arcminutes", ha="center", va="top", fontsize=10.5)
@@ -134,7 +136,7 @@ def sharpness():
     fig, axes = plt.subplots(1, 2, figsize=(12.6, 4.6), sharey=True)
     for ax, key, title in ((axes[0], "straight", "Eye looking straight ahead"), (axes[1], "gaze", "Eye turned to look at the point")):
         for (name, label, _), colour in zip(SHOW, (BLUE, ORANGE, AQUA)):
-            d = designs.load(name)
+            d = check.focused(designs.load(name))
             t = check.Tracer(d)
             top = d["edge_deg"] if key == "straight" else min(d["edge_deg"], 22)
             a = np.linspace(0, top, 13)

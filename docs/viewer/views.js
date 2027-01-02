@@ -46,12 +46,12 @@ export const STILLS = [
     ],
   },
   {
-    id: 'pod', title: 'Display pod, one for each eye', size: [2900, 1240], layout: 'rows', text: 27,
+    id: 'pod', title: 'Display pod, one for each eye', size: [2900, 1240], layout: 'rows', text: 26,
     set(s) { const p = only(s, units(s, 'pod:left')); apart(s, 'pod'); s.thread(p.filter((q) => fasteners.test(q.name))); s.frame(p, 60, 18, [0.05, 0.15, 0.96, 0.85]); },
     labels: [
       ['pod/Screw M1.6 x 3*', 'Screw M1.6 x 3'], ['pod/Pod cover', 'Pod cover'], ['pod/Drying bag*', 'Drying bag', 'on the cover'], ['pod/O-ring 41*', 'O-ring 41 x 1'], ['pod/Screw M1.6 x 8*', 'Screw M1.6 x 8'], ['pod/Board D*', 'Board D', 'screen supplies'], ['pod/Thermal pad*', 'Thermal pad 0.8'], ['pod/Display carrier', 'Display carrier', 'heat sink'],
-      ['pod/Screen tail', 'Screen tail'], ['pod/Screen, 1.03*', 'Micro-OLED screen', '1.03 inch'], ['pod/Pod body', 'Pod body'], ['pod/Set screw*', 'Drag screw'], ['pod/Drag pellet*', 'Nylon and rubber', 'give the slide its drag'], ['pod/O-ring 33*', 'O-ring 33 x 1', 'seals the lens cell'], ['pod/Stop line*', 'Stop line', 'nylon', 'bottom'],
-      ['pod/Field lens ret*', 'Retaining ring'], ['pod/Lens 3*', 'Lens 3', 'field lens'], ['pod/Lens cell', 'Lens cell', 'turns to focus'], ['pod/Lens 2*', 'Lens 2', 'half mirror'], ['pod/Lens 1*', 'Lens 1', 'polariser film'], ['pod/Cover glass*', 'Cover glass'],
+      ['pod/Screen tail', 'Screen tail'], ['pod/Screen, 1.03*', 'Micro-OLED screen', '1.03 inch'], ['pod/Pod body', 'Pod body'], ['pod/Set screw*', 'Drag screw'], ['pod/Drag pellet*', 'Nylon and rubber', 'give the slide its drag'], ['pod/O-ring 33*', 'O-ring 33 x 1', 'seals the cell'], ['pod/Stop line*', 'Stop line', 'nylon', 'bottom'],
+      ['pod/Field lens ret*', 'Retaining ring'], ['pod/Lens 3*', 'Lens 3', 'field lens'], ['pod/Lens cell', 'Lens cell', 'turns to focus'], ['pod/Rear films*', 'Rear films', 'second polariser'], ['pod/Lens 2*', 'Lens 2'], ['pod/Lens 1*', 'Lens 1', 'half mirror'], ['pod/Front films*', 'Front films', 'polarisers'], ['pod/Cover glass*', 'Cover glass'],
       ['pod/Eyepiece front ring', 'Front ring'], ['pod/Eyecup', 'Eyecup'],
     ],
   },
@@ -162,7 +162,7 @@ export const STILLS = [
     id: 'cut-cable', title: 'Where a pod cable leaves the housing: a silicone boot, closed at both ends', size: [2400, 1100],
     set(s) {
       const p = only(s, units(s, 'head', 'camera', 'pod:left'));
-      s.fade([...units(s, 'camera'), ...s.pick('pod/Lens*', 'pod/Cover glass*', 'pod/Field lens*', 'pod/Eyecup', 'pod/Eyepiece front ring', 'pod/Stop line*', 'pod/O-ring 33*', 'head/Camera flex', 'head/Lens flap*', 'head/Near lens*', 'head/Shoulder screw*', 'head/Spring*', 'head/Battery wires*', 'head/Mount bridge', 'head/Dovetail*', 'head/Shoe screw*')], 0);
+      s.fade([...units(s, 'camera'), ...s.pick('pod/Lens*', 'pod/Front films*', 'pod/Rear films*', 'pod/Cover glass*', 'pod/Field lens*', 'pod/Eyecup', 'pod/Eyepiece front ring', 'pod/Stop line*', 'pod/O-ring 33*', 'head/Camera flex', 'head/Lens flap*', 'head/Near lens*', 'head/Shoulder screw*', 'head/Spring*', 'head/Battery wires*', 'head/Mount bridge', 'head/Dovetail*', 'head/Shoe screw*')], 0);
       s.cut(P(1, 0, 0), 32.2, p.filter((q) => !/^Eye-spacing pin/.test(q.name)));
       s.frame(s.pick('head/Bottom cover', 'head/Pod cable boot:left', 'pod/Pod cover:left', 'pod/Board D*:left'), 90, 0, [0.28, 0.16, 0.7, 0.93], 4);
     },

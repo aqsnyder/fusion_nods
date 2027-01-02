@@ -7,12 +7,12 @@
 
 Needs Verilator 5 and numpy, and Pillow for the pictures. Seven runs of the whole path: two through the display modes, one of them ending
 with a thermal core that stops, one by starlight with the noise reduction on, one of a grid for measuring where things appear, two, by
-day and by starlight, of another goggle, and one of it with the smaller thermal core that stands in on the bench. The first goggle's lenses
-draw large, so its screens leave rows out, and the other one's draw small, so its cameras read fewer rows. By day the other goggle's cameras
-have only just started, and later its left one is missing for a picture. Before them two short ones: the control over SPI, with everything
-that hangs on the slow lines, and what cuts the picture out of all that a camera sends. What makes 8 bits of the thermal core's 16 runs alone
-for both sizes of core and has to agree to the last bit. The noise reduction also runs alone, over many pictures, with a memory that fails for
-a while, and what it gains is calculated.
+day and by starlight, of another goggle, and one of it with the smaller thermal core that stands in on the bench and with the eyepiece that
+can be bought. The first goggle's lenses draw large, so its screens leave rows out, and the other one's draw small, so its cameras read fewer
+rows. With that eyepiece it does both. By day the other goggle's cameras have only just started, and later its left one is missing for a
+picture. Before them two short ones: the control over SPI, with everything that hangs on the slow lines, and what cuts the picture out of all
+that a camera sends. What makes 8 bits of the thermal core's 16 runs alone for both sizes of core and has to agree to the last bit. The noise
+reduction also runs alone, over many pictures, with a memory that fails for a while, and what it gains is calculated.
 """
 import argparse
 import concurrent.futures as cf
@@ -55,7 +55,7 @@ NIGHTS += [(e, "standing", {"over": o, "pictures": 48}) for e in (STARLIGHT, CLO
 SHAKES = 90                     # us by which the bench's core comes too early and too late by turns. The tables leave room for 100
 EXPOSED = 1, 1, 0, 2            # by starlight the cameras send two pictures, then none, then one that was exposed for two
 RTL = [p for p in ROOT.glob("rtl/*/*.sv") if p.stem != "first"]                      # that one is simulated together with the microcontroller: ../firmware/sim
-FILES = ["model/*.py", "model/lens.json", "regs/*.csv", "sim/*.py", "sim/*.cpp", "sim/*.h", "sim/*.sv"]
+FILES = ["model/*.py", "model/lens*.json", "regs/*.csv", "sim/*.py", "sim/*.cpp", "sim/*.h", "sim/*.sv"]
 
 
 def stamp():
@@ -233,14 +233,14 @@ def compare(name, what, frames, eye, filter_, shifts=None):
     lights, unit = list(seen(what, eye, filter_, shifts)), unit_of(name)
     where = path.places(unit, eye)
     heat = path.spread(warmth(unit), warmth(unit))
-    inside = [path.lit(c, unit.skip) for c in g.COLOURS]
+    inside = [path.lit(c, unit.skip, unit.blue, unit.eyepiece) for c in g.COLOURS]
     out = {}
     for frame, mode, *more in frames:
         picture, title = more or (0, mode)
         layer = path.heat_layer(unit, eye, heat, mode == "outline") * (mode != "low-light")
         px, ok = screens(name, frame, eye)
         light = lights[0] * (eye in picture) if isinstance(picture, tuple) else lights[picture]
-        off = px - path.draw(where, light, layer, mode, eye, filter_.get("sign"), unit.bright[eye], unit.skip)
+        off = px - path.draw(where, light, layer, mode, eye, filter_.get("sign"), unit.bright[eye], unit.skip, unit.blue, unit.eyepiece)
         warm = np.concatenate([(path.heat_at(layer > 0, *where[c]) > 0)[inside[c]] for c in range(3)])
         off = np.concatenate([off[..., c][inside[c]] for c in range(3)])
         out[title] = {"mean": round(float(off.mean()), 3), "rms": round(float(np.sqrt((off ** 2).mean())), 3),
@@ -260,9 +260,9 @@ def delay(name, eye, half=False):
     """From a pixel's arrival out of the camera's or the thermal core's link to the same place's departure to the screen, us."""
     t, unit, core = times(name), unit_of(name), unit_of(name).core
     y, x = np.mgrid[0:g.SCR_ROWS:4, 0:g.SCR_COLS:4]
-    a = g.screen_sees(x, y, "green")
+    a = g.screen_sees(x, y, "green", unit.eyepiece)
     sent = t[f"out{eye}"][y] + x % 1280
-    field, pixel = path.lit("green", unit.skip)[::4, ::4], (0.275, 0.25)[eye]                 # clocks for a pixel: the left link makes pauses
+    field, pixel = path.lit("green", unit.skip, eyepiece=unit.eyepiece)[::4, ::4], (0.275, 0.25)[eye]                 # clocks for a pixel: the left link makes pauses
     u, v = unit.camera(eye, *a)
     ok = field & (v > 0) & (v < unit.rows - 1)
     row = np.where(ok, np.round(v), 0).astype(int) + 1
@@ -345,8 +345,8 @@ def table_errors(unit):
     lens = 0
     for c, colour in enumerate(g.COLOURS):
         nu, nv = tables.lens_nodes(unit, 0)
-        u, v = unit.camera(0, *g.screen_sees(x, y, colour))
-        off = np.hypot(path.between(nu[c], x, y) - u, path.between(nv[c], x, y) - v)[path.lit(colour, unit.skip)[::3, ::3]]
+        u, v = unit.camera(0, *g.screen_sees(x, y, colour, unit.eyepiece))
+        off = np.hypot(path.between(nu[c], x, y) - u, path.between(nv[c], x, y) - v)[path.lit(colour, unit.skip, unit.blue, unit.eyepiece)[::3, ::3]]
         lens = max(lens, off.max())
     out["lens"] = round(lens / g.CAM_K * MRAD, 3)
     k, n = np.mgrid[0:unit.rows // 2:3, 0:g.CAM_COLS // 2:3]
@@ -379,7 +379,7 @@ def pictures():
                                           ("clouds-one", CLOUDS, "standing_1", "shown", 5), ("clouds-four", CLOUDS, "standing_4", "shown", 5)):
         x = mend.mend(np.load(WORK / f"clean_{level}_{head}.npz")[what], tables.START["BLACK"], STARS["hot"])
         x = path.corrected(x, smooth=STARS["smooth"], gain=STARS["gain"] * more, half=True)
-        seen = path.view(path.draw(where, x, np.zeros((UNIT.rows // 2, g.CAM_COLS // 2), np.float32), "low-light", skip=UNIT.skip), 30, 12, 8)
+        seen = path.view(path.draw(where, x, np.zeros((UNIT.rows // 2, g.CAM_COLS // 2), np.float32), "low-light", skip=UNIT.skip, blue=UNIT.blue), 30, 12, 8)
         Image.fromarray(np.round(seen.mean(-1)).astype(np.uint8)).save(PICTURES / f"{file}.png")
 
 
@@ -396,7 +396,7 @@ def main():
     with cf.ProcessPoolExecutor(min(4, os.cpu_count())) as pool:
         jobs = [pool.submit(build, "goggle", "tb.cpp"), pool.submit(core, "night")]
         jobs += [] if a.quick else [pool.submit(night.Night.draw), pool.submit(build, "calm_bench", "tb_calm.cpp"), pool.submit(core, "other"), pool.submit(core, "bench"), pool.submit(build, "heat_bench", "tb_heat.cpp")]
-        jobs += [pool.submit(camera, e, w) for w in (("night", "grid") if a.quick else ("night", "grid", "other")) for e in (0, 1)]
+        jobs += [pool.submit(camera, e, w) for w in (("night", "grid") if a.quick else ("night", "grid", "other", "bench")) for e in (0, 1)]
         lines, cuts = pool.submit(small, "top", "tb_top.cpp"), pool.submit(small, "rows_bench", "tb_rows.cpp")
         for j in jobs:
             j.result()
@@ -408,7 +408,7 @@ def main():
             runs["modes-b"] = pool.submit(play, "modes-b", "night", ["heat-only", "low-light", "heat", "heat"], 3, 4, **DAY)
             runs["other"] = pool.submit(play, "other", "other", ["heat", "same", "same", "same"], 3, gone=5, unsteady=3, **SIGNED)
             runs["other-stars"] = pool.submit(play, "other-stars", "other-stars", ["low-light", "same"], 2, shifts=moved_2, **STARS)
-            runs["bench"] = pool.submit(play, "bench", "other", ["heat", "same"], 5, shakes=SHAKES, **DAY)       # its core answers later
+            runs["bench"] = pool.submit(play, "bench", "bench", ["heat", "same"], 5, shakes=SHAKES, **DAY)       # its core answers later
             spread = {f"{u.core.cols} x {u.core.rows}": pool.submit(tone, what) for what, u in (("night", UNIT), ("bench", BENCH))}
             by_itself = pool.submit(noise.alone, STARLIGHT, OTHER, {k: int(r["address"], 0) for k, r in tables.REGS.items()})
             cleaner = [pool.submit(noise.clean, level, head, UNIT, **more) for level, head, more in NIGHTS]
@@ -421,7 +421,7 @@ def main():
             shown += [("other", "other", (i, "heat", eyes_with, "another goggle" + title), SIGNED, None)
                       for i, eyes_with, title in ((3, (0, 1), ""), (0, (), ", its cameras not steady yet"), (2, (1,), ", its left camera missing"))]
             shown += [("other-stars", "other-stars", (0, "low-light", 1, "another goggle by starlight"), STARS, moved_2)]
-            shown += [("bench", "other", (i, "heat", 0, "a thermal core of 320 x 256" + title), DAY, None) for i, title in enumerate(["", ", its next picture"])]
+            shown += [("bench", "bench", (i, "heat", 0, "a thermal core of 320 x 256" + title), DAY, None) for i, title in enumerate(["", ", its next picture"])]
         drawn = {}
         for run in dict.fromkeys(s[0] for s in shown):
             mine = [s for s in shown if s[0] == run]
@@ -441,17 +441,17 @@ def main():
             for e in (0, 1):
                 result["delay_us_least_mean_most"][eyes[e]]["camera_to_screen_link_by_starlight"] = delay("stars", e, True)["camera_to_screen_link"]
             result["rows"] = {}
-            for name, unit in (("this goggle", UNIT), ("another goggle", OTHER)):
-                set_to, wants = (unit.whole, unit.skip, unit.pause), tables.choose(unit)
+            for name, unit in (("this goggle", UNIT), ("another goggle", OTHER), ("the bench's", BENCH)):
+                set_to, wants = (unit.whole, unit.skip, unit.pause, unit.blue), tables.choose(unit)
                 result["rows"][name] = {"in_a_camera_frame": set_to[0], "left_out_above_and_below": set_to[1], "empty_between_two_pictures": set_to[2],
-                                        "best": (unit.whole, unit.skip, unit.pause) == set_to,
+                                        "best": (unit.whole, unit.skip, unit.pause, unit.blue) == set_to,
                                         "memory_needed": {f"{whole}, {skip} left out": round(float(v), 2) if np.isfinite(v) else None for (whole, skip), v in wants.items()}}
             result["another_goggle"] = {"made_with": about["other"], "by_starlight": {e: about["other-stars"][e] for e in eyes}, "tables_off_mrad": table_errors(OTHER),
                                         "delay_us_least_mean_most": {eyes[e]: delay("other", e) for e in (0, 1)},
                                         "rows_late": sum(times(r)[k] for r in ("other", "other-stars") for k in ("late", "past_late"))}
             result["core_of_320_x_256"] = {"made_with": about["bench"], "lens": f"{BENCH.core.focal} mm", "tables_off_mrad": table_errors(BENCH),
                                            "delay_us_least_mean_most": {eyes[e]: delay("bench", e) for e in (0, 1)}, "rows_late": times("bench")["late"],
-                                           "too_early_and_too_late_by_us": SHAKES, "the_fpga_says_of_it": said_of_the_core("bench", about["bench"])}
+                                           "eyepiece": BENCH.eyepiece, "too_early_and_too_late_by_us": SHAKES, "the_fpga_says_of_it": said_of_the_core("bench", about["bench"])}
             result["thermal_pixels_not_as_calculated"] = {k: v.result() for k, v in spread.items()}
             result["width_mrad"] = {eyes[e]: widths(e) for e in (0, 1)}
             result["heat_off_mrad_right_and_down"] = {eyes[e]: boar_errors(e) for e in (0, 1)}

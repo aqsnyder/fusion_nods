@@ -18,12 +18,12 @@ Placeholder models: J2 (78171-5006): the head unit: 0.1 ohm of cable, 200 uF, a 
 | Start and overload | lowest at `+VOUT` from 0.015 s to 0.0195 s | 7.37 V | at least 7.2 | same | ✓ |
 | Start and overload | mean at `J2.5` from 0.022 s to 0.0235 s | 2.22 V | 1.9 to 2.5 | same | ✓ |
 | Start and overload | final value at `+VOUT` | 7.37 V | at least 7.2 | same | ✓ |
-| Undervoltage | highest at `+VOUT` from start s to 0.015 s | 10.6 pV | at most 0.3 | same | ✓ |
-| Undervoltage | lowest at `+VOUT` from 0.035 s to 0.04 s | 6.18 V | at least 6.0 | same | ✓ |
-| Undervoltage | lowest at `+VOUT` from 0.05 s to 0.06 s | 5.63 V | at least 5.5 | same | ✓ |
-| Undervoltage | highest at `+VOUT` from 0.085 s | 117 nV | at most 0.3 | same | ✓ |
+| Undervoltage | highest at `+VOUT` from start s to 0.015 s | 24.8 pV | at most 0.3 | same | ✓ |
+| Undervoltage | lowest at `+VOUT` from 0.035 s to 0.04 s | 5.48 V | at least 5.3 | same | ✓ |
+| Undervoltage | lowest at `+VOUT` from 0.05 s to 0.06 s | 5.03 V | at least 4.9 | same | ✓ |
+| Undervoltage | highest at `+VOUT` from 0.085 s | 111 nV | at most 0.3 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-26 13:20 UTC (the schematic changed since).
+Nothing has moved since the record of 2027-01-01 22:38 UTC (the schematic changed since).
 
 ## Start and overload
 
@@ -42,7 +42,7 @@ A transient run from 0 to 35 ms.
 
 ## Undervoltage
 
-A transient run from 0 to 100 ms. Parameters: `ton` = 1, `toff` = 2. Sources for this run: `+SYS` = PWL(0 0 1m 5.4 15m 5.4 16m 6.2 40m 6.2 41m 5.65 60m 5.65 61m 5.0 100m 5.0).
+A transient run from 0 to 100 ms. Parameters: `ton` = 1, `toff` = 2. Sources for this run: `+SYS` = PWL(0 0 1m 4.7 15m 4.7 16m 5.5 40m 5.5 41m 5.05 60m 5.05 61m 4.4 100m 4.4).
 
 ![Undervoltage: the waveform at each probe, with the window the measures look at](undervoltage.png)
 
@@ -50,10 +50,10 @@ A transient run from 0 to 100 ms. Parameters: `ton` = 1, `toff` = 2. Sources for
 
 | Measure | Result | Limit |  |
 |---|---|---|---|
-| highest at `+VOUT` from start s to 0.015 s | 10.6 pV | at most 0.3 | ✓ |
-| lowest at `+VOUT` from 0.035 s to 0.04 s | 6.18 V | at least 6.0 | ✓ |
-| lowest at `+VOUT` from 0.05 s to 0.06 s | 5.63 V | at least 5.5 | ✓ |
-| highest at `+VOUT` from 0.085 s | 117 nV | at most 0.3 | ✓ |
+| highest at `+VOUT` from start s to 0.015 s | 24.8 pV | at most 0.3 | ✓ |
+| lowest at `+VOUT` from 0.035 s to 0.04 s | 5.48 V | at least 5.3 | ✓ |
+| lowest at `+VOUT` from 0.05 s to 0.06 s | 5.03 V | at least 4.9 | ✓ |
+| highest at `+VOUT` from 0.085 s | 111 nV | at most 0.3 | ✓ |
 
 ## The circuit
 
@@ -72,7 +72,7 @@ A transient run from 0 to 100 ms. Parameters: `ton` = 1, `toff` = 2. Sources for
 | C12 | 10n | GRM155R71E103KA01D | built in | simulated |
 | C13 | 1u 25V | C0603C105K3RACTU | built in | simulated |
 | J2 | HEAD UNIT | 78171-5006 | `HEADUNIT` from `inline`; PLACEHOLDER: the head unit: 0.1 ohm of cable, 200 uF, a resistor load, and a second load from ton to toff | simulated |
-| R8 | 383k | ERJ-2RKF3833X | built in | simulated |
+| R8 | 324k | ERJ-2RKF3243X | built in | simulated |
 | R9 | 100k | ERJ-2RKF1003X | built in | simulated |
 | R10 | 909R | ERJ-2RKF9090X | built in | simulated |
 | U3 | TPS259571 | TPS259571DSGR | `TPS259571_TRANS` from `ti/TPS259571_TRANS.LIB` (PSpice) | simulated |
@@ -82,14 +82,14 @@ A transient run from 0 to 100 ms. Parameters: `ton` = 1, `toff` = 2. Sources for
 |  |  |
 |---|---|
 | Schematic | `battery-board.kicad_sch` and 5 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `f5c164ba470b423b…` |
-| Schematic commit | `e101e679bb22` |
+| Schematic checksum (SHA-256, all sheets) | `eb4ef2faace8f294…` |
+| Schematic commit | `b00983218429` |
 | Sidecar | `battery-board.spice.toml` |
 | Models checksum | `9c65d12f6d5348e0…` |
 | Simulator | ngspice 44.2 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2027-01-01 00:16 UTC |
+| Run at | 2027-01-01 22:58 UTC |
 | Command | `kicad-spice run battery-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

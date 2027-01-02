@@ -49,6 +49,9 @@ void menu_hidden(bool h) { hidden = h; }
 void menu_faults(unsigned f) { faults = f; }
 void menu_most_bright(int level) { most = level; }
 bool menu_aims(void) { return aims; }
+static enum mode mode(void) { return aims ? MODE_OUTLINE : keep.mode; }
+bool menu_shows_scene(void) { return mode() != MODE_ONLY_HEAT && !hidden; }
+bool menu_shows_heat(void) { return mode() != MODE_NO_HEAT; }
 
 static int within(int v, int least, int greatest) {
     return v < least ? least : v > greatest ? greatest : v;
@@ -151,6 +154,10 @@ static void add_item(char *p) {
 
 static void add_warning(char *p) {              /* one after the other, two seconds each, and what is set as near among them */
     int n = near, which;
+    if (core_wakes() && mode() != MODE_NO_HEAT) {
+        add(p, "HEAT WAKES");
+        return;
+    }
     for (int i = 0; i < COUNT(outs); i++) n += (faults & outs[i].fault) != 0;
     if (!n) return;
     which = (int)(port_now() >> 21) % n;
@@ -188,13 +195,13 @@ void menu_poll(void) {
     if (item && port_now() - touched > CLOSES) item = CLOSED;
     if (tells && port_now() - brightened > TELLS) tells = false;
     if (keys_stuck() & FRONT) aims = false;     /* it counted when it went down, and nobody can take that back */
-    enum mode m = aims ? MODE_OUTLINE : keep.mode;
+    enum mode m = mode();
     view_mode(m, core_flattens() && m != MODE_ONLY_HEAT);      /* a frozen picture of the heat wouldn't turn with the head */
     view_place(keep.heat, near ? nears[keep.near].metres : 0);
     view_dark(hidden);
     screens_bright(within(keep.bright, 0, most));
     core_may_freeze(!aims);
-    float share = lit && !hidden && screens_run() ? powers[keep.power].share : 0;               /* others see it, so not when the wearer sees nothing */
+    float share = lit && menu_shows_scene() && screens_run() ? powers[keep.power].share : 0;    /* others see it, so not when the wearer sees nothing by it */
     lamps_set(lights[keep.lamp].on[0] ? share : 0, lights[keep.lamp].on[1] ? share : 0);
 
     struct line l;
