@@ -162,7 +162,7 @@ python3 firmware/tools/update.py send goggle.zip                                
 | Right: heat from what is warm | 0.476° TOO MUCH: 0.1° would be good | 0.034° good |
 
 One round was enough for all six, of which four have the [longer lens](low-light.md#the-lens) and two the shorter one, and for a seventh whose data belonged to the other kind of lens, so that things appeared 9 degrees from where they are.
-An eighth had the bench's [Boson 320 behind its 6.3 mm lens](thermal.md#which-lens-the-stand-in-should-have), which sees 15 of the dots and not 50. Its heat still came out within 0.07° of what is warm (rms), 0.24 at most.
+An eighth was the bench, with its [Boson 320 behind a 6.3 mm lens](thermal.md#which-lens-the-stand-in-should-have), which sees 15 of the dots and not 50, and with the [ready-made eyepiece](display-optics.md#the-eyepiece-that-can-be-bought). Its heat still came out within 0.07° of what is warm (rms), 0.24 at most.
 
 ### What it refuses
 

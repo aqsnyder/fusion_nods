@@ -23,7 +23,7 @@ python3 check.py             # seconds: lint, register map, and whether the resu
 python3 sim/run.py           # a quarter of an hour on four cores: every mode against the exact calculation -> docs/simulation.json and the pictures
 python3 sim/run.py --quick   # two minutes: one scene and the grid, writes nothing
 python3 synth/count.py       # four minutes, with Yosys: what it takes of the Ti180 -> docs/size.json
-python3 model/limits.py      # two to three minutes: how long the screens may pause, how crooked a camera may sit, and which lenses fit. With "heat" only those of a thermal core, half a minute
+python3 model/limits.py      # two to three minutes: how long the screens may pause, how crooked a camera may sit, and which lenses fit. With "heat" only those of a thermal core, half a minute, with "ready" what fits behind the eyepiece that can be bought, two
 python3 regs/make.py         # after a change to regs/*.csv: RTL package, firmware header and docs/registers.md
 python3 preview/preview.py night.raw       # what the goggle would show of a real camera's night, before there is an FPGA: preview/README.md
 python3 preview/outside.py                 # on the Raspberry Pi behind that camera: takes the pictures, worked from a phone
@@ -50,7 +50,8 @@ gateware/
     top/            one eye, both eyes, and the whole FPGA but for Efinix's own cores
     first/          the small first design, by itself
     common/         memories, delays, and the sizes that all share
-  model/          the same path as an exact calculation, and the program that makes the tables for one goggle
+  model/          the same path as an exact calculation, and the program that makes the tables for one goggle. How its eyepiece draws
+                  stands in lens.json for the custom one and in lens-ready.json for the one that can be bought, both made by lens.py
   regs/           the register map: registers, tables and what can be read
   preview/        takes the raw pictures of a real camera on a Raspberry Pi, and shows what the goggle would make of them, by the model
   sim/            simulated cameras, core and night scene, the test benches, and the run that measures

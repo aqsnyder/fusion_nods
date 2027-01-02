@@ -351,15 +351,16 @@ def studio(key):
         text = re.sub(r"const (LENS|SHOP) = .*", lambda m: re.search(rf"const {m[1]} = .*", text)[0], pathlib.Path(os.environ["FS"]).read_text())
     space, context = featurescript.run(text, sys.modules[__name__]), kernel.Context(layout.evaluate())
     code = space["code"].split("\n")
-    space[model.STUDIOS[key][1]](context, Id((key,)), {})
+    name, feature, given = model.recipe(key)
+    space[feature](context, Id((key.replace(" ", ""),)), given)
     for (at, what), n in said.items():
-        print(f"{model.STUDIOS[key][0]:15} {at}: {what}" + (f"   ({n} times)" if n > 1 else ""))
-    print(f"{model.STUDIOS[key][0]:15} {len(context.bodies)} parts, {len(said)} faults")
+        print(f"{name:33} {at}: {what}" + (f"   ({n} times)" if n > 1 else ""))
+    print(f"{name:33} {len(context.bodies)} parts, {len(said)} faults")
     sys.exit(1 if said else 0)
 
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--studio"]:
         studio(sys.argv[2])
-    jobs = [subprocess.Popen([sys.executable, __file__, "--studio", key]) for key in sys.argv[1:] or model.STUDIOS]
+    jobs = [subprocess.Popen([sys.executable, __file__, "--studio", key]) for key in sys.argv[1:] or [*model.STUDIOS, *model.OTHERS]]
     sys.exit(1 if any([job.wait() for job in jobs]) else 0)

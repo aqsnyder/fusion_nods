@@ -2,7 +2,7 @@
 
 **Source of truth: the Onshape model**
 ([document](https://cad.onshape.com/documents/6920d4ee4a4d1613863cb3b9/w/4c32ca1ff58fd607b6e56618/e/46ec84ef49291b50b29a1805)).
-It holds the head unit and battery pack as real parts, and the helmet they are worn on (v0.15.5 of 2027-01-01); how it is organised and the version log are in
+It holds the head unit and battery pack as real parts, and the helmet they are worn on (v0.15.6 of 2027-01-02); how it is organised and the version log are in
 [ONSHAPE.md](ONSHAPE.md). This folder holds what is exported from it, with the Onshape version id each export
 came from. Constraints and the mass budget: [docs/mechanical.md](../docs/mechanical.md).
 

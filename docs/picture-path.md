@@ -21,7 +21,7 @@ thermal core, screens and memory keep the times of the real ones. No FPGA has ru
 | What does the FPGA add to the delay (LAT-1)? | **0.12 to 0.51 ms** to the low-light picture, 0.31 ms on average, from a pixel's arrival to its departure for the screen. By starlight, with noise reduction, 0.21 to 0.59 ms. Behind the shorter lens it is up to 0.72 ms by day |
 | How much darker a night does noise reduction allow (LL-4)? | In clear starlight it is worth **8 times the light**, whether the head is still, turns or walks. [How that looks](#by-starlight). [Longer exposures](#longer-exposures-while-the-head-is-still) make it *18 to 23 times* while the head is still |
 | Which low-light lens does it have room for? | **For both that are planned for,** 8.45 and 5.1 mm, each to 5 % of what its data sheet says, and for others from 5 to 8.5 mm that [draw their edge 17 to 26 % shorter](#which-lens-fits). [More](#which-lens-fits) |
-| How many camera rows must it hold? | **Up to 83** in any column, where 35 were planned, because camera lens and eyepiece don't bend their rows alike, the eyepiece bends each colour differently, and a crooked camera tilts them. The simulated goggles need 46 to 86 % of the memory set aside for it |
+| How many camera rows must it hold? | **Up to 83** in any column, where 35 were planned, because camera lens and eyepiece don't bend their rows alike, the eyepiece bends each colour differently, and a crooked camera tilts them. The simulated goggles need 28 to 86 % of the memory set aside for it |
 | Is the memory chip in the picture's way? | **No.** Low light and heat both do without it. Only noise reduction uses it. When the simulated memory stops, the picture goes on, only noisier, and it recovers by itself, so the goggle works even if the memory bus gives trouble (Q-58) |
 | Does it need an empty memory to start with? | **No.** The FPGA's own memory and the memory chip hold anything at all when the goggle is switched on ([Efinix](https://www.efinixinc.com/docs/an046-reset-guidelines-efinix-fpga-v1.1.pdf)). The simulation begins with random content, and every number is the same as with an empty one |
 | Does everything appear where it is? | **Within 0.11 mrad** on average (rms), a quarter of a screen pixel, in all three colours. At the left and right edge, where camera lens and eyepiece bend the picture most, up to *1 mrad* |
@@ -185,6 +185,13 @@ reaches:
 | 8.45 mm | 85 %, 24.1° | 87 %, 23.4° | 89 %, 22.7° | 91 %, 22.1° | 91 %, 21.5° |
 | 5.1 mm | 80 %, 24.6° | 83 %, 24.8° | 86 %, 24.9° | 90 %, 25.0° | 78 %, 24.5° |
 
+Behind [the eyepiece that can be bought](display-optics.md#the-eyepiece-that-can-be-bought), which draws the picture *15 %* smaller on the screen, both fit as well. There the shorter lens needs both cures at once, because the memory for the heat gets full before that for the low light:
+
+| The lens draws, against its data sheet, | -5 % | -2.5 % | as large | +2.5 % | +5 % |
+|---|---|---|---|---|---|
+| 8.45 mm | 60 %, 24.1° | 59 %, 23.4° | 61 %, 22.7° | 63 %, 22.1° | 64 %, 21.5° |
+| 5.1 mm | 95 %, 25.5° | 98 %, 25.7° | 100 %, 25.8° | 90 %, 25.2° | 92 %, 25.3° |
+
 The two lenses must also be alike, because both cameras read the same rows and both screens draw them at the same pace:
 
 | One lens draws larger than the other by | 0 % | 1 % | 2 % | 3 % | 4 % | 5 % | 6 % | 7 % | 8 % |
@@ -195,7 +202,7 @@ The two lenses must also be alike, because both cameras read the same rows and b
 - **What to buy by** (Q-34): three of a kind, and use the two that draw most alike. For the 8.45 mm lens that has to be within 3 %, for the 5.1 mm lens within 8 %. Three longer ones hold such a pair *94 times in
   100*, even if they use up their maker's 5 % either way evenly.
 - **If they don't,** each screen could get rows and a pace of its own. That is a small change of the FPGA's code and the firmware, which isn't made.
-- **Tried in full** with a second goggle, whose lenses are of 5.1 mm and not quite alike: its cameras read 1,456 rows, and the picture agrees with the exact calculation as well as the first one's.
+- **Tried in full** with a second goggle, whose lenses are of 5.1 mm and not quite alike: its cameras read 1,456 rows, and the picture agrees with the exact calculation as well as the first one's. And with the bench's: the same lenses, a small thermal core, and the eyepiece that can be bought.
 - **What our own camera still has to show** is that it reads only some of its rows. [ZWO's camera](https://i.zwoastro.com/wp-content/uploads/2024/04/4543d17bc808768dd169040aa22ce839.pdf) with the same sensor does it, down to 240 of them, and a [public driver](https://github.com/will127534/imx585-v4l2-driver) says how the sensor
   is told (Q-98). Only the shorter lens needs it.
 
@@ -203,10 +210,10 @@ If neither lens is any good, others can take their place. "Shorter" is against a
 
 | Focal length | Edge drawn 5 % shorter | 8 % | 11 % | 14 % | 17 % | 20 % | 23 % | 26 % |
 |---|---|---|---|---|---|---|---|---|
-| 5 mm | no | no | no | 90 %, 25.0° | 80 %, 24.6° | 86 %, 24.9° | 84 %, 24.6° | 67 %, 22.7° |
-| 5.5 mm | no | no | no | 88 %, 24.9° | 79 %, 24.6° | 86 %, 24.9° | 84 %, 24.6° | 70 %, 23.3° |
-| 6 mm | no | no | no | 86 %, 25.0° | 77 %, 24.8° | 71 %, 24.3° | 94 %, 24.7° | 71 %, 23.5° |
-| 6.5 mm | no | no | no | 94 %, 24.9° | 76 %, 24.8° | 71 %, 24.5° | 72 %, 24.2° | 79 %, 23.9° |
+| 5 mm | no | 82 %, 20.4° | 71 %, 23.1° | 90 %, 25.0° | 80 %, 24.6° | 86 %, 24.9° | 84 %, 24.6° | 67 %, 22.7° |
+| 5.5 mm | no | 90 %, 20.9°, blue to 34.5° | 83 %, 23.2° | 88 %, 24.9° | 79 %, 24.6° | 86 %, 24.9° | 84 %, 24.6° | 70 %, 23.3° |
+| 6 mm | no | no | 97 %, 23.2° | 86 %, 25.0° | 77 %, 24.8° | 71 %, 24.3° | 94 %, 24.7° | 71 %, 23.5° |
+| 6.5 mm | no | no | 99 %, 23.4°, blue to 34.5° | 94 %, 24.9° | 76 %, 24.8° | 71 %, 24.5° | 72 %, 24.2° | 79 %, 23.9° |
 | 7 mm | no | no | no | 99 %, 24.9°, blue to 35.5° | 80 %, 24.8° | 71 %, 24.5° | 78 %, 24.3° | 93 %, 24.0° |
 | 7.5 mm | no | no | no | no | 94 %, 24.4° | 79 %, 24.7° | 91 %, 24.4° | 83 %, 23.5° |
 | 8 mm | no | no | no | no | 92 %, 22.8° | 57 %, 23.1° | 63 %, 23.4° | 96 %, 23.7° |

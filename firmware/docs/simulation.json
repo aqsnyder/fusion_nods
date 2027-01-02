@@ -1,6 +1,6 @@
 {
  "about": "Results of firmware/sim/run.py",
- "firmware": "ca3d6ac4bda19791",
+ "firmware": "d9f3416dfbb6ab4a",
  "tests": {
   "same": {
    "events": 2558,
@@ -132,17 +132,17 @@
    "shift_slack_us": 281.911
   },
   "chip:kit": {
-   "longest_turn_ms": 37.4887,
+   "longest_turn_ms": 37.4801,
    "starts": 6.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.520009,
-   "interrupts_share": 0.00200802,
-   "longest_interrupt_us": 26.3193,
+   "works_share": 0.520027,
+   "interrupts_share": 0.00200834,
+   "longest_interrupt_us": 26.3614,
    "stack_bytes": 736.0,
-   "shift_rows": 10066.0,
+   "shift_rows": 10067.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 134.28
+   "shift_slack_us": 146.158
   },
   "chip:night:turning": {
    "held": 298.0,

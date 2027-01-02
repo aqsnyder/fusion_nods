@@ -30,8 +30,8 @@ DSP-5, ENV-1 to ENV-18. What it has to survive is on its own page, [Toughness](t
 Version v0.15 of 2026-12-31: 294 parts in one Onshape assembly, *Goggle*, with materials, part numbers, screws, pins, cables and seals. The pods slide on
 their pins and stop at 58 and 72 mm. All five boards in it are the real ones: the KiCad layouts with every component on them. A second
 assembly, *Goggle on the helmet*, hangs the goggle on its mount and lets it flip up. How it is
-built and changed: [`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 109
-part numbers, or who can make it:
+built and changed: [`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 112
+part numbers, or who can make it (three only for the [other pod](#the-pod-for-the-ready-made-eyepiece)):
 [`bom/goggle-parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/goggle-parts.csv), which is also in the
 *Vendor* and *Description* columns of the assembly's BOM table.
 
@@ -71,6 +71,30 @@ part looks as it does. The low-light lens still has its maker's sizes, not measu
 | Putting it together step by step, a straight driver at every screw | Every part gets in, and all three covers come off again with the pods in place |
 | Cutters of real length at every face of the 25 metal parts | They get everywhere but to 14 small spots, and none of these is in another part's way ([more](#can-a-cutter-get-everywhere)) |
 | 20 m of water, an aircraft's hold, knocks at the mount | [Every part holds](toughness.md#strength), the battery case with the least to spare, 2.6 times, and so does [every screw](#how-tight-is-each-screw-turned) |
+
+### The pod for the ready-made eyepiece
+
+Until somebody makes the custom lens, the goggle can begin with [an eyepiece that can be bought](display-optics.md#the-eyepiece-that-can-be-bought) (D-152). The model draws its pod too, by one tick in the same script.
+
+![Both pods cut open at the height of the eye, seen from above](assets/img/section-pods.svg)
+
+| | For the custom lens | For the ready-made eyepiece |
+|---|---|---|
+| Body | [FN-101](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/parts/FN-101.pdf), 13.8 g | [FN-145](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/parts/FN-145.pdf), 15.4 g |
+| What holds the eyepiece | A thread, M37 x 0.75, in which it turns to focus | A ledge all round its flange, 0.6 mm deep, and two screws from behind into two of its three feet. It focuses by itself |
+| Against rain and dust | An O-ring behind the thread, *20 m deep* | Silicone round the flange. Not for a dive |
+| Heat out of the screen | Heat paste on the carrier | *1.65 mm* of heat gel between its fins and the carrier. That adds *1 to 2 °C* |
+| A pod weighs | *57.6 g* | *61.8 g*, with an eyepiece of 30 g |
+| Only in this pod | The screen, the lenses with their cell and two rings, an O-ring, and the line that stops the focus | The eyepiece and the two screws |
+
+The same in both: cover, carrier, board D, cable, seals and eyecup, and the pins, holes and slots of the slide. No part runs into another one, at any eye spacing. [Usual drills and mills](#can-a-cutter-get-everywhere) get to every face of the new body, and leave nothing standing.
+
+- **Only the flange is held.** Between it and the tube the maker's drawing shows a gap of 0.05 mm: the tube may turn with the ring. So nothing else is clamped or glued, and the eyecup sits on the ring's knurl with a few dots of silicone.
+- **The third foot gets no screw,** because no screwdriver passes the screen's tail. The ledge carries the flange there.
+- **It isn't made for a fall.** At the *1,280 g* at which [the pods' carrier gives way](toughness.md#what-gives-in-a-fall), two thin screws in plastic would have to hold *380 N*.
+
+{: .guess }
+All of it goes by a drawing of ±0.3 mm. So no metal is cut before one has been measured (Q-119).
 
 ## The shape
 

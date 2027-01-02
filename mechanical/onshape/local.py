@@ -46,7 +46,8 @@ def build(key):
     import featurescript
     import kernel
     context = kernel.Context(layout.evaluate())
-    featurescript.run(model.source(), kernel)[model.STUDIOS[key][1]](context, featurescript.Id((key,)), {})
+    _, feature, given = model.recipe(key)
+    featurescript.run(model.source(), kernel)[feature](context, featurescript.Id((key,)), given)
     return context.bodies
 
 
@@ -59,10 +60,11 @@ def ready():
     HERE.mkdir(parents=True, exist_ok=True)
     for old in HERE.iterdir():
         old.unlink()
-    jobs = [subprocess.Popen([sys.executable, __file__, "--studio", key]) for key in model.STUDIOS]
+    every = [*model.STUDIOS, *model.OTHERS]
+    jobs = [subprocess.Popen([sys.executable, __file__, "--studio", key]) for key in every]
     if any([job.wait() for job in jobs]):
         sys.exit("the model can't be built")
-    calls.keep(HERE, f"/documents{model.BASE}/elements", [{"id": f"here-{key}", "name": name} for key, (name, _) in model.STUDIOS.items()])
+    calls.keep(HERE, f"/documents{model.BASE}/elements", [{"id": f"here-{key}", "name": model.recipe(key)[0]} for key in every])
     note.write_text(now)
 
 
@@ -83,7 +85,7 @@ def studio(key):
     calls.keep(HERE, f"/partstudios{at}/massproperties?massAsGroup=true", {"bodies": {"-all-": mass_of([(b.shape, b.props["MATERIAL"]["density"]) for b in bodies])}})
     for mesh in MESHES:
         calls.keep(HERE, f"/partstudios{at}/tessellatedfaces{mesh}", {"bodies": meshes})
-    print(f"  {model.STUDIOS[key][0].lower()}: {len(bodies)} parts", flush=True)
+    print(f"  {model.recipe(key)[0].lower()}: {len(bodies)} parts", flush=True)
 
 
 def mass_of(shapes):
@@ -154,9 +156,11 @@ def gaps(faces):
 def made():
     """The made parts: number -> [(name, file)]."""
     out = {}
-    for key in model.STUDIOS:
+    for key in [*model.STUDIOS, *model.OTHERS]:
+        known = set(out) if key in model.OTHERS else ()
         for i, p in enumerate(calls.kept(HERE, f"/parts{model.BASE}/e/here-{key}")):
-            out.setdefault(p["partNumber"], []).append((p["name"], HERE / f"{key}-{i}.brep"))
+            if p["partNumber"] not in known:
+                out.setdefault(p["partNumber"], []).append((p["name"], HERE / f"{key}-{i}.brep"))
     return out
 
 

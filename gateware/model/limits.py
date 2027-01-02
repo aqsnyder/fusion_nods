@@ -6,6 +6,7 @@ for its rows gets, and how long its heat waits there.
 
     python3 limits.py       # two to three minutes on four cores
     python3 limits.py heat  # only the thermal core, a quarter of a minute
+    python3 limits.py ready # that and the eyepiece that can be bought, a minute
 """
 import concurrent.futures as cf
 import sys
@@ -67,6 +68,11 @@ if __name__ == "__main__":
         table("Thermal core and its lens", [f"beside a low-light lens of {name}" for name, _ in lenses], cores)
         if "heat" in sys.argv:
             sys.exit()
+        large = [f"{100 * (s - 1):+g} %" if s != 1 else "as large" for s in SIZE]
+        ready = [(name, [pool.submit(fits, v[0] * s, *v[1:], eyepiece="ready-made") for s in SIZE]) for name, v in lenses]
+        table("Behind the eyepiece that can be bought, a lens draws, against its data sheet,", large, ready)
+        if "ready" in sys.argv:
+            sys.exit()
         pause = [(name, [pool.submit(fits, *v, pause=p) for p in PAUSES]) for name, v in lenses]
         turned = [(name, [pool.submit(fits, *v, cam_turn=(t, -t), cam_off=(0, 0)) for t in TURNS]) for name, v in lenses]
         beside = [(name, [pool.submit(fits, *v, cam_turn=0, cam_off=off) for off in ((0, 0), (1, 0), (0, 1), ((0, 0.5), (0, -0.5)))]) for name, v in lenses]
@@ -76,6 +82,6 @@ if __name__ == "__main__":
         table("Empty rows between two pictures of a screen, at least", [str(p) for p in PAUSES], pause)
         table("The cameras are turned against each other, each by", [f"{t:g}°" for t in TURNS], turned)
         table("The cameras look", ["straight ahead", "both 1° to the side", "both 1° down", "one 1° further down than the other"], beside)
-        table("It draws, against its data sheet,", [f"{100 * (s - 1):+g} %" if s != 1 else "as large" for s in SIZE], size)
+        table("It draws, against its data sheet,", large, size)
         table("One lens draws larger than the other by", [f"{a} %" for a in APART], apart)
         table("Focal length", [f"{100 * s:g} % shorter" for s in SHORT], others)

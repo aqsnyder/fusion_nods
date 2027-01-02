@@ -1,6 +1,6 @@
 {
  "about": "Results of gateware/sim/run.py",
- "design": "ae6168a8338bf619",
+ "design": "90d1cbfd7066b2fc",
  "made_with": {
   "left": {
    "rows_most": 83,
@@ -277,19 +277,19 @@
   "a thermal core of 320 x 256": {
    "left": {
     "mean": -0.006,
-    "rms": 0.381,
-    "99.9_percent_within": 1.27,
-    "most": 4.6,
-    "99.9_percent_of_the_heat_within": 1.84,
+    "rms": 0.377,
+    "99.9_percent_within": 1.16,
+    "most": 3.1,
+    "99.9_percent_of_the_heat_within": 1.63,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
-    "mean": -0.015,
-    "rms": 0.458,
-    "99.9_percent_within": 1.35,
-    "most": 3.2,
-    "99.9_percent_of_the_heat_within": 1.82,
+    "mean": -0.014,
+    "rms": 0.454,
+    "99.9_percent_within": 1.31,
+    "most": 3.3,
+    "99.9_percent_of_the_heat_within": 1.62,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
@@ -297,19 +297,19 @@
   "a thermal core of 320 x 256, its next picture": {
    "left": {
     "mean": -0.006,
-    "rms": 0.381,
-    "99.9_percent_within": 1.27,
-    "most": 4.6,
-    "99.9_percent_of_the_heat_within": 1.84,
+    "rms": 0.377,
+    "99.9_percent_within": 1.16,
+    "most": 3.1,
+    "99.9_percent_of_the_heat_within": 1.63,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
-    "mean": -0.015,
-    "rms": 0.458,
-    "99.9_percent_within": 1.35,
-    "most": 3.2,
-    "99.9_percent_of_the_heat_within": 1.82,
+    "mean": -0.014,
+    "rms": 0.454,
+    "99.9_percent_within": 1.31,
+    "most": 3.3,
+    "99.9_percent_of_the_heat_within": 1.62,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
@@ -427,6 +427,23 @@
     "1550, 0 left out": 0.78,
     "1600, 0 left out": null
    }
+  },
+  "the bench's": {
+   "in_a_camera_frame": 1650,
+   "left_out_above_and_below": 72,
+   "empty_between_two_pictures": 24,
+   "best": true,
+   "memory_needed": {
+    "1650, 0 left out": 1.53,
+    "1700, 0 left out": 1.23,
+    "1750, 0 left out": 1.01,
+    "1800, 0 left out": 1.02,
+    "1850, 0 left out": 1.03,
+    "1900, 0 left out": null,
+    "1650, 72 left out": 1.0,
+    "1650, 96 left out": 1.0,
+    "1650, 120 left out": null
+   }
   }
  },
  "another_goggle": {
@@ -525,79 +542,80 @@
  "core_of_320_x_256": {
   "made_with": {
    "left": {
-    "rows_most": 78,
-    "rows_mean": 54.2,
-    "memory_used": 0.522,
-    "screen_after_camera_us": 382.2
+    "rows_most": 75,
+    "rows_mean": 57.4,
+    "memory_used": 0.554,
+    "screen_after_camera_us": 337.3
    },
    "right": {
-    "rows_most": 56,
-    "rows_mean": 49.0,
-    "memory_used": 0.46,
-    "screen_after_camera_us": 399.8
+    "rows_most": 30,
+    "rows_mean": 25.8,
+    "memory_used": 0.275,
+    "screen_after_camera_us": 234.5
    },
    "registers": {
     "CTRL": 115,
-    "FRAME": 2476900,
+    "FRAME": 2475000,
     "CAM_AT": 0,
-    "SCR_LEFT": 56751,
-    "SCR_RIGHT": 59363,
-    "HEAT_AT": 324462,
+    "SCR_LEFT": 50082,
+    "SCR_RIGHT": 34824,
+    "HEAT_AT": 323344,
     "CORE_320": 1,
-    "CAM_ROW": 1598,
-    "CAM_ROWS": 1456,
+    "CAM_ROW": 1500,
+    "CAM_ROWS": 1552,
     "CAM_SKIP": 1,
-    "LAMP_EVERY": 99076,
-    "SCR_ROW": 1388,
-    "SCR_SKIP": 0,
+    "LAMP_EVERY": 99000,
+    "SCR_ROW": 1509,
+    "SCR_SKIP": 72,
     "HOT": 64,
     "SMOOTH": 0,
     "GAIN": 256,
-    "AGC_LO": 20114,
+    "AGC_LO": 20112,
     "AGC_SHIFT": 0,
-    "REACH_RED": 1216,
-    "REACH_GREEN": 1205,
-    "REACH_BLUE": 1191
+    "REACH_RED": 1042,
+    "REACH_GREEN": 1038,
+    "REACH_BLUE": 1032
    },
    "thermal_rows": 204,
-   "heat_due": 1774562
+   "heat_due": 1775344
   },
-  "lens": "17 mm",
+  "lens": "16 mm",
   "tables_off_mrad": {
-   "lens": 0.713,
-   "heat": 0.101
+   "lens": 0.046,
+   "heat": 0.068
   },
   "delay_us_least_mean_most": {
    "left": {
     "camera_to_screen_link": [
-     135.6,
-     408.7,
-     720.6
+     84.0,
+     367.6,
+     682.9
     ],
     "thermal_to_screen_link": [
-     758.1,
-     6075.1,
-     11396.4
+     683.1,
+     6017.2,
+     11351.7
     ]
    },
    "right": {
     "camera_to_screen_link": [
-     83.1,
-     312.9,
-     551.5
+     57.7,
+     159.9,
+     263.3
     ],
     "thermal_to_screen_link": [
-     775.7,
-     6091.5,
-     11414.0
+     580.3,
+     5912.4,
+     11249.0
     ]
    }
   },
   "rows_late": 0,
+  "eyepiece": "ready-made",
   "too_early_and_too_late_by_us": 90,
   "the_fpga_says_of_it": {
    "rows": 256,
-   "late_us": 90.1
+   "late_us": 90.0
   }
  },
  "thermal_pixels_not_as_calculated": {

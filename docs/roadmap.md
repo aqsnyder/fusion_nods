@@ -43,7 +43,7 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] Boards A, B, D, E and F drawn and laid out in their outlines from the model, 2026-12-22, and run through every KiCad tool. Each board's README says what is open.
 - [x] Thermal flex, camera flex and light boards drawn ([boards](boards.md)). Left before an order: Q-71.
 - [x] Each KiCad board in the model in place of its blocks, 2026-12-22 ([fit check](mechanical.md#mcad-and-ecad-stay-in-step)).
-- [x] Drawings with threads, fits and tolerances for the 25 metal parts, and STEP files for all 30 parts to make, for v0.15.5 on 2027-01-01 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). No shop has seen them yet. The housing waits for FLIR's drawing of the core (Q-28).
+- [x] Drawings with threads, fits and tolerances for the 25 metal parts, and STEP files for all 30 parts to make, for v0.15.6 on 2027-01-02 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). No shop has seen them yet. The housing waits for FLIR's drawing of the core (Q-28).
 - [x] The data sheet of every chip read to its end and held against the design, 2026-12-25 (D-99 to D-113).
 - [x] Every sheet and layout of all ten boards looked at with [kicad-review](https://github.com/aqsnyder/kicad-review), and every circuit gone through once more,
   2026-12-31: none was wrong. Board A got capacitors at the FPGA's quiet balls, and each board an architecture drawing and [notes for a reviewer](boards.md#tool-flow).
@@ -113,7 +113,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 
 - [ ] [Latency rig](processing.md#measuring-it): a blink of light before the camera, hot water behind a turning disc before the core, a photodiode at the screen's lens, a scope on all of it (LAT-4). **Done when** the low-light figure is in [Processing and latency](processing.md).
 - [ ] Printed bench mount: the screen module straight behind one camera, and the Boson 31 mm beside it, as in the goggle (D-59).
-- [ ] Look through the ready-made pancake lens, with and without glasses, and decide on the custom pair (Q-21).
+- [ ] Look through the ready-made pancake lens at a letter chart, measure it (Q-119), and decide on the custom pair (Q-21).
 - [x] How a goggle is calibrated: a board with dots that low light and heat both see, photographs through the eyepieces, and the program that works out the goggle's data from them. Written and tried on made-up goggles 2026-12-24 (D-94): [how it goes, and what came out](calibration.md).
 - [x] How the lenses of an eyepiece get to the middle of the ring that turns them, so that the picture stays put when the wearer makes it sharp. Five photographs say which way to push. Tried on made-up eyepieces 2026-12-26 (D-127): [how it goes](calibration.md#first-the-lenses-in-the-middle-of-their-eyepiece).
 - [ ] The calibration on the bench: the board with dots made, one small camera behind the lens (REG-1, Q-99). **Done when** the program calls the second round good.
@@ -138,7 +138,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 
 ## Phase 4: optics and housing
 
-- [ ] Eyepieces: the custom pancake pair, or pods redrawn around the ready-made modules (Q-21).
+- [ ] Eyepieces: the custom pancake pair, or the ready-made ones in [their own pod body](mechanical.md#the-pod-for-the-ready-made-eyepiece) (Q-21, D-152).
 - [ ] The machined set, from a model that has the [measured lens](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) in it (Q-34), after the [printed one](try-on.md) has been on the helmet (0B). Each part [on a scale](mechanical.md#where-the-last-10-g-came-off) as it comes (MEC-1).
 - [ ] Bare battery socket at 20 m of water, before the bridge is cut ([what falls short](toughness.md#what-falls-short)).
 - [ ] The battery pack with one cell that is made to fail, outdoors or at a test house (PWR-5, Q-104), before anyone wears one. Until then a camera battery on a plate runs the goggle (D-132). One good cell in a freezer (Q-109).

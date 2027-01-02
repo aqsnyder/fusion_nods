@@ -69,7 +69,7 @@ class Part:
         BRepGProp.VolumeProperties_s(self.shape, g)
         material, density = MATERIAL[metal]
         self.block = dict(number=number, name=name, material=material, finish=FINISH, tolerance="\u00b10.1, angles \u00b10.5\u00b0", edges="broken 0.1 to 0.2", scale=scale, rev=REV, date=DATE,
-                          model=f"{number}.step, Onshape {layout.SAVED}", mass=f"{g.Mass() * density * 1e-3:.1f} g")
+                          model=f"{number}.step, {source(number)}", mass=f"{g.Mass() * density * 1e-3:.1f} g")
 
     def view(self, name, at, scale=2, title=None, **more):
         v = self.d.View(self.sheet, self.shape, name, at, scale, title, **more)
@@ -185,6 +185,26 @@ def fold(text, width):
 
 
 # ================================================================ the parts
+def lugs(p, side):
+    """The rows of a pod body's two lugs, which slide on the pod carrier's pins."""
+    p.size("Front pin holes, in line: the pod slides on them (MEC-2)", f"\u23003.012 +0.015 / 0, 2 x {p.apart('x', 4.5, 10)}", (side, P(0, 44, 18.2), (-17, -9)))
+    p.size("Rear pin slots, in line, pointing at the front holes; milled, or cut by wire in one go", f"3.025 \u00b10.010 wide, 3.30 \u00b10.05 long, 2 x {p.apart('x', 4.5, 9)}", (side, P(0, 34.5, 22.8), (24, 4)))
+    p.size("Rear pin slots from the front holes", "9.50 \u00b10.02 back, 4.60 \u00b10.02 up")
+    p.size("The slots' flats parallel to the front holes' axis", "0.01 over 18")
+    p.size("Front pin holes above B and ahead of A", "18.20 \u00b10.05, 4.12 \u00b10.05")
+    p.size("Flat under the boss of the drag screw, from the top of the lug: the eyecup's lip turns below it", f"{p.apart('z', 25.9, 20.95)} \u00b10.05", (side, P(0, 30.0, 20.95), (17, 7)))
+
+
+def threads(p, front, rear):
+    """The threads that both pod bodies have."""
+    p.hole("a", 1.25, "y", M16 + ", drill 1.25 x {L} deep, thread {T}", "pod cover, screws FN-357", front, deep=3.6)
+    p.hole("b", 1.25, "y", M16 + ", drill 1.25 x {L} deep, bottoming tap", "carrier and board D, screws FN-359", front, deep=2.95)
+    p.hole("c", 2.06, "y", M25 + ", through to the pin hole", "drag set screw FN-326", rear, turn=20, rim=2.6)
+
+
+PINS = "Pin holes and slots are hard anodised like the rest, no mask (D-137), and lapped if tight: a gauge pin of 3.010 goes through them, one of 3.04 doesn't."
+
+
 def fn_101(p):
     rear = p.view("rear", (62, 76), 2, "Seen from the eye")
     side = p.view("left", (154, 90), 3, "Section A-A, 3 : 1", cut=P(0, 0, 0))
@@ -204,22 +224,49 @@ def fn_101(p):
     p.size("Step from the groove into that bore: the ring passes it", "45\u00b0, then R0.3, smooth", (side, P(0, 34.7, 17.9), (-9, -14)))
     p.size("Seat of the display carrier, datum A", "flat 0.03", (front, P(14.6, 39.88, -5), (25, 6)))
     p.size("Thread axis (datum B) square to A", "0.05")
-    p.size("Front pin holes, in line: the pod slides on them (MEC-2)", f"\u23003.012 +0.015 / 0, 2 x {p.apart('x', 4.5, 10)}", (side, P(0, 44, 18.2), (-17, -9)))
-    p.size("Rear pin slots, in line, pointing at the front holes; milled, or cut by wire in one go", f"3.025 \u00b10.010 wide, 3.30 \u00b10.05 long, 2 x {p.apart('x', 4.5, 9)}", (side, P(0, 34.5, 22.8), (24, 4)))
-    p.size("Rear pin slots from the front holes", "9.50 \u00b10.02 back, 4.60 \u00b10.02 up")
-    p.size("The slots' flats parallel to the front holes' axis", "0.01 over 18")
-    p.size("Front pin holes above B and ahead of A", "18.20 \u00b10.05, 4.12 \u00b10.05")
-    p.size("Flat under the boss of the drag screw, from the top of the lug: the eyecup's lip turns below it", f"{p.apart('z', 25.9, 20.95)} \u00b10.05", (side, P(0, 30.0, 20.95), (17, 7)))
+    lugs(p, side)
     p.size("From A to the face of the cover", f"{p.apart('f', 39.88, 49.5)} \u00b10.05", (side, P(0, 49.5, -22.6), (-9, 9)))
     p.opening("Opening for the pod cover", "xz", [-17.25, 17.25, -21.95, 14.4], 3.3, (front, P(17.25, 49.5, 3), (20, -4)))
     p.size("From A to the rear end. The lens cell stops here, 0.19 before its glass would reach the screen", f"{p.apart('f', 39.88, 29.54)} \u00b10.03", (side, P(0, 29.54, -19.1), (14, 8)))
-    p.hole("a", 1.25, "y", M16 + ", drill 1.25 x {L} deep, thread {T}", "pod cover, screws FN-357", front, deep=3.6)
-    p.hole("b", 1.25, "y", M16 + ", drill 1.25 x {L} deep, bottoming tap", "carrier and board D, screws FN-359", front, deep=2.95)
-    p.hole("c", 2.06, "y", M25 + ", through to the pin hole", "drag set screw FN-326", rear, turn=20, rim=2.6)
+    threads(p, front, rear)
     for bore in ((3.02, "x"), (35.3, "y"), (36.2, "y"), (37.04, "y")):       # nos. 8, 4, 1 and 2
         p.take(*bore)
     return p.done(232, 14, notes=[TURNED.format("The focus thread M37 x 0.75 is turned by hand and gets the hard anodise too, no mask", "larger"),
-                               "Pin holes and slots are hard anodised like the rest, no mask (D-137), and lapped if tight: a gauge pin of 3.010 goes through them, one of 3.04 doesn't.", *BLACK])
+                               PINS, *BLACK])
+
+
+def fn_145(p):
+    """FN-101 for the eyepiece that can be bought (D-152): behind the wall both are the same."""
+    rear = p.view("rear", (62, 76), 2, "Seen from the eye")
+    side = p.view("left", (154, 90), 3, "Section A-A, 3 : 1", cut=P(0, 0, 0))
+    front = p.view("front", (62, 200), 2, "Seen from the front")
+    flat = p.view("top", (166, 212), 2, "Section B-B", cut=P(0, 0, 0))
+    p.view("iso", (206, 104), 0.95)
+    p.view("iso rear", (206, 262), 0.95)
+    rear.cutting(side, P(0, 40, -24), P(0, 40, 27), "A")
+    rear.cutting(flat, P(-23, 40, 0), P(23, 40, 0), "B")
+    front.overall()
+    side.datum("A", P(0, 39.88, -15), (-9, -9))
+    side.datum("B", P(0, 29.2, -18.97), (9, -12))
+    p.size("Seat of the eyepiece's flange, datum B, and its depth; R0.1 at most in its corner", f"{p.dia(37.95)} +0.05 / 0 x {p.apart('f', 28.94, 29.54)} \u00b10.05", (side, P(0, 29.2, 18.97), (12, 14)))
+    p.size("Its floor from A, and square to A", f"{p.apart('f', 39.88, 29.54)} \u00b10.03; 0.03", (side, P(0, 29.54, 18.4), (3, 22)))
+    p.size("Bore behind it, with four rounds R3.2 in which the corners of the eyepiece's plate pass", f"{p.dia(36.2)} +0.1 / 0 x {p.apart('f', 35.1, 29.54)}", (side, P(0, 32.4, -18.1), (24, -8)))
+    p.size("Their middles from B, across and up", "\u00b111.75, \u00b19.60", (rear, P(-14.2, 29.5, 11.6), (-9, 12)))
+    p.size("Bore before the wall", f"{p.dia(34.8)} +0.1 / 0", (side, P(0, 36.1, -17.4), (17, -17)))
+    p.size("Wall, from A to its face towards the eye", f"{p.apart('f', 39.88, 37.2)} \u00b10.03", (flat, P(12.8, 37.2, 0), (4, 9)))
+    p.size("Window for the eyepiece's fins, then a step; its lower edge below B", f"{p.apart('x', -11.9, 11.9)} wide; {-p.flat('z', -13):.2f}, R1.5", (flat, P(-11.9, 37.8, 0), (8, 11)))
+    p.size("Narrower from that step to A, for the gel that takes the fins' heat to the carrier", f"{p.apart('x', -10.8, 10.8)} wide, R1.5", (flat, P(10.8, 39.2, 0), (-8, 12)))
+    p.size("Way of the screen's tail, edges rounded R0.3, no burr; its upper edge above B", f"{p.apart('x', -11.4, 11.4)} wide; {p.flat('z', 14.5):.2f}, R1.5", (side, P(0, 38.6, 14.5), (-6, 17)))
+    p.size("Seat of the display carrier, datum A", "flat 0.03", (front, P(14.6, 39.88, -5), (25, 6)))
+    lugs(p, side)
+    p.size("From A to the face of the cover", f"{p.apart('f', 39.88, 49.5)} \u00b10.05", (side, P(0, 49.5, -22.6), (-9, 9)))
+    p.opening("Opening for the pod cover", "xz", [-17.25, 17.25, -21.95, 14.4], 3.3, (front, P(17.25, 49.5, 3), (20, -4)))
+    threads(p, front, rear)
+    p.hole("d", 2.0, "y", f"\u23002.0 +0.1 / 0 through, counterbored \u23004.2 from the front, {p.apart('f', 39.88, 38.4)} \u00b10.03 deep below A", "the eyepiece's feet, screws FN-383", front, with_=(4.2,))
+    for bore in ((3.02, "x"), (37.95, "y"), (36.2, "y"), (34.8, "y")):
+        p.take(*bore)
+    return p.done(232, 14, notes=["Holes d, seen from the front: one 15.00 to the left of B, one 14.50 to the right and 5.50 up, \u00b10.05. They have no thread: the screws cut theirs in the eyepiece's feet.",
+                                  "Mill none before the eyepiece has been measured (Q-119).", PINS, *BLACK])
 
 
 def fn_102(p):
@@ -786,6 +833,7 @@ PARTS = {  # number: (name, studio, how to draw it, sheet size, scale, and the m
     "FN-131": ("Battery tray", "pack", fn_131, "A1", "2 : 1"), "FN-132": ("Battery lid", "pack", fn_132, "A1", "2 : 1"), "FN-135": ("Charging cap", "pack", fn_135, "A3", "4 : 1"),
     "FN-136": ("Socket chamber cap", "head", fn_136, "A3", "6 : 1"), "FN-137": ("Key plate", "head", fn_137, "A3", "3 : 1"), "FN-138": ("Vent cover", "pack", fn_138, "A3", "5 : 1"),
     "FN-142": ("Eyepiece front ring", "pod", fn_142, "A3", "3 : 1", "7075"), "FN-144": ("Blow-out plate", "pack", fn_144, "A3", "3 : 1"),
+    "FN-145": ("Pod body, ready-made eyepiece", "ready pod", fn_145, "A3", "2 : 1, section A-A 3 : 1"),
 }
 # made from the STEP file alone: cast in silicone, or printed in nylon (FN-140, FN-141)
 PLAIN = {"FN-105": "pod", "FN-109": "head", "FN-114": "head", "FN-140": "head", "FN-141": "head"}
@@ -802,6 +850,12 @@ def shape(part, body):
     return hashlib.sha256("\n".join([part["name"], (part.get("material") or {}).get("displayName", ""), *rows]).encode()).hexdigest()
 
 
+def source(n):
+    """Where the STEP file of a part comes from, for its drawing: from Onshape, or from local.py if it was never fetched there."""
+    fetched = json.loads(MADE.read_text())["STEP file"] if MADE.exists() else {}
+    return f"Onshape {layout.SAVED}" if n in fetched else "own build"
+
+
 def note(made, what, n, shape):
     made[what][n] = shape
     MADE.write_text(json.dumps({k: dict(sorted(v.items())) for k, v in made.items()}, indent=1) + "\n")
@@ -813,7 +867,7 @@ def fetch(numbers, made, every=False):
     els = model.elements(call)
     now = {}
     for key in sorted({PLAIN.get(n) or PARTS[n][1] for n in numbers}):
-        eid = els[model.STUDIOS[key][0]]
+        eid = els[model.recipe(key)[0]]
         own = {n for n in numbers if (PLAIN.get(n) or PARTS[n][1]) == key}                                  # the socket chamber's cap stands in two of them
         bodies = {b["id"]: b for b in call("GET", f"/partstudios{model.BASE}/e/{eid}/bodydetails")["bodies"]}
         now |= {p["partNumber"]: (eid, p["partId"], shape(p, bodies[p["partId"]])) for p in call("GET", f"/parts{model.BASE}/e/{eid}") if p.get("partNumber") in own}

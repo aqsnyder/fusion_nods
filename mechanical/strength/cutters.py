@@ -10,7 +10,9 @@ may stand wherever its cutter, its shank and its holder clear all metal above. W
 move in sideways below an edge. Where all of them fail it says how much metal stays, and whether another part of the goggle would stand in it. Threads it tries with taps,
 and the large ones with a side cutter that stands along their axis, as a thread mill does. What it leaves out stands in README.md.
 
-Needs manifold3d, numpy, scipy, and matplotlib for the picture.
+A metal part that the 3D file doesn't show, because only the pod for the ready-made eyepiece has it, comes out of its STEP file in mechanical/parts.
+
+Needs manifold3d, numpy, scipy, matplotlib for the picture, and OCP for that STEP file (pip install cadquery-ocp-novtk==7.9.3.1).
 """
 import json
 import math
@@ -43,6 +45,7 @@ SIDE = (16, 8, 0.5, 40), (10, 5, 0.5, 30), (6, 3, 0.5, 18), (3, 1.5, 0.4, 9), (2
 SIDES = {"left": (1, 0, 0), "right": (-1, 0, 0), "front": (0, 1, 0), "rear": (0, -1, 0), "top": (0, 0, 1), "bottom": (0, 0, -1)}       # as the wearer sees them; axes x, f, z
 BETWEEN = [tuple(s * (k == i) + t * (k == j) for k in range(3)) for i, j in ((0, 1), (0, 2), (1, 2)) for s in (1, -1) for t in (1, -1)]
 LEANS = {"Mount bridge": [(0, math.cos(math.radians(39.2)), math.sin(math.radians(39.2)))]}       # its arm, with the slot for the wires in it
+OTHER_POD = {"FN-145": "Pod body for the ready-made eyepiece"}                               # not in the 3D file (D-152)
 KINDS = "usual", "drill", "tilted", "long", "very_long", "groove", "nothing"
 PAD = 6.0                                                   # mm of free space round the part
 NONE = 99
@@ -496,6 +499,40 @@ def metal_parts(path):
     return [out[n] for n in sorted(out)]
 
 
+def from_step(number):
+    """The same of a part that the 3D file doesn't show, out of its STEP file: turned as there, x to the wearer's left, f ahead, z up. Nothing is known to lie round it."""
+    from OCP.BRep import BRep_Tool
+    from OCP.BRepMesh import BRepMesh_IncrementalMesh
+    from OCP.STEPControl import STEPControl_Reader
+    from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED
+    from OCP.TopExp import TopExp_Explorer
+    from OCP.TopLoc import TopLoc_Location
+    from OCP.TopoDS import TopoDS
+    reader = STEPControl_Reader()
+    reader.ReadFile(str(ROOT / f"mechanical/parts/{number}.step"))
+    reader.TransferRoots()
+    shape, points, corners = reader.OneShape(), [], []
+    BRepMesh_IncrementalMesh(shape, 0.01, False, 0.15, True)
+    faces = TopExp_Explorer(shape, TopAbs_FACE)
+    while faces.More():
+        face, at, n = TopoDS.Face_s(faces.Current()), TopLoc_Location(), len(points)
+        net = BRep_Tool.Triangulation_s(face, at)
+        for i in range(1, net.NbNodes() + 1):
+            p = net.Node(i).Transformed(at.Transformation())
+            points.append((p.X(), -p.Y(), p.Z()))
+        for i in range(1, net.NbTriangles() + 1):
+            a, b, c = (k + n - 1 for k in net.Triangle(i).Get())
+            corners.append((a, b, c) if face.Orientation() == TopAbs_REVERSED else (a, c, b))       # the y axis turned round turns them round too
+        faces.Next()
+    _, first, same = np.unique(np.round(points, 4), axis=0, return_index=True, return_inverse=True)
+    corners = same.reshape(-1)[np.array(corners)]
+    corners = corners[(corners != np.roll(corners, 1, 1)).all(1)]
+    body = manifold3d.Manifold(manifold3d.Mesh(np.array(points)[first].astype(np.float32), corners.astype(np.uint32)))
+    if body.volume() <= 0:
+        sys.exit(f"{number}.step gives no closed body")
+    return number, OTHER_POD[number], body, []
+
+
 def fine(solid):
     """The size of its cells, mm."""
     return min(0.2, max(0.12, round(np.ptp(np.array(solid.bounding_box()).reshape(2, 3), axis=0).max() / 300, 2)))
@@ -507,6 +544,7 @@ def main(*args):
     when, path = (BEFORE, pathlib.Path(args[1])) if args[:1] == ("--before",) else (NOW, ROOT / "docs/viewer/goggle.glb")
     asked, all_ = args[2:] if when == BEFORE else args, metal_parts(path)
     parts = [q for q in all_ if not asked or q[1] in asked or q[0] in asked]
+    parts += [from_step(n) for n in OTHER_POD if when == NOW and (not asked or n in asked)]
     unknown = set(asked) - {w for q in parts for w in q[:2]} - {"threads"}
     if unknown:
         sys.exit("The 3D file has no such metal part: " + ", ".join(unknown))
@@ -519,6 +557,8 @@ def main(*args):
         q = reach(solid, fine(solid), LEANS.get(name, ()))
         share = {k: round(100 * q["area"][q["kind"] == i].sum() / q["area"].sum(), 2) for i, k in enumerate(KINDS)}
         rows[number] = {"name": name, "cm2": round(q["area"].sum() / 100, 1)} | share | {"stays": stays(solid, q, others)}
+        if number in OTHER_POD:
+            rows[number]["tapped"], rows[number]["no_tap"] = tapped(solid)
         print(number, f"{name:28}", ", ".join(f"{k} {v:.2f}" for k, v in share.items()), "| stays", rows[number]["stays"], flush=True)
         if name in SHOWN:
             kept[name] = q

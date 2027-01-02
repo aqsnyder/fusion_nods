@@ -24,12 +24,19 @@ FS_TAB = "Goggle parts (features)"
 KICAD = " from KiCad"                               # tabs that fit.py makes
 TOP = "Goggle"
 STUDIOS = {"pod": ("Display pod", "displayPod"), "camera": ("Camera module", "cameraModule"), "head": ("Sensor head", "sensorHead"), "pack": ("Battery pack", "batteryPack")}
+OTHERS = {"ready pod": ("Display pod, ready-made eyepiece", "displayPod", {"ready": True})}     # beside the goggle: the pod that takes an eyepiece as it can be bought (D-152)
 COUNT = {"pod": 2, "camera": 2, "head": 1, "pack": 1}
 PACK_AT = (0, 213, 41)                              # the pack, turned round: x, behind the eyes, above them in mm. On hook and loop at the back of the helmet (../helmet)
 LENS = HERE.parent / "optics/designs/pancake-21.json"
 SHOP = HERE.parents[1] / "bom/goggle-parts.csv"
 SOFT = {"FN-104", "FN-105", "FN-109", "FN-114", "FN-115", "FN-119", "FN-123", "FN-139", "FN-143"}     # silicone, pads, film, optics: no wall check
 BASE = f"/d/{layout.DOC}/w/{layout.WS}"
+
+
+def recipe(key):
+    """A part studio's name, the type of its feature, and what that feature is given."""
+    name, ftype, *given = {**STUDIOS, **OTHERS}[key]
+    return name, ftype, given[0] if given else {}
 
 
 def elements(call):
@@ -71,16 +78,18 @@ def push(*only):
         sys.exit("the feature studio does not compile")
     layout.set_variables(call)
     bad = 0
-    for key, (name, ftype) in STUDIOS.items():
+    for key in [*STUDIOS, *OTHERS]:
         if only and key not in only:
             continue
+        name, ftype, given = recipe(key)
         eid = ensure(call, "partstudios", name, els)
         refs = f"/variables{BASE}/e/{eid}/variablestudioreferences"
         if not call("GET", refs).get("references"):
             call("POST", refs, {"references": [{"referenceElementId": els["Layout variables"], "entireVariableStudio": True}]})
         ps = f"/partstudios{BASE}/e/{eid}/features"
         feature = {"btType": "BTMFeature-134", "featureType": ftype, "name": name, "namespace": specs[ftype], "parameters": [
-            {"btType": "BTMParameterEnum-145", "parameterId": "draw", "enumName": "PodDraw", "value": "ALL", "namespace": specs[ftype]}]}
+            {"btType": "BTMParameterEnum-145", "parameterId": "draw", "enumName": "PodDraw", "value": "ALL", "namespace": specs[ftype]},
+            *({"btType": "BTMParameterBoolean-144", "parameterId": k, "value": v} for k, v in given.items())]}
         have = next((f for f in call("GET", ps)["features"] if f.get("featureType") == ftype), None)
         body = {"btType": "BTFeatureDefinitionCall-1406", "feature": feature}
         if have:
@@ -225,7 +234,8 @@ def mass():
     call, v = calls.session(), layout.evaluate()
     els = elements(call)
     total = {}
-    for key, (name, _) in STUDIOS.items():
+    for key in [*STUDIOS, *OTHERS]:
+        name = recipe(key)[0]
         eid = els[name]
         m = call("GET", f"/partstudios{BASE}/e/{eid}/massproperties?massAsGroup=false")["bodies"]
         parts = {p["partId"]: p for p in call("GET", f"/parts{BASE}/e/{eid}")}
@@ -240,19 +250,19 @@ def mass():
         for (n, t), (q, g) in sorted(rows.items()):
             print(f"  {n:7} {q:2} x {t:45} {g:6.1f} g")
     print()
-    for key in ("pod", "camera", "head"):
+    for key in ("pod", "ready pod", "camera", "head"):
         g, f, z = total[key]
-        print(f"{key:7} {g:6.1f} g, centre of mass {f / g:5.1f} mm ahead of the eyes, {z / g:5.1f} above them")
-    g, f, z = (2 * total["pod"][i] + 2 * total["camera"][i] + total["head"][i] for i in range(3))
-    print(f"Head unit: 2 pods + 2 cameras + sensor head = {g:.0f} g, centre of mass {f / g:.1f} mm ahead of the eyes and {z / g:.1f} above them; "
-          f"pack {total['pack'][0]:.0f} g")
+        print(f"{key:9} {g:6.1f} g, centre of mass {f / g:5.1f} mm ahead of the eyes, {z / g:5.1f} above them")
+    for pod, what in (("pod", "Head unit"), ("ready pod", "With ready-made eyepieces")):
+        g, f, z = (2 * total[pod][i] + 2 * total["camera"][i] + total["head"][i] for i in range(3))
+        print(f"{what}: 2 pods + 2 cameras + sensor head = {g:.0f} g, centre of mass {f / g:.1f} mm ahead of the eyes and {z / g:.1f} above them; pack {total['pack'][0]:.0f} g")
 
 
 def solids(call, els, key):
     """Every part of a studio as (name, manifold), from Onshape's tessellation."""
     import manifold3d
     import numpy as np
-    eid = els[STUDIOS[key][0]]
+    eid = els[recipe(key)[0]]
     names = {p["partId"]: p["name"] for p in call("GET", f"/parts{BASE}/e/{eid}")}
     out = []
     for b in call("GET", f"/partstudios{BASE}/e/{eid}/tessellatedfaces?chordTolerance=0.03&angleTolerance=0.12")["bodies"]:
@@ -274,7 +284,8 @@ THREADS = {("Pod body", "Lens cell"): ("f", 0, 0, 29.3, 33.1, 18.1, 18.45), ("Le
            ("Sensor housing", "Thermal window ring"): ("f", 0, -1.5, 101.5, 103.6, 12.73, 13.0), ("Mount bridge", "Socket chamber cap"): ("f", 0, 41, 109.0, 112.7, 7.23, 7.5),
            ("Battery tray", "Socket chamber cap"): ("z", 49.0, -4.3, -47.0, -43.3, 7.23, 7.5), ("Battery tray", "Charging cap, battery pack"): ("z", -8, 8, -53.0, -50.7, 7.46, 8.0),
            # no threads: the eyecup's sleeve and its lip, drawn as they are made, lie stretched on the lens cell's grip and on the pod body's collar
-           ("Lens cell", "Eyecup"): ("f", 0, 0, 17.8, 28.9, 20.0, 20.2), ("Pod body", "Eyecup"): ("f", 0, 0, 29.5, 30.6, 19.2, 19.6)}
+           ("Lens cell", "Eyecup"): ("f", 0, 0, 17.8, 28.9, 20.0, 20.2), ("Pod body", "Eyecup"): ("f", 0, 0, 29.5, 30.6, 19.2, 19.6),
+           ("Pod body for the ready-made eyepiece", "Eyecup"): ("f", 0, 0, 28.9, 30.6, 19.2, 19.6)}
 
 
 def clash(limit=0.02):
@@ -285,9 +296,10 @@ def clash(limit=0.02):
     import manifold3d
     call = calls.session()
     els = elements(call)
-    with ThreadPoolExecutor(len(STUDIOS)) as pool:
-        unit_solids = dict(zip(STUDIOS, pool.map(lambda k: solids(call, els, k), STUDIOS)))
-    print("checked " + ", ".join(f"{STUDIOS[k][0].lower()} {len(p)} parts" for k, p in unit_solids.items()))
+    every = [*STUDIOS, *OTHERS]
+    with ThreadPoolExecutor(len(every)) as pool:
+        unit_solids = dict(zip(every, pool.map(lambda k: solids(call, els, k), every)))
+    print("checked " + "; ".join(f"{recipe(k)[0].lower()} {len(p)} parts" for k, p in unit_solids.items()))
     found = 0
 
     def ring(axis, a, b, start, end, small, large):
@@ -309,16 +321,16 @@ def clash(limit=0.02):
                 print(f"  {where}: {na} / {nb} {overlap.volume():.2f} mm3 at {[round(c, 1) for c in box]}")
 
     for key, parts in unit_solids.items():
-        report(STUDIOS[key][0], itertools.combinations(parts, 2))
+        report(recipe(key)[0], itertools.combinations(parts, 2))
     v = layout.evaluate()
     move = lambda key, x, z=0: [(n, s.translate((x, 0, z))) for n, s in unit_solids[key]]
     cameras = [move("camera", s * v["cam_x"], v["cam_z"]) for s in (1, -1)]
     report("Cameras", itertools.product(cameras[0] + cameras[1], unit_solids["head"]))
-    for ipd in (58, 64, 72):
-        left, right = move("pod", ipd / 2), move("pod", -ipd / 2)
+    for ipd, pod in itertools.product((58, 64, 72), ("pod", "ready pod")):
+        left, right = move(pod, ipd / 2), move(pod, -ipd / 2)
         # the pod cables are flexible; they and the plugs are drawn for 64 mm
         fixed = cameras[0] + cameras[1] + [p for p in unit_solids["head"] if ipd == 64 or not p[0].startswith(("Pod cable", "Pod plug"))]
-        report(f"Pods at {ipd} mm", itertools.chain(itertools.product(left + right, fixed), itertools.product(left, right)))
+        report(f"{recipe(pod)[0]}, pods at {ipd} mm", itertools.chain(itertools.product(left + right, fixed), itertools.product(left, right)))
 
     fs = (HERE / "goggle.fs").read_text()
     number = lambda name: [float(x) for x in re.search(rf"const {name} = \[?([^\];]+)", fs)[1].split(",")]
@@ -348,11 +360,14 @@ def walls(limit=0.6):
     rng = np.random.default_rng(1)
 
     def studio(key):
-        number = {p["name"]: p.get("partNumber") for p in call("GET", f"/parts{BASE}/e/{els[STUDIOS[key][0]]}")}
+        number = {p["name"]: p.get("partNumber") for p in call("GET", f"/parts{BASE}/e/{els[recipe(key)[0]]}")}
         return [(number[n], n, s) for n, s in solids(call, els, key) if number[n] in made]
 
-    with ThreadPoolExecutor(len(STUDIOS)) as pool:
-        parts = [p for found in pool.map(studio, STUDIOS) for p in found]
+    every = [*STUDIOS, *OTHERS]
+    with ThreadPoolExecutor(len(every)) as pool:
+        found = dict(zip(every, pool.map(studio, every)))
+    parts = [p for key in STUDIOS for p in found[key]]
+    parts += [p for key in OTHERS for p in found[key] if p[0] not in {q[0] for q in parts}]
     for number, name, solid in sorted(parts, key=lambda p: p[0]):
         mesh = solid.to_mesh()
         v = np.asarray(mesh.vert_properties)[:, :3].astype(float)

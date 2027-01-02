@@ -18,7 +18,7 @@ US dollars for the whole line; [V] was seen on a seller's page, [E] is an estima
 
 **About $4,000 of it is what any climate and 20 m of water cost:** windows before the cameras, a metal battery case, more machined parts, a seal in every joint.
 
-**The custom lens pair is not in the total.** It would add $10,000 to $18,000 for a first pair. The table assumes ready-made screens with a lens on them.
+**The custom lens pair is not in the total.** It would add $10,000 to $18,000 for a first pair. The table assumes ready-made screens with a lens on them, which are [softer than an image tube](#c-05).
 
 ## What moves the total
 

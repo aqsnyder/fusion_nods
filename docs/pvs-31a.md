@@ -51,6 +51,7 @@ price of the wide picture, and so is a small part of what is missing in the dark
 
 An image tube resolves 64 to 72 line pairs per millimetre. Behind the usual 26 mm lens that is as fine as *58 to 65 pixels per degree*. Our screens show 37 at their middle, because they spread 2,560 pixels over 72 degrees, and on a dark night the
 camera joins its pixels in fours to gather light, which leaves *21 to 25*. Reading a sign at a distance, the AN/PVS-31A wins by a factor of 1.6 in moonlight, and by *2.3 to 2.8* in the dark, where a tube loses some of its own sharpness too.
+That is with the custom lens. The [eyepiece that can be bought](display-optics.md#the-eyepiece-that-can-be-bought), with which the goggle may start, is softer than a tube by itself.
 
 Size trades against sharpness on the same screen. It also trades against light at night, because a longer lens with the same f-number has a wider opening:
 

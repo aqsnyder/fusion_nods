@@ -91,15 +91,15 @@ def heat_at(layer, u, v):
     return np.clip(t, 0, 255)
 
 
-def lit(colour, skip=0, blue=g.FIELD):
+def lit(colour, skip=0, blue=g.FIELD, eyepiece="custom"):
     """Pixels inside the round field, without the rows that are left out above and below. blue: degrees from the middle at which the blue light ends."""
     n = np.arange(g.SCR_COLS // 2)
-    half = n < tables.lit(colour, np.arange(g.SCR_ROWS), blue)[:, None]
+    half = n < tables.lit(colour, np.arange(g.SCR_ROWS), blue, eyepiece)[:, None]
     half[:skip] = half[g.SCR_ROWS - skip:] = False
     return np.concatenate([half[:, ::-1], half], 1)
 
 
-def draw(where, camera, layer, mode, eye=0, sign=None, bright=1, skip=0, blue=g.FIELD):
+def draw(where, camera, layer, mode, eye=0, sign=None, bright=1, skip=0, blue=g.FIELD, eyepiece="custom"):
     """A screen, 1760 x 2560 x 3, from a corrected camera picture (None: the lens is covered) and the heat that lies over it, with the signs for the
     wearer if there are any. bright: what the screen is dimmed to. skip: rows that it leaves out above, and as many below."""
     out = np.empty((g.SCR_ROWS, g.SCR_COLS, 3), np.float32)
@@ -112,7 +112,7 @@ def draw(where, camera, layer, mode, eye=0, sign=None, bright=1, skip=0, blue=g.
         out[..., c] = np.clip(light * (keep[it] * (1 - ft) + keep[it + 1] * ft + 1) / 256 + add[it] * (1 - ft) + add[it + 1] * ft, 0, 255)
     if sign:
         signs.lay_over(out, *sign, eye)
-    return out * np.stack([lit(c, skip, blue) for c in g.COLOURS], -1)
+    return out * np.stack([lit(c, skip, blue, eyepiece) for c in g.COLOURS], -1)
 
 
 def look(screen, ax, ay, colour):

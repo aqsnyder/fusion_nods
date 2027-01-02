@@ -120,6 +120,9 @@ The simulation takes invented ones from `sim/stand_in/` (D-87).
 
 Which thermal core it is and which lens it has stands there too, `core` and `lens` under `[thermal]`. [`tools/bench.toml`](tools/bench.toml) says it for the bench, where a used Boson 320 stands in for the goggle's (D-102).
 
+Which eyepiece its wearer looks through says `kind` under `[eyepieces]`: `"custom"`, or `"ready-made"` for the [one that can be bought](../docs/display-optics.md#the-eyepiece-that-can-be-bought) (D-152), as on the bench. That one draws the picture 15 % smaller on the screen, so all of the FPGA's tables and
+the places of the signs hang on it.
+
 Which of the two lenses a goggle has says `lens` in `goggle.toml`, until photographs have measured them. How many rows its screens show, and how many empty ones follow, hangs on them (D-98). So in the screen's commands
 words may stand in place of those bytes, such as `"rows high"`: `calibration.py` puts the numbers in.
 

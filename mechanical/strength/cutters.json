@@ -469,6 +469,20 @@
    "groove": 0.0,
    "nothing": 0.01,
    "stays": []
+  },
+  "FN-145": {
+   "name": "Pod body for the ready-made eyepiece",
+   "cm2": 81.7,
+   "usual": 98.14,
+   "drill": 1.43,
+   "tilted": 0.09,
+   "long": 0.24,
+   "very_long": 0.0,
+   "groove": 0.03,
+   "nothing": 0.05,
+   "stays": [],
+   "tapped": 9,
+   "no_tap": []
   }
  },
  "v0.14": {

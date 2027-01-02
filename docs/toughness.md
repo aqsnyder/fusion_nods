@@ -593,6 +593,7 @@ The other twelve are for aircraft, ships, tanks and trains, or are only other wa
 ## What falls short
 
 What v0.14 fell short in besides, and what cures it now, stands in the sections above and in the [decisions](decisions.md) D-117 to D-139.
+All of this page is about the goggle with its custom lens. With [the eyepiece that can be bought](display-optics.md#the-eyepiece-that-can-be-bought) it bears neither depth nor hard frost: that one works from -20 to 55 °C, and its data sheet says nothing of water.
 
 | Gap | How bad | What is planned |
 |---|---|---|

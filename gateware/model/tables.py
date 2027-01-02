@@ -72,7 +72,7 @@ def fit(look, across, down, *picture):
 
 def lens_nodes(unit, eye):
     """u and v by colour, row and column of points."""
-    out = [fit(lambda x, y: unit.camera(eye, *unit.screen_sees(eye, x, y, c)), 41, 29, g.SCR_COLS, g.SCR_ROWS, reach(c)) for c in g.COLOURS]
+    out = [fit(lambda x, y: unit.camera(eye, *unit.screen_sees(eye, x, y, c)), 41, 29, g.SCR_COLS, g.SCR_ROWS, reach(c, eyepiece=unit.eyepiece)) for c in g.COLOURS]
     return np.array([o[0] for o in out]), np.array([o[1] for o in out])
 
 
@@ -104,20 +104,20 @@ def asked(nu, nv, y, rows):
     return np.maximum(first, BIAS), np.minimum(last, BIAS + rows - 1), (u3 >> 16) - 1, (last - first < FETCH) & (du < STEP)
 
 
-def reach(colour, blue=g.FIELD):
+def reach(colour, blue=g.FIELD, eyepiece="custom"):
     """Radius of the round field on the screen, whole pixels. blue: degrees from the middle at which the blue light ends."""
-    return int(g.radius_of(blue if colour == "blue" else g.FIELD, colour))
+    return int(g.radius_of(blue if colour == "blue" else g.FIELD, colour, eyepiece))
 
 
-def lit(colour, y, blue=g.FIELD):
+def lit(colour, y, blue=g.FIELD, eyepiece="custom"):
     """How many pixels of row y are lit on either side of the middle, as in rtl/fusion/round_field.sv."""
-    return (np.sqrt(np.maximum(4.0 * reach(colour, blue) ** 2 - (2.0 * y - g.SCR_ROWS + 1) ** 2, 0)).astype(np.int64) + 1) // 2
+    return (np.sqrt(np.maximum(4.0 * reach(colour, blue, eyepiece) ** 2 - (2.0 * y - g.SCR_ROWS + 1) ** 2, 0)).astype(np.int64) + 1) // 2
 
 
-def seen(colour, y, blue=g.FIELD):
+def seen(colour, y, blue=g.FIELD, eyepiece="custom"):
     """Which groups of eight have a pixel inside the round field."""
     n = np.arange(320)
-    return np.where(n < 160, 159 - n, n - 160) * 8 < lit(colour, y, blue)[:, None]
+    return np.where(n < 160, 159 - n, n - 160) * 8 < lit(colour, y, blue, eyepiece)[:, None]
 
 
 def schedule(unit, nodes, scr_row, half=False, held=(0, 0), every=1):
@@ -132,7 +132,7 @@ def schedule(unit, nodes, scr_row, half=False, held=(0, 0), every=1):
     start, wants = -1 << 60, []
     first, last, col, whole = asked(*nodes, y, unit.rows)
     for c, colour in enumerate(g.COLOURS):
-        use = seen(colour, y, unit.blue) & (first[c] <= last[c])                # else all of it is dark
+        use = seen(colour, y, unit.blue, unit.eyepiece) & (first[c] <= last[c])                # else all of it is dark
         if not whole[c][use].all():
             return 0, np.zeros(WORDS, np.int64), -1
         start = max(start, (done(last[c]) + MARGIN - when - 320 * c)[use].max())
@@ -201,7 +201,7 @@ def needs(unit, lenses, heat):
 
 def shows(unit):
     """Degrees up and down that the wearer sees, on average over both eyes and both ways: where the camera's picture ends, or the screen's."""
-    screen = -g.screen_sees((g.SCR_COLS - 1) / 2, float(unit.shown[0]), "green")[1]
+    screen = -g.screen_sees((g.SCR_COLS - 1) / 2, float(unit.shown[0]), "green", unit.eyepiece)[1]
     return np.mean([min(screen, abs(unit.camera_sees(e, (g.CAM_COLS - 1) / 2, v)[1])) for e in (0, 1) for v in (0, unit.rows - 1)])
 
 
@@ -210,7 +210,7 @@ def in_step(unit, lenses):
     cameras are too slow for screens that show all their rows, it looks for the number with which the least memory is needed: turned cameras move it."""
     x, y = np.array([-12, 0, 12.0]), np.array([[-22.0], [22.0]])
     read = np.mean([np.ptp(unit.camera(e, x, y)[1].mean(1)) for e in (0, 1)])
-    lines = int(unit.whole * 2 * g.radius_of(22.0, "green") / read)
+    lines = int(unit.whole * 2 * g.radius_of(22.0, "green", unit.eyepiece) / read)
     if lines > g.SCR_LINES:
         return lines
     unit.read(unit.whole, (g.SCR_LINES - lines) // 16 * 8 + 24, blue=unit.blue)
@@ -230,6 +230,7 @@ def choose(unit, pause=g.SCR_PAUSE):
     `pause` or more. Of all that the FPGA has room for, that which shows most, and if there are several the one that takes the least memory. A lens that
     draws small lets the cameras read fewer rows. With one that draws large they read all, and still go down the view more slowly than the screens
     would with all of theirs: then the screens leave out some above and below, where the cameras show nothing or hardly anything, and pause for longer.
+    With a lens and an eyepiece that both draw small, there can be too little room for the heat: then the cameras read still fewer, and the screens leave out some.
     Where there is no room even so, or only for less of the view, the blue light ends up to 1.5 degrees before the edge, no more than it has to.
     Returns the share of the memory for all that was tried, by `whole` and `skip`."""
     found = None
@@ -254,7 +255,7 @@ def _choose(unit, pause, blue):
 
     def fits(whole, skip, lines, known=None):
         rows, at = g.SCR_ROWS - 2 * skip, (whole, skip)
-        pauses[at] = int(np.clip(lines - rows, pause, g.SCR_LINES - rows))
+        pauses[at] = int(np.clip(lines - rows, pause, g.SCR_LINES - rows))      # lines = 0: as few empty ones as may be
         unit.read(*at, pauses[at], blue)
         tried[at], seen[at] = needs(unit, *(known or views(unit))), shows(unit)
         return tried[at] <= 1
@@ -263,12 +264,21 @@ def _choose(unit, pause, blue):
     unit.read(g.CAM_WHOLE, first, blue=blue)
     known = views(unit)
     lines = in_step(unit, known[0])
+    last = int(g.SCR_ROWS / 2 - g.radius_of(20.0, "green", unit.eyepiece)) // 8 * 8            # so much it has to show
     if lines > g.SCR_LINES:
-        for whole in range(g.SCR_LINES * g.CAM_WHOLE // lines // step * step - 2 * step, g.CAM_WHOLE + 1, step):
+        most = g.SCR_LINES * g.CAM_WHOLE // lines // step * step
+        for whole in range(most - 2 * step, g.CAM_WHOLE + 1, step):
             if not fits(whole, first, g.SCR_LINES) and (tried[whole, first] == np.inf or min(tried.values()) <= 1):
                 break                                                           # from here on the cameras are only faster
+        for whole in range(most, 0, -step) if min(tried.values()) > 1 else ():  # it is the heat that takes the room, and it takes less if the cameras read fewer rows
+            skip = -(-(g.SCR_LINES - lines * whole // g.CAM_WHOLE) // 16) * 8   # the screens leave out as many as keeps them in step with that
+            if skip > last:
+                break
+            unit.read(whole, first, blue=blue)
+            known = views(unit)
+            if known[1] <= 1 and any([fits(whole, s, 0, known) for s in range(max(skip, first + 8), last + 1, 24)[:3]]):
+                break                                                           # with still fewer it only shows less
     else:
-        last = int(g.SCR_ROWS / 2 - g.radius_of(20.0, "green")) // 8 * 8        # so much it has to show
         for skip in range(min(max(first, (g.SCR_LINES - lines) // 16 * 8), last), last + 1, 8):
             if not fits(g.CAM_WHOLE, skip, lines, known) and np.inf > tried[g.CAM_WHOLE, skip] > min(tried.values()) + 0.1:
                 break                                                           # it doesn't get better
@@ -322,7 +332,7 @@ def make(unit, mode="heat", smooth=0, gain=256, half=False, coldest=20000, hot=S
            "SCR_LEFT": cam_at + start[0], "SCR_RIGHT": cam_at + start[1], "HEAT_AT": int(cam_at + first - unit.core.first * g.CLOCK) % unit.frame,
            "CORE_320": unit.core.cols == 320, "CAM_ROW": unit.row,
            "CAM_ROWS": unit.rows, "CAM_SKIP": unsteady << 6 | beside << 4 | above, "LAMP_EVERY": unit.frame // g.PULSES, "SCR_ROW": scr_row, "SCR_SKIP": unit.skip, "HOT": hot, "SMOOTH": smooth, "GAIN": gain, "AGC_LO": coldest, "AGC_SHIFT": 0} | (noise or {})
-    reg |= {f"REACH_{c.upper()}": reach(c, unit.blue) for c in g.COLOURS}
+    reg |= {f"REACH_{c.upper()}": reach(c, unit.blue, unit.eyepiece) for c in g.COLOURS}
     if sign:
         reg |= sign[1]
         words += [(TABLE["SIGNS"] | i, v) for i, v in enumerate(signs.words(sign[0]))]

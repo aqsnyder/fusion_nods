@@ -42,7 +42,6 @@ import tables  # noqa: E402
 EYES = "left", "right"
 SETUP = tomllib.loads((HERE / "board.toml").read_text())
 BLUR = 0.6                      # degrees by which a dot reaches further than it is large, because the goggle is focused on what is far away
-LINE = float(g.angle_of(signs.LINE[3] / 2, "green")), signs.DOWN, signs.DOWN + 1         # degrees: the line with the signs lies so far to either side, and from there to there below the middle
 STAYS = 0.03                    # degrees by which a small camera may have moved while the goggle was put in and taken out
 MIXED = 2.7                     # degrees. The core sits beside each camera, so with the eyes mixed up the heat lies this far to the right for the left eye, and to the left for the right one
 LIGHT = np.array([v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in np.arange(256) / 255], np.float32)       # what a photograph's numbers mean
@@ -67,15 +66,15 @@ def vectors(a):
     return np.stack([a[..., 0] * k, a[..., 1] * k, np.cos(r)], -1)
 
 
-def pixels(a):
+def pixels(a, eyepiece):
     """Degrees to the right and down from the middle of a screen, as its pixels."""
     r = np.hypot(*a)
-    return np.array(a, float) * g.radius_of(r, "green") / max(r, 1e-9)
+    return np.array(a, float) * g.radius_of(r, "green", eyepiece) / max(r, 1e-9)
 
 
-def degrees(px):
+def degrees(px, eyepiece):
     r = np.hypot(*px)
-    return np.array(px, float) * g.angle_of(r, "green") / max(r, 1e-9)
+    return np.array(px, float) * g.angle_of(r, "green", eyepiece) / max(r, 1e-9)
 
 
 # ---- what is on a photograph ----
@@ -234,14 +233,14 @@ def green(photo):
     return photo[..., 1] - (photo[..., 0] + photo[..., 2]) / 2
 
 
-def cross(photo, name):
+def cross(photo, name, eyepiece="custom"):
     """The middle of the cross."""
     h, w = photo.shape[:2]
     degree = np.radians(per_radian(w))
     y0, x0, r = h // 2, w // 2, int(6 * degree)
     row, col, rows, cols = signs.CROSS
     drawn = (signs.picture()[row:row + rows, col:col + rows] > 1).astype(np.float32)
-    zoom = degree / float(g.radius_of(1.0, "green"))
+    zoom = degree / float(g.radius_of(1.0, "green", eyepiece))
     drawn = ndimage.zoom(ndimage.gaussian_filter(drawn, 1.5 / zoom), zoom, order=1)        # blurred first, or a small photograph would lose its thin lines
     corner, like = likest(green(photo[y0 - r:y0 + r, x0 - r:x0 + r]), drawn)
     if not like >= 0.7:
@@ -357,7 +356,8 @@ class Photographs:
     def __init__(self, folder, unit, off, line_off):
         """off, line_off: by how many pixels the goggle's data move the cross and the line on each screen."""
         self.unit, size = unit, None
-        self.high = float(-g.screen_sees((g.SCR_COLS - 1) / 2, float(unit.shown[0]), "green")[1])               # degrees that the screens show above and below the middle
+        self.high = float(-g.screen_sees((g.SCR_COLS - 1) / 2, float(unit.shown[0]), "green", unit.eyepiece)[1])               # degrees that the screens show above and below the middle
+        self.line = float(g.angle_of(signs.LINE[3] / 2, "green", unit.eyepiece)), signs.DOWN, signs.DOWN + 1    # the line with the signs lies so far to either side, and from there to there below it
 
         def photo(e, what):
             nonlocal size
@@ -377,11 +377,11 @@ class Photographs:
             if moved > STAYS:
                 raise Unclear(f"The {EYES[e]} small camera has moved by {moved:.2f}° between {EYES[e]}-bare and {EYES[e]}-after. Take all photographs again")
         self.bench = Bench(self.bare, (cols, rows))
-        middles = {e: self.bench.looks(e, cross(p, f"{EYES[e]}-cross"))[0] for e, p in shown.items()}
+        middles = {e: self.bench.looks(e, cross(p, f"{EYES[e]}-cross", unit.eyepiece))[0] for e, p in shown.items()}
         self.goggle = Rotation.from_rotvec(np.cross([0, 0, 1], vectors(angles(sum(middles.values())))))         # it looks between where the two crosses are seen
         self.crosses = {e: angles(self.goggle.inv().apply(m)) for e, m in middles.items()}
-        self.screens = {e: a - degrees(off[e]) for e, a in self.crosses.items()}                                # where the middle of each screen is seen
-        self.signs = {e: a + degrees(line_off[e]) for e, a in self.screens.items()}                             # and what LINE is counted from
+        self.screens = {e: a - degrees(off[e], unit.eyepiece) for e, a in self.crosses.items()}                                # where the middle of each screen is seen
+        self.signs = {e: a + degrees(line_off[e], unit.eyepiece) for e, a in self.screens.items()}              # and what self.line is counted from
         self.light, self.fringe, self.heat, self.lines, self.right_brighter = {}, {}, {}, {}, 1.0
         for e in self.eyes:
             self._low_light(e, bare[e], photo(e, "light"))
@@ -407,14 +407,14 @@ class Photographs:
         step, spare = 0.025, 0.8                                                # degrees: between two samples, and how far the line may be from where it should be seen
 
         def view(e, more):
-            x, y = (np.arange(a - more, b + more + step / 2, step) for a, b in ((-LINE[0] - 0.2, LINE[0] + 0.2), (LINE[1] - 0.3, LINE[2] + 0.3)))
+            x, y = (np.arange(a - more, b + more + step / 2, step) for a, b in ((-self.line[0] - 0.2, self.line[0] + 0.2), (self.line[1] - 0.3, self.line[2] + 0.3)))
             a = np.stack(np.meshgrid(x, y), -1) + self.signs[e]
             px = self.bench.draws(e, self.goggle.apply(vectors(a).reshape(-1, 3)))
             return ndimage.gaussian_filter(ndimage.map_coordinates(shown[e], px.T[::-1], order=1).reshape(a.shape[:2]), 0.05 / step)
         off, like = likest(view(1, spare), view(0, 0))
         if not like >= 0.7:
             raise Unclear("left-cross and right-cross don't show the same line of signs. Take both at the same time")
-        self.lines = {e: self.signs[e] + [0, sum(LINE[1:]) / 2] + e * (off * step - spare) for e in (0, 1)}
+        self.lines = {e: self.signs[e] + [0, sum(self.line[1:]) / 2] + e * (off * step - spare) for e in (0, 1)}
 
     def _appears(self, eye, px):
         """The direction, seen from the goggle, of what is at this place on a photograph."""
@@ -431,7 +431,7 @@ class Photographs:
         (x, y), (right, down), half = a - self.screens[eye], a - self.signs[eye], np.degrees(SETUP["board"]["dot"] / 2 / SETUP["board"]["distance"]) + BLUR
         u, v = self.unit.camera(eye, x + np.array([half, -half, 0, 0]), y + np.array([0, 0, half, -half]))
         inside = min(u.min(), v.min(), g.CAM_COLS - 1 - u.max(), self.unit.rows - 1 - v.max()) > 0
-        return inside and np.hypot(x, y) + half < g.FIELD and abs(y) + half < self.high and not (abs(right) < LINE[0] + half and LINE[1] - half < down < LINE[2] + half)
+        return inside and np.hypot(x, y) + half < g.FIELD and abs(y) + half < self.high and not (abs(right) < self.line[0] + half and self.line[1] - half < down < self.line[2] + half)
 
     def _low_light(self, e, bare, photo):
         found, lies = dots(photo[..., 1], f"{EYES[e]}-light"), self._lies(e, EYES[e])
@@ -459,7 +459,7 @@ class Photographs:
 
 def aligned(unit, photos):
     """The goggle's data as the photographs say that they should be."""
-    new = g.Unit(unit.cam_turn, unit.cam_off, unit.thm_turn, unit.thm_off, unit.distance, unit.cam_bend, unit.thm_bend, unit.fringe, unit.bright, core=unit.core)
+    new = g.Unit(unit.cam_turn, unit.cam_off, unit.thm_turn, unit.thm_off, unit.distance, unit.cam_bend, unit.thm_bend, unit.fringe, unit.bright, core=unit.core, eyepiece=unit.eyepiece)
     parts = "cam_turn", "cam_off", "cam_bend", "thm_turn", "thm_off", "thm_bend", "fringe", "bright"
     for name in parts:
         setattr(new, name, getattr(new, name).copy())
@@ -492,7 +492,7 @@ def moved(off, line_off, photos):
         return off, line_off
 
     def to(old, wanted, seen):
-        left, right = (old[e] + pixels(wanted) - pixels(seen[e]) for e in (0, 1))
+        left, right = (old[e] + pixels(wanted, photos.unit.eyepiece) - pixels(seen[e], photos.unit.eyepiece) for e in (0, 1))
         return [np.rint(v).astype(int).tolist() for v in (left, right + np.rint(left) - left)]
     return to(off, np.zeros(2), photos.crosses), to(line_off, (photos.lines[0] + photos.lines[1]) / 2, photos.lines)
 

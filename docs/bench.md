@@ -161,6 +161,7 @@ The FPGA gets the same design, and the microcontroller nearly the same program: 
 | **Camera's clock** | 37.125 MHz from the FPGA | The module has its own. That is one register, a line in `firmware/private/camera.csv` |
 | **Infrared lights** | On board F | The kit's lamps LED6 and LED7 blink in their place |
 | **Thermal core** | Boson+, 640 x 512 | [Boson 320](thermal.md#which-lens-the-stand-in-should-have), 320 x 256. One bit in the calibration tells the FPGA, and [`bench.toml`](https://github.com/aqsnyder/fusion_nods/blob/main/firmware/tools/bench.toml) names the core and its lens |
+| **Eyepiece** | The custom lens | The [ready-made one](display-optics.md#the-eyepiece-that-can-be-bought), which draws the picture *15 %* smaller on the screen. `bench.toml` says so, and the FPGA's tables follow |
 | **Motion sensor** | On board A | On a small board that can lie any way round. Its axes go into `bench.toml` too |
 
 ## The camera's module
@@ -304,7 +305,7 @@ Not everything at once. In this order each step answers questions that decide on
 | | What | Costs | What it answers |
 |---|---|---|---|
 | **1** | The camera module with a [CS mount](#the-lens-on-the-camera), three of each of the [two lenses](low-light.md#the-lens), and a [Raspberry Pi 5 with card, supply and cables](https://www.pishop.us/product/raspberry-pi-5-starter-kit-4gb/), which the [calibration](calibration.md#what-it-takes) needs anyway | *$370 to $570* | Is the night picture good enough (Q-12)? Which lens (Q-34, Q-84), high or bright (Q-78)? Does a warm camera show a pattern (Q-87)? How strong a near lens (Q-92)? |
-| **2** | The screen with the pancake lens and the one with the HDMI board, on a computer | $911 to $1,070 | What such a lens looks like, and whether the custom pair is worth its price (Q-21) |
+| **2** | The screen with the pancake lens and the one with the HDMI board, on a computer | $911 to $1,070 | How sharp [such a lens](display-optics.md#the-eyepiece-that-can-be-bought) is (Q-119), and whether the custom pair is worth it (Q-21) |
 | **3** | The used Boson 320 [with a short lens](thermal.md#which-lens-the-stand-in-should-have) and board C, on a computer by USB | $340 to $400, and the board | Is board C right (THM-4)? Is the core's software new enough to follow a sync? |
 | **4** | The kit and all the rest | The rest of *$3,275 to $4,664* | Everything above |
 

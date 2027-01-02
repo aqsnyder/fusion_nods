@@ -49,12 +49,12 @@ def shape(part):
     return rows << 19 | cols // 8 << 12 | row << 6 | col // 8
 
 
-def registers(off=((0, 0), (0, 0)), line_off=None, line=True, cross=True, light=120):
+def registers(off=((0, 0), (0, 0)), line_off=None, line=True, cross=True, light=120, eyepiece="custom"):
     """off: how far the cross is moved for each eye, columns and rows, so that the two are seen as one. line_off: the same for the line, which needs
     another where one eyepiece shows things larger than the other. None: like the cross."""
     out = {"SIGN_LIGHT": light, "SIGN_A": shape(LINE) * line, "SIGN_B": shape(CROSS) * cross}
-    first = (g.SCR_COLS - LINE[3]) // 2, round((g.SCR_ROWS - 1) / 2 + float(g.radius_of(DOWN, "green")))
-    apart = round(float(g.radius_of(DOWN + 0.4, "red") - g.radius_of(DOWN + 0.4, "blue")) / 2)      # rows that red stands lower, and blue higher
+    first = (g.SCR_COLS - LINE[3]) // 2, round((g.SCR_ROWS - 1) / 2 + float(g.radius_of(DOWN, "green", eyepiece)))
+    apart = round(float(g.radius_of(DOWN + 0.4, "red", eyepiece) - g.radius_of(DOWN + 0.4, "blue", eyepiece)) / 2)      # rows that red stands lower, and blue higher
     middle = g.SCR_COLS // 2 - 15, g.SCR_ROWS // 2 - 15
     for window, at, a, moved in (("A", first, apart, line_off or off), ("B", middle, 0, off)):
         for eye, (x, y) in zip(("LEFT", "RIGHT"), moved):

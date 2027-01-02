@@ -28,6 +28,8 @@ For water the yardstick is the AN/PVS-31A, the goggle of US special operations f
 
 **The battery case has a valve** that lets air out, high up or in the heat, and no water in.
 
+**All of this chapter is about the goggle with its custom lens.** The eyepiece that can be bought is made for -20 to 55 °C, and its maker says nothing of water ([chapter 5](#c-05)).
+
 </div>
 
 <div class="new"></div>

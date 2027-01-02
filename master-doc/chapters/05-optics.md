@@ -18,7 +18,7 @@ Five lenses were designed and traced in two independent programs, which agree to
 - It lets 8.5 % of the screen's light through: at the eye 150 cd/m2 at the brightest of eight steps, 1.2 at the darkest.
 - It can be made: out of 400 paper builds with ordinary machining, nine in ten stay under 1.2 pixels of blur at 20 degrees.
 
-**It is expensive to start with.** By one lens house's rule of thumb a first pair costs $10,000 to $18,000. So the goggle starts with ready-made screens that have a pancake lens on them, at $569 to $595 each. They show 90 degrees but want the eye at 12 mm, which leaves no room for glasses.
+**It is expensive to start with.** By one lens house's rule of thumb a first pair costs $10,000 to $18,000. So the goggle starts with an eyepiece that can be bought, at $569 to $595 for each eye. It is softer than an image tube, and it leaves no room for glasses: what one gains and loses stands three pages on.
 
 </div>
 <div>
@@ -76,6 +76,52 @@ An eyepiece works backwards too. What the sun does to the screen behind it stand
 
 </div>
 </div>
+
+<div class="new"></div>
+
+## An eyepiece that can be bought
+
+{{ fig("docs/assets/img/optics-readymade.png", "Left: how much of the step between white and black is left in fine stripes. Right: a letter chart as the eye would see it through each. Calculated, for the ready-made eyepiece from its maker's data sheet. Its letters are an estimate.", height=3.05) }}
+
+<div class="two">
+<div>
+
+**The maker of our screen also sells it with a lens on it,** for a tenth of what the first pair of the custom lens would cost. So the goggle can begin with that one, and everything else be tried on a head: the boards, the calibration, the heat laid over the low light. The FPGA's tables and the calibration know both eyepieces, and both camera lenses fit either.
+
+**Its maker promises little contrast.** In the middle of the picture 29 % of the step between white and black are left in fine stripes. An image tube keeps at least 61 %, the custom lens 93 % by calculation.
+
+</div>
+<div>
+
+**If all of that loss is plain blur, you read about 20/60 through it,** and 20/32 through the custom lens, where the screen's pixels are the limit. The thermal picture suffers least, because it is no finer than those stripes itself. Of the low light at night the finer half loses most of its contrast.
+
+**So it is the way to begin, and not where to end.** It wants the eye nearer, which leaves no room for glasses, and nobody promises that it bears rain or frost. A goggle that is no worse than an AN/PVS-31A needs the custom lens (D-152).
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## Two pods, one metal part apart
+
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/section-pods.svg", "Both pods cut open at the height of the eye, seen from above. The one metal part that differs is orange.", height=3.1) }}
+
+</div>
+<div>
+
+**Only the pod's body is another one,** FN-145 in place of FN-101. Cover, carrier, board D, cable, seals and eyecup are the same, so little is lost when the custom lens comes.
+
+**The pod holds this eyepiece by its flange alone.** By its drawing the tube in front of that may turn with the ring that focuses it. Silicone round the flange keeps rain out of the pod, but not the sea.
+
+**Nothing is cut yet.** The drawing leaves its sizes open by 0.3 mm and names no weight. So the first one is measured and looked through on a desk, with the driver board that its shops offer (Q-119).
+
+</div>
+</div>
+
+{{ page_table("docs/display-optics.md", "The eyepiece that can be bought", cls="tight") }}
 
 <div class="new"></div>
 

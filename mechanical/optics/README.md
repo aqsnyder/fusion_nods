@@ -27,6 +27,7 @@ cd mechanical/optics
 ~/optics/bin/python near.py                         # what is sharp through the open flap, the small hole and the near lens
 ~/optics/bin/python turn.py                         # how far the picture wanders when an eyepiece is turned
 ~/optics/bin/python sun.py                          # what the sun does to a screen, and to an image sensor
+~/optics/bin/python readymade.py                    # the eyepiece that can be bought, by its data sheet, beside ours and an image tube
 ```
 
 | File | What it does |
@@ -46,6 +47,7 @@ cd mechanical/optics
 | `near.py` | Blur at every distance through each flap, over the picture and by colour, for three strengths of the near lens. Draws `optics-near.png` |
 | `turn.py` | How far the picture wanders when an eyepiece is turned, by the sizes on the drawings of its parts, and what a small camera sees that stands beside its middle |
 | `sun.py` | The sun's rays through an eyepiece onto the screen, and through a camera's lens onto the sensor: how hot the spot gets, and how much light one place gets. Draws `optics-sun.png` |
+| `readymade.py` | How much contrast fine stripes keep in the eyepiece that can be bought, by its [maker's data sheet](https://cdn.shopify.com/s/files/1/0264/7629/files/DMGXX0103QDNA_Datasheet.pdf?v=1755673169), in ours and in an image tube, and a letter chart through each. Draws `optics-readymade.png` |
 | `figures.py` | The other pictures in `docs/assets/img/optics-*.png`. Every ray is traced in Optiland |
 
 ## How it works
@@ -76,7 +78,8 @@ half way to the rim. The search now measures every gap at four radii, not only a
 | `pancake-21`, the goggle's | 72° across | 20 mm, 19 to the glass before it | 19 mm | 38 mm | 13 g |
 
 `pancake-12` stands in for the modules on sale. It is my own design to their published figures (90°, 12 mm eye relief, 20x,
-25 % distortion), because the makers don't publish the prescription. Use it for geometry, not for judging their sharpness.
+25 % distortion), because the makers don't publish the prescription. Use it for geometry, not for judging their sharpness: of the contrast of 30 line pairs per millimetre on the screen
+(6.7 per degree) this design keeps *91 %* in the middle and the real one [29 %](../../docs/display-optics.md#the-eyepiece-that-can-be-bought). `readymade.py` sets them side by side.
 
 ## Blur, in screen pixels (root mean square radius, 5 mm pupil, Optiland)
 

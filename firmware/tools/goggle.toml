@@ -32,6 +32,9 @@ turn = 0.6
 off = [0.30, -0.25]
 distance = 100                  # metres for which heat and picture agree without the near setting
 
+[eyepieces]
+kind = "custom"                 # our own, or "ready-made", the one that can be bought and draws smaller (gateware/model/goggle.py)
+
 [screens]
 warmer = 1.5                    # by which they end up warmer than the housing (mechanical/heat)
 most = 70                       # that their maker allows them

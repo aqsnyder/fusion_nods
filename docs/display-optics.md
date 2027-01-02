@@ -48,7 +48,7 @@ prescriptions and full numbers are in
 
 ![Cross-sections of three eyepieces at one scale, with rays from the eye to the screen](assets/img/optics-layout.png)
 
-**Chosen: the custom pancake** (D-29, D-148). The bought pancake module is the way to start, because the custom lens is expensive (below).
+**Chosen: the custom pancake** (D-29, D-148). [The eyepiece that can be bought](#the-eyepiece-that-can-be-bought) is the way to start, because the custom lens is expensive.
 
 A **pancake lens** folds the light: it crosses the lens, bounces off a half mirror, bounces off a polariser film and crosses
 again. The mirror does most of the bending, which adds no colour error, and the path fits in a third to two thirds of the depth.
@@ -68,7 +68,7 @@ stands stay as they were.
 | Pixels per degree at the centre | 37 | 31 | 37 |
 | Half the light still arrives with the eye straight ahead out to | 59 degrees | 93 degrees | 78 degrees |
 
-The middle column is a stand-in: my own design to the sellers' published figures, because they do not publish the prescription.
+The middle column is a stand-in: my own design to the sellers' published figures, because they do not publish the prescription. Its size is right, its sharpness isn't: the real one [keeps a third of the contrast](#the-eyepiece-that-can-be-bought).
 
 ![Where the rays from one point land, for each lens and view angle](assets/img/optics-spots.png)
 
@@ -83,8 +83,7 @@ What it shows:
 - **Looking around works to about 20 degrees.** With the ring set for the middle an eye that turns to look there sees *0.7 pixels* of blur at 10 and 15 degrees and *1.8* at 20, and *1.0* once it refocuses by 0.3 dioptres. Beyond that you turn
   your head, as with any night vision goggle. Up to there a pupil 5 mm wide wanders over *12 mm* of light (DSP-4 asks for 8).
 - **The custom pancake can be made.** Out of 400 paper builds with ordinary machining (0.05 mm off centre, 0.1 degree tilt) half stay at or under *1.1 pixels* at 20 degrees, and nine in ten under *1.2*.
-- **The bought module can sit further away.** At 20 mm instead of 12 mm the stand-in still shows about 75 degrees, but is only sharp
-  within about 18 degrees of the centre.
+- **A ready-made eyepiece may sit further away than its maker says.** At 20 mm instead of 12 the stand-in still shows about 75 degrees.
 
 {: .guess }
 Not known: how bright and how blue the screen is at a slant. At the edge of the picture the light has to leave it at 41 degrees from straight ahead, 17 at the edge of the sharp middle. No maker says what is left
@@ -113,11 +112,44 @@ single prototype element and $2,000 for a coating run. Three elements, two of ea
 the polariser films come to *$10,000 to $18,000 for a first pair*, more than the thermal core. A second pair costs far less. They have the
 [drawing](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/parts/FN-104.pdf), four sheets, and a STEP file of each piece.
 
-So the goggle should start with bought modules: the same 1.03" screen with a 90 degree pancake lens on it, at
-[$569](https://www.tindie.com/products/oled-module/3d-pancake-vr-lenses-with-103-25k-micro-display/) to
-[$595](https://www.tindie.com/products/oled-modules/103micro-oled-pancake-lenses-ar-optical-module/) each. They need the eye at 12 mm
-instead of 20, which leaves no room for glasses, and they are sharp over a smaller middle. Look through one before paying for
-the custom pair (Q-21). The pods in the model are drawn for the custom lens; a pod for the bought module needs its drawing.
+### The eyepiece that can be bought
+
+SeeYA, the maker of our screen, also sells it with a 90° pancake lens on it. That costs [$569](https://www.tindie.com/products/oled-module/3d-pancake-vr-lenses-with-103-25k-micro-display/) to
+[$595](https://www.tindie.com/products/oled-modules/103micro-oled-pancake-lenses-ar-optical-module/) for each eye. Both shops offer a driver board for HDMI or USB-C with it, so you can look through it on a desk the day it comes.
+[A third shop](https://www.displaymodule.com/products/ar-near-eye-display-module-dmgxx0103qdna) asks $900, and shows its [data sheet](https://cdn.shopify.com/s/files/1/0264/7629/files/DMGXX0103QDNA_Datasheet.pdf?v=1755673169) and its
+[drawing](https://cdn.shopify.com/s/files/1/0264/7629/files/DMGXX0103QDNA_CAD_1024x1024.png?v=1755072291). A second pod is drawn after those (D-152).
+
+![Both pods cut open at the height of the eye, seen from above: on the left the custom lens, on the right the ready-made eyepiece](assets/img/section-pods.svg)
+
+**One metal part for each eye is another one,** the pod's body ([FN-145](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/parts/FN-145.pdf)). All behind its front wall stays as it is: the screen's carrier, board D, the cover, the cable and the
+pins it slides on. So does the eyecup. And one word in the calibration file tells the FPGA's tables which eyepiece a goggle has. Both camera lenses [fit](picture-path.md#which-lens-fits) either way.
+
+| | Our custom lens | The ready-made eyepiece |
+|---|---|---|
+| For both eyes, with their screens | *$11,000 to $19,000* for the first pair | $1,140 to $1,800 |
+| To be had | Once a maker has said yes and made it (Q-21) | In stock on 2027-01-01 |
+| **Contrast left in fine stripes**, 6.7 line pairs per degree | *93 %* in the middle, *47 to 57 %* at 22° | 29 % and 20 % |
+| Pixels for a degree, in the middle | 37 | *31* |
+| From the eye to the lens | 20 mm, enough for glasses | *13.7 mm* in our pod, 12 at its maker's. Not with glasses |
+| Left beside the nose, at 64 mm eye spacing | *2.3 mm* | *1.8 mm* |
+| Picture | 72 x 45° | The same, out of the 90° that it can show |
+| Of the screen's light comes to the eye | *8.5 %* | 5.6 to 8.4 % |
+| Focus | -4 to +2 dioptres | -5 to +1 |
+| Water | *20 m deep* | The pod behind it stays closed. Nobody says whether the eyepiece itself keeps rain out |
+| Air it works in | *-40 to +49 °C* | -20 to +55 °C |
+| The goggle with it weighs | *438 g* | *447 g* if one weighs 30 g. No shop says |
+
+![Contrast of fine stripes through both eyepieces and an image tube, and a letter chart through each of them](assets/img/optics-readymade.png)
+
+**It is soft, softer than an image tube.** Of the step between white and black 29 % are left in such stripes. A tube like those in an AN/PVS-31A
+[keeps at least 61 %](https://www.agmglobalvision.com/image/catalog/product-pdf-doc/1770124973_AGM-Gen3-Inverted-11769-IIT-L1-FOM1800_Datasheet_250925.pdf) at the same fineness. If all of the loss is a plain blur, you read *about 20/60* through it, and *20/32* through
+the custom lens, where the screen's pixels are the limit. The thermal picture suffers least, because it is no finer than those stripes itself. Of the low light at night the finer half loses *most of its contrast*. The FPGA could win a part of that back, by sharpening the picture on its way to the screen. Nothing does so yet.
+
+**So it is the way to begin, and not where to end.** For a tenth of the price it shows whether the boards, the tables, the calibration and the heat laid over the low light work, on a head and not only on paper. A goggle that is
+[no worse than an AN/PVS-31A](pvs-31a.md) and bears [any climate](toughness.md) needs the custom lens.
+
+{: .guess }
+None of us has held one. Its drawing names neither its weight nor what its feet are made of, and turning its ring may turn the whole tube, so the pod holds it by its flange alone. What to measure on the first one, before any metal is cut, stands in Q-119.
 
 ### Fog on the eyepiece
 

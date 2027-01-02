@@ -2,7 +2,7 @@
 
 A STEP file for every part that has to be made, and a drawing for each metal one. The STEP file is the geometry; the drawing adds
 what a STEP file can't carry: threads, fits, the sizes that matter with their tolerances, the finish and what to keep bare. Both
-come from the Onshape model v0.15.5 through [`onshape/machining.py`](../onshape/machining.py), so don't edit them here.
+come from the Onshape model v0.15.6 through [`onshape/machining.py`](../onshape/machining.py), so don't edit them here.
 
 **Revision 0.1, 2027-01-01. Nothing has been ordered and no shop has seen them.** **No metal is cut before a low-light lens has been measured.** Try the [printed goggle](../try-on/README.md) on the helmet first too, and
 measure the bought parts: Q-28, Q-32, Q-34 and Q-72 in [open questions](../../docs/open-questions.md) can still move holes and faces.
@@ -14,6 +14,7 @@ measure the bought parts: Q-28, Q-32, Q-34 and Q-72 in [open questions](../../do
 | The low-light lens: thread, head, length (Q-34) | FN-121, FN-122, FN-129, and with another width of its head FN-111 |
 | Fischer's drawings of socket and plug (Q-72) | FN-126, FN-131, FN-136 |
 | The eyepiece's lenses, once a maker has said what he can hold (Q-21) | FN-101, FN-103, FN-106, FN-107 |
+| The ready-made eyepiece in hand: flange, feet, tail (Q-119) | FN-145 |
 
 ## Metal
 
@@ -54,6 +55,12 @@ Not masked are the two threads that are turned by hand, the focus thread and the
 | FN-126 Mount bridge | 1 | [PDF](FN-126.pdf), A2 | [STEP](FN-126.step) | 19.4 g | The mount shoe's four threads: measure the bought shoe first (Q-32). The socket's chamber |
 | FN-128 Pod cable frame | 4 | [PDF](FN-128.pdf) | [STEP](FN-128.step) | 0.4 g | Slot of 0.65 ±0.03 mm that squeezes the boot's bead |
 | FN-142 Eyepiece front ring | 2 | [PDF](FN-142.pdf) | [STEP](FN-142.step) | 0.4 g | Thread M39 x 0.5, and the hole of 36.2 mm: smaller, it would cut into the picture |
+
+**For a goggle with [the eyepiece that can be bought](../../docs/display-optics.md#the-eyepiece-that-can-be-bought)** (D-152), 6061-T6, in place of FN-101
+
+| Part | Per goggle | Drawing | Model | Mass | The size that matters most |
+|---|---|---|---|---|---|
+| FN-145 Pod body for the ready-made eyepiece | 2 | [PDF](FN-145.pdf) | [STEP](FN-145.step) | 15.4 g | Seat of 37.95 mm, 0.6 deep, for its flange: measure the eyepiece first (Q-119) |
 
 Drills, mills and a lathe [get to nearly every face](../../docs/mechanical.md#can-a-cutter-get-everywhere) of them, and what they leave standing is in no other part's way (D-123).
 In the few inside corners that are drawn sharp a radius up to 1.5 mm does no harm, and the drawings say so. The covers' O-ring grooves are 1.40 mm wide and leave a ring of 1 mm a gap of 0.70 mm, with Ra 0.8 where the ring runs

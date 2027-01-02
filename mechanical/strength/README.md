@@ -496,7 +496,7 @@ Two turns are little, but even the ring before the eyepiece, on 1.9 turns of M39
 
 | | |
 |---|---|
-| The part | From the 3D file, laid into cells of 0.12 to 0.2 mm |
+| The part | From the 3D file, laid into cells of 0.12 to 0.2 mm. FN-145, which only the pod for the ready-made eyepiece has, from its STEP file: that needs OCP besides |
 | End mills | 10, 6, 4, 3, 2, 1.5, 1, 0.8 and 0.5 mm. As usual one stands out of its holder by 4 of its diameters, a long one by 8, a very long one by 12, none by more than 70 mm. Those under 3 mm have a shank of 3 mm, which begins behind 4, 8 or 12 of their own diameters. The holder is 20 mm wide. Shops call a pocket deep [from 6 diameters on](https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/) |
 | Where a mill may stand | Wherever cutter, shank and holder clear all metal above them, as it is in the finished part: from each of the six sides, from the twelve halfway between two of them, and with the mount bridge also along its leaning arm |
 | Drills | Round holes up to 7 mm, 12 diameters deep |
