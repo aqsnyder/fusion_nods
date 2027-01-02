@@ -66,7 +66,7 @@ flowchart LR
     A -- "MIPI DSI, 2 x 4 lane" --> D2[D: display<br/>1.03 inch OLED right]
     F[F: UI<br/>buttons, IR illuminator] <--> A
   end
-  E[E: battery pack<br/>2S Li-ion, rear of helmet] -- "6.0-8.4 V cable" --> A
+  E[E: battery pack<br/>2S Li-ion, rear of helmet] -- "5.4-8.4 V cable" --> A
 ```
 
 ## Where things are

@@ -262,7 +262,7 @@
   },
   "hw/display-board/README.md": {
    "on": "2027-01-02",
-   "version": "d05f0bda20f5d77b"
+   "version": "4375e7be6d539e13"
   },
   "hw/led-boards/README.md": {
    "on": "2027-01-02",
@@ -294,7 +294,7 @@
   },
   "hw/ui-board/README.md": {
    "on": "2027-01-02",
-   "version": "81962b48ccb95ddd"
+   "version": "54b49a7953dc2f4e"
   }
  },
  "08": {
@@ -418,7 +418,7 @@
   },
   "docs/requirements.md#Power": {
    "on": "2027-01-02",
-   "version": "b22dab37e0505639"
+   "version": "191c22c7b4621bc8"
   },
   "docs/toughness.md": {
    "on": "2027-01-02",
@@ -434,7 +434,7 @@
   },
   "hw/ui-board/README.md": {
    "on": "2027-01-02",
-   "version": "81962b48ccb95ddd"
+   "version": "54b49a7953dc2f4e"
   },
   "mechanical/aiming/README.md": {
    "on": "2027-01-02",
@@ -472,7 +472,7 @@
   },
   "docs/requirements.md": {
    "on": "2027-01-02",
-   "version": "926ccde2e25b7fa7"
+   "version": "f9e6df7bba79b6e4"
   },
   "hw/battery-board/README.md": {
    "on": "2027-01-02",
@@ -554,7 +554,7 @@
  "15": {
   "README.md": {
    "on": "2027-01-02",
-   "version": "4d9997a378d45551"
+   "version": "aa04535815306d5b"
   },
   "docs/display-optics.md#Layout and parallax": {
    "on": "2027-01-02",

@@ -5,7 +5,7 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2027-01-01T06:09:31Z",
+ "generated": "2027-01-02T02:01:26Z",
  "schematic": {
   "file": "display-board.kicad_sch",
   "sha256": "fec694764f38ced1f956d8ab4c684ecc3b391653dc6a5380d09c529f842231a5",
@@ -20,13 +20,13 @@
    "control.kicad_sch"
   ],
   "git": {
-   "commit": "ac9c3ed235c5708f61451e8851fb130d0d5363cd",
-   "dirty": true
+   "commit": "4c8ccb1cde7f80f7ecbe23631184cc1837a50558",
+   "dirty": false
   }
  },
  "sidecar": {
   "file": "display-board.spice.toml",
-  "sha256": "dbe65f2f7eeddc773cc524c9f6463a7a2174bd4ad25f479afc719abd051cc428"
+  "sha256": "50e458d175a514cbb92467f7e948f5deede0a1949709f7f3f21297643ce98dab"
  },
  "models_sha256": "90494540e86abb8833b0bff7f68e17f2d283b9b880224384bb2f9519648bad2a",
  "simulator": "ngspice 42",
@@ -245,7 +245,7 @@
      "from": 0.15,
      "to": 0.1599,
      "min": 1.6,
-     "value": 1.78415935,
+     "value": 1.78415844,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -255,7 +255,7 @@
      "measure": "max",
      "from": 0.1602,
      "max": 0.2,
-     "value": 0.000176993586,
+     "value": 0.000176781593,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -276,7 +276,7 @@
      "measure": "min",
      "from": 0.1611,
      "min": -0.2,
-     "value": -0.00304588428,
+     "value": -0.00257365893,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -287,7 +287,7 @@
      "from": 0.1,
      "to": 0.1622,
      "min": 5.8,
-     "value": 5.85693761,
+     "value": 5.8569373,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -297,7 +297,7 @@
      "measure": "max",
      "from": 0.1643,
      "max": 0.2,
-     "value": 0.0150687667,
+     "value": 0.0113286355,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -319,7 +319,7 @@
      "from": 0.001,
      "to": 0.164,
      "min": 2.7,
-     "value": 3.87492125,
+     "value": 3.58814073,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -328,7 +328,7 @@
      "probe": "AVDD",
      "measure": "max",
      "max": 6.0,
-     "value": 5.88797844,
+     "value": 5.88798566,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -337,7 +337,7 @@
      "probe": "AVEE",
      "measure": "min",
      "min": -5.5,
-     "value": -4.47160836,
+     "value": -4.47017558,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -346,11 +346,8 @@
   }
  ],
  "since": {
-  "record": "2027-01-01T06:04:06Z",
-  "changed": [
-   "the schematic",
-   "the models"
-  ],
+  "record": "2027-01-02T01:59:29Z",
+  "changed": [],
   "moved": 0
  }
 }

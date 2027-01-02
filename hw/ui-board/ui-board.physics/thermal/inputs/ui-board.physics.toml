@@ -17,20 +17,20 @@ port = "U2:4-3"
 path = ["C34:2-1"]
 max_nH = 3
 
-# Currents at the worst case: an empty pack (6.0 V) and both channels on without a pause at 0.94 A.
-# Flood 0.94 A x (2 x 1.85 V + 0.1 V) / 85 % / 6.0 V = 0.70 A. Spot 0.94 A x 1.95 V / 80 % / 6.0 V = 0.38 A.
+# Currents at the worst case: 5.4 V, at which the goggle goes dark (D-150), and both channels on without a pause at 0.94 A.
+# Flood 0.94 A x (2 x 1.85 V + 0.1 V) / 85 % / 5.4 V = 0.78 A. Spot 0.94 A x 1.95 V / 80 % / 5.4 V = 0.42 A.
 
 [[rail]]
 name = "VBAT_IN: J1 to the fuse"
 from = ["J1:3", "J1:4", "J1:17", "J1:18"]
 to = ["F1:1"]
-current_A = 1.08
+current_A = 1.20
 max_drop_mV = 20
 
 [[rail]]
 name = "+BATT: fuse to both drivers"
 from = ["F1:2"]
-loads = { "U1:4" = 0.70, "U2:4" = 0.38 }
+loads = { "U1:4" = 0.78, "U2:4" = 0.42 }
 max_drop_mV = 20
 
 [[rail]]

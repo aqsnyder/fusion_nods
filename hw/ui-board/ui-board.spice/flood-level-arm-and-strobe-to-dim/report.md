@@ -24,7 +24,7 @@ Placeholder models: U3 (SN74LV1T08DCKR): a perfect gate that switches at 1.0 V w
 | Strobe at 1.8 V, level already settled | highest at `U1.2` from 0.00601 s to 0.008 s | 12.7 nV | at most 0.3 | same | ✓ |
 | Strobe without arm | highest at `U1.2` | 12.7 nV | at most 0.3 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-26 13:26 UTC (the schematic changed since).
+Nothing has moved since the record of 2027-01-01 00:15 UTC (the sidecar changed since).
 
 ## Full current: 84.5 % PWM at 50 kHz
 
@@ -107,13 +107,13 @@ A transient run from 0 to 6 ms. Sources for this run: `ILLUM_ARM` = 0.
 |---|---|
 | Schematic | `ui-board.kicad_sch` and 5 sheet files |
 | Schematic checksum (SHA-256, all sheets) | `5bd1587df05b9ddf…` |
-| Schematic commit | `e101e679bb22` |
+| Schematic commit | `4c8ccb1cde7f` |
 | Sidecar | `ui-board.spice.toml` |
 | Models checksum | `a2aeb15d5c391553…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2027-01-01 00:15 UTC |
+| Run at | 2027-01-02 01:58 UTC |
 | Command | `kicad-spice run ui-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

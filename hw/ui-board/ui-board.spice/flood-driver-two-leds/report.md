@@ -18,12 +18,12 @@ Placeholder models: J2 (78171-5006): the LEDs on the cable, fitted to 1.55 V typ
 | Start and stop, 7.4 V, typical LEDs | peak to peak at `U1.1` from 0.0012 s to 0.0015 s | 4.9 mV | at most 0.02 | same | ✓ |
 | Start and stop, 7.4 V, typical LEDs | highest at `U1.1` | 102 mV | at most 0.14 | same | ✓ |
 | Start and stop, 7.4 V, typical LEDs | highest at `U1.1` from 0.0016 s to 0.002 s | 1.64 mV | at most 0.005 | same | ✓ |
-| Empty pack 6.0 V, highest LED voltage | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | same | ✓ |
-| Empty pack 6.0 V, highest LED voltage | highest at `U1.1` | 101 mV | at most 0.14 | same | ✓ |
+| Empty pack 5.4 V, highest LED voltage | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | new | ✓ |
+| Empty pack 5.4 V, highest LED voltage | highest at `U1.1` | 101 mV | at most 0.14 | new | ✓ |
 | Full pack 8.4 V, typical LEDs | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | same | ✓ |
 | Full pack 8.4 V, typical LEDs | highest at `U1.1` | 101 mV | at most 0.14 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-26 13:26 UTC (the schematic changed since).
+Nothing has moved since the record of 2027-01-01 00:15 UTC (the sidecar changed since).
 
 ## Start and stop, 7.4 V, typical LEDs
 
@@ -40,13 +40,13 @@ A transient run from 0 to 2 ms.
 | highest at `U1.1` | 102 mV | at most 0.14 | ✓ |
 | highest at `U1.1` from 0.0016 s to 0.002 s | 1.64 mV | at most 0.005 | ✓ |
 
-## Empty pack 6.0 V, highest LED voltage
+## Empty pack 5.4 V, highest LED voltage
 
-A transient run from 0 to 1.5 ms. Parameters: `vf_more` = 0.3. Sources for this run: `+BATT` = 6.0.
+A transient run from 0 to 1.5 ms. Parameters: `vf_more` = 0.3. Sources for this run: `+BATT` = 5.4.
 
-![Empty pack 6.0 V, highest LED voltage: the waveform at each probe, with the window the measures look at](empty-pack-6-0-v-highest-led-voltage.png)
+![Empty pack 5.4 V, highest LED voltage: the waveform at each probe, with the window the measures look at](empty-pack-5-4-v-highest-led-voltage.png)
 
-*Empty pack 6.0 V, highest LED voltage: the waveform at each probe, with the window the measures look at*
+*Empty pack 5.4 V, highest LED voltage: the waveform at each probe, with the window the measures look at*
 
 | Measure | Result | Limit |  |
 |---|---|---|---|
@@ -93,13 +93,13 @@ A transient run from 0 to 1.5 ms. Sources for this run: `+BATT` = 8.4.
 |---|---|
 | Schematic | `ui-board.kicad_sch` and 5 sheet files |
 | Schematic checksum (SHA-256, all sheets) | `5bd1587df05b9ddf…` |
-| Schematic commit | `e101e679bb22` |
+| Schematic commit | `4c8ccb1cde7f` |
 | Sidecar | `ui-board.spice.toml` |
 | Models checksum | `5963232e19acc9e1…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2027-01-01 00:15 UTC |
+| Run at | 2027-01-02 01:58 UTC |
 | Command | `kicad-spice run ui-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

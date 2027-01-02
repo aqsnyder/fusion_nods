@@ -226,7 +226,7 @@ sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
 exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
 values = { C1 = "0.65u", C10 = "6.5u", C20 = "6.5u", C22 = "6.5u" }
-params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.045", cstore = "80u", vb = "6.0", prest = "6", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "5.3", idvdt = "2.21u", vcl = "5.68", c0 = "1" }
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.045", cstore = "80u", vb = "5.4", prest = "6", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "5.3", idvdt = "2.21u", vcl = "5.68", c0 = "1" }
 
   [[circuit.analysis]]
   name = "Order"

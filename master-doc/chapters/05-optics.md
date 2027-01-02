@@ -26,6 +26,8 @@ Five lenses were designed and traced in two independent programs, which agree to
 {{ fig("docs/assets/img/optics-layout.png", "Three eyepieces at one scale, with rays from the eye to the screen. Right: the one chosen.", 5.6) }}
 {{ page_table("docs/display-optics.md", "Eyepiece: ray-trace results", cls="tight") }}
 
+The middle one is a stand-in, drawn after what the shops tell of theirs. Its size is right, its sharpness isn't: the real one is far softer, and three pages on you see by how much.
+
 </div>
 </div>
 
@@ -36,7 +38,7 @@ Five lenses were designed and traced in two independent programs, which agree to
 <div class="split">
 <div>
 
-{{ fig("docs/assets/img/optics-spots.png", "Where the rays from one point of the scene land. The grey square is one screen pixel; the number is the blur in pixels.", 4.7) }}
+{{ fig("docs/assets/img/optics-spots.png", "Where the rays from one point of the scene land. The grey square is one screen pixel; the number is the blur in pixels. The middle row is a stand-in: the lens on sale is far softer.", 4.7) }}
 
 </div>
 <div>

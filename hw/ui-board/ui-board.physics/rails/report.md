@@ -6,12 +6,15 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 
 | Rail | Net | I (A) | R (mΩ) | Drop (mV) | Loss (mW) | Peak (A/mm²) | Largest via (A) | Result |
 |---|---|---|---|---|---|---|---|---|
-| VBAT_IN: J1 to the fuse | `VBAT_IN` | 1.08 | 2.46 | 2.7 | 3 | 43 | 0.60 | ok |
-| +BATT: fuse to both drivers | `+BATT` | 1.08 | – | 8.7 | 9 | 58 | 0.33 | ok |
+| VBAT_IN: J1 to the fuse | `VBAT_IN` | 1.2 | 2.46 | 3.0 | 4 | 48 | 0.67 | ok |
+| +BATT: fuse to both drivers | `+BATT` | 1.2 | – | 9.7 | 11 | 64 | 0.36 | ok |
 | Spot LED anode: L2 to J2 | `/Illuminator drivers/SPOT_LED_A` | 0.94 | 15.11 | 14.2 | 13 | 55 | 0.49 | ok |
 | Flood LED anode: L1 to J2 | `/Illuminator drivers/FLOOD_LED_A` | 0.94 | 12.64 | 11.9 | 11 | 52 | – | ok |
 
-No rail has moved since the record of 2026-12-26 10:21 UTC (the board file has changed since).
+Since the record of 2026-12-26 13:26 UTC (same board file):
+
+- VBAT_IN: J1 to the fuse: drop 3.0 mV, was 2.7 (+11 %)
+- +BATT: fuse to both drivers: drop 9.7 mV, was 8.7 (+11 %)
 
 ## VBAT_IN: J1 to the fuse
 
@@ -23,26 +26,26 @@ No rail has moved since the record of 2026-12-26 10:21 UTC (the board file has c
 |---|---|
 | Net | `VBAT_IN` |
 | Current in at | `J1:17`, `J1:18`, `J1:3`, `J1:4` |
-| Current out at | `F1:1`, 1.08 A |
+| Current out at | `F1:1`, 1.2 A |
 | Resistance | 2.458 mΩ |
-| Drop | 2.65 mV |
-| Heat in the copper | 2.9 mW |
-| Peak current density | 43 A/mm² on F.Cu near (134.8, 107.2) mm, averaged over 0.5 mm |
-| Vias | 2 carry 1 % of the current or more; the largest carries 0.60 A at (135.30, 107.00) mm |
+| Drop | 2.95 mV |
+| Heat in the copper | 3.5 mW |
+| Peak current density | 48 A/mm² on F.Cu near (134.8, 107.2) mm, averaged over 0.5 mm |
+| Vias | 2 carry 1 % of the current or more; the largest carries 0.67 A at (135.30, 107.00) mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 284 nodes; on a 0.5 mm grid the drop is 2.73 mV (+2.7 %) |
+| Grid | 0.25 mm, 284 nodes; on a 0.5 mm grid the drop is 3.03 mV (+2.7 %) |
 
 | How the current divides between the pads it enters at | A |
 |---|---|
-| `J1:3` | 0.279 |
-| `J1:4` | 0.282 |
-| `J1:17` | 0.259 |
-| `J1:18` | 0.260 |
+| `J1:3` | 0.310 |
+| `J1:4` | 0.313 |
+| `J1:17` | 0.288 |
+| `J1:18` | 0.289 |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
-| (135.30, 107.00) | 0.3 | 0.60 |
-| (135.30, 106.30) | 0.3 | 0.47 |
+| (135.30, 107.00) | 0.3 | 0.67 |
+| (135.30, 106.30) | 0.3 | 0.53 |
 
 ## +BATT: fuse to both drivers
 
@@ -54,26 +57,26 @@ No rail has moved since the record of 2026-12-26 10:21 UTC (the board file has c
 |---|---|
 | Net | `+BATT` |
 | Current in at | `F1:2` |
-| Loads | 2, 1.08 A together |
-| Largest drop | 8.75 mV |
-| Heat in the copper | 8.6 mW |
-| Peak current density | 58 A/mm² on In1.Cu near (141.8, 103.2) mm, averaged over 0.5 mm |
-| Vias | 15 carry 1 % of the current or more; the largest carries 0.33 A at (144.68, 91.10) mm |
+| Loads | 2, 1.2 A together |
+| Largest drop | 9.73 mV |
+| Heat in the copper | 10.6 mW |
+| Peak current density | 64 A/mm² on In1.Cu near (141.8, 103.2) mm, averaged over 0.5 mm |
+| Vias | 15 carry 1 % of the current or more; the largest carries 0.36 A at (144.68, 91.10) mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 7273 nodes; on a 0.5 mm grid the drop is 8.70 mV (-0.6 %) |
+| Grid | 0.25 mm, 7273 nodes; on a 0.5 mm grid the drop is 9.68 mV (-0.6 %) |
 
 | Load | Current (A) | Drop (mV) |
 |---|---|---|
-| `U1:4` | 0.7 | 8.75 |
-| `U2:4` | 0.38 | 6.50 |
+| `U1:4` | 0.78 | 9.73 |
+| `U2:4` | 0.42 | 7.22 |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
-| (144.68, 91.10) | 0.2 | 0.33 |
-| (133.70, 108.60) | 0.2 | 0.33 |
-| (144.68, 90.45) | 0.2 | 0.20 |
-| (131.82, 108.75) | 0.2 | 0.19 |
-| (136.08, 91.10) | 0.2 | 0.18 |
+| (144.68, 91.10) | 0.2 | 0.36 |
+| (133.70, 108.60) | 0.2 | 0.36 |
+| (144.68, 90.45) | 0.2 | 0.23 |
+| (131.82, 108.75) | 0.2 | 0.21 |
+| (136.08, 91.10) | 0.2 | 0.20 |
 
 ## Spot LED anode: L2 to J2
 
@@ -125,10 +128,10 @@ No rail has moved since the record of 2026-12-26 10:21 UTC (the board file has c
 |---|---|
 | Board file | `ui-board.kicad_pcb` |
 | Board checksum (SHA-256) | `374e1b21e6d39155c6f430f092310dd13dfd9481df7635dcd290ef6f953754fe` |
-| Board commit | `1fa86563bc9d2153770c1fbd80580ad2315a0c35`, plus uncommitted changes to the board file |
+| Board commit | `4c8ccb1cde7f80f7ecbe23631184cc1837a50558` |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `ui-board.physics.toml` (SHA-256 `0131e94514bb77ae…`) |
+| Sidecar file | `ui-board.physics.toml` (SHA-256 `b34785d53dff454b…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
 | Command | `kicad-physics all ui-board.kicad_pcb` |
-| Run at | 2026-12-26 13:26:06 UTC |
+| Run at | 2027-01-02 01:59:59 UTC |

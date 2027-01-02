@@ -4,19 +4,19 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-26T13:26:06Z",
+ "generated": "2027-01-02T01:59:59Z",
  "board": {
   "file": "ui-board.kicad_pcb",
   "sha256": "374e1b21e6d39155c6f430f092310dd13dfd9481df7635dcd290ef6f953754fe",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "1fa86563bc9d2153770c1fbd80580ad2315a0c35",
-   "dirty": true
+   "commit": "4c8ccb1cde7f80f7ecbe23631184cc1837a50558",
+   "dirty": false
   }
  },
  "sidecar": {
   "file": "ui-board.physics.toml",
-  "sha256": "0131e94514bb77aef0b06bff960df41058e9c17fa54ce598cc4e32f654c38e24"
+  "sha256": "b34785d53dff454b59f2c8a047b62cf9e3ce9587fa1566d64cc9c796be3250c5"
  },
  "command": "kicad-physics all ui-board.kicad_pcb",
  "check": "rails",
@@ -27,7 +27,7 @@
    "name": "VBAT_IN: J1 to the fuse",
    "max_drop_mV": 20.0,
    "net": "VBAT_IN",
-   "current_A": 1.08,
+   "current_A": 1.2,
    "temp_C": 25.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
@@ -37,24 +37,24 @@
     "J1:3",
     "J1:4"
    ],
-   "drop_mV": 2.655,
-   "loss_mW": 2.87,
+   "drop_mV": 2.95,
+   "loss_mW": 3.54,
    "nodes": 284,
    "R_mOhm": 2.4582,
    "loads": [
     {
      "pads": "F1:1",
-     "A": 1.08,
-     "drop_mV": 2.655
+     "A": 1.2,
+     "drop_mV": 2.95
     }
    ],
-   "peak_A_mm2": 43.4,
+   "peak_A_mm2": 48.2,
    "peak_at": {
     "layer": "F.Cu",
     "x": 134.75,
     "y": 107.25
    },
-   "via_max_A": 0.605,
+   "via_max_A": 0.673,
    "via_at": {
     "x": 135.3,
     "y": 107.0
@@ -65,44 +65,44 @@
      "x": 135.3,
      "y": 107.0,
      "hole_mm": 0.3,
-     "A": 0.605
+     "A": 0.673
     },
     {
      "x": 135.3,
      "y": 106.3,
      "hole_mm": 0.3,
-     "A": 0.475
+     "A": 0.527
     }
    ],
    "shares": {
     "from": [
      {
       "pad": "J1:3",
-      "A": 0.2794
+      "A": 0.3104
      },
      {
       "pad": "J1:4",
-      "A": 0.2819
+      "A": 0.3133
      },
      {
       "pad": "J1:17",
-      "A": 0.259
+      "A": 0.2877
      },
      {
       "pad": "J1:18",
-      "A": 0.2597
+      "A": 0.2886
      }
     ],
     "to": [
      {
       "pad": "F1:1",
-      "A": 1.08
+      "A": 1.2
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 2.727,
+    "drop_mV": 3.03,
     "moved_pct": 2.7
    },
    "notes": [],
@@ -114,35 +114,35 @@
    "name": "+BATT: fuse to both drivers",
    "max_drop_mV": 20.0,
    "net": "+BATT",
-   "current_A": 1.08,
+   "current_A": 1.2,
    "temp_C": 25.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "F1:2"
    ],
-   "drop_mV": 8.749,
-   "loss_mW": 8.6,
+   "drop_mV": 9.732,
+   "loss_mW": 10.62,
    "nodes": 7273,
    "loads": [
     {
      "pads": "U1:4",
-     "A": 0.7,
-     "drop_mV": 8.749
+     "A": 0.78,
+     "drop_mV": 9.732
     },
     {
      "pads": "U2:4",
-     "A": 0.38,
-     "drop_mV": 6.504
+     "A": 0.42,
+     "drop_mV": 7.22
     }
    ],
-   "peak_A_mm2": 57.8,
+   "peak_A_mm2": 64.2,
    "peak_at": {
     "layer": "In1.Cu",
     "x": 141.75,
     "y": 103.25
    },
-   "via_max_A": 0.328,
+   "via_max_A": 0.365,
    "via_at": {
     "x": 144.68,
     "y": 91.1
@@ -153,54 +153,54 @@
      "x": 144.68,
      "y": 91.1,
      "hole_mm": 0.2,
-     "A": 0.328
+     "A": 0.365
     },
     {
      "x": 133.7,
      "y": 108.6,
      "hole_mm": 0.2,
-     "A": 0.327
+     "A": 0.363
     },
     {
      "x": 144.68,
      "y": 90.45,
      "hole_mm": 0.2,
-     "A": 0.202
+     "A": 0.225
     },
     {
      "x": 131.817,
      "y": 108.745,
      "hole_mm": 0.2,
-     "A": 0.192
+     "A": 0.214
     },
     {
      "x": 136.08,
      "y": 91.1,
      "hole_mm": 0.2,
-     "A": 0.179
+     "A": 0.198
     }
    ],
    "shares": {
     "from": [
      {
       "pad": "F1:2",
-      "A": 1.08
+      "A": 1.2
      }
     ],
     "to": [
      {
       "pad": "U1:4",
-      "A": 0.7
+      "A": 0.78
      },
      {
       "pad": "U2:4",
-      "A": 0.38
+      "A": 0.42
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 8.701,
+    "drop_mV": 9.678,
     "moved_pct": -0.6
    },
    "notes": [],
@@ -346,18 +346,18 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-26T10:21:36Z",
-  "board_changed": true,
+  "record": "2026-12-26T13:26:06Z",
+  "board_changed": false,
   "rails": [
    {
     "name": "VBAT_IN: J1 to the fuse",
-    "change": "same",
+    "change": "moved",
     "was_drop_mV": 2.655,
     "was_status": "ok"
    },
    {
     "name": "+BATT: fuse to both drivers",
-    "change": "same",
+    "change": "moved",
     "was_drop_mV": 8.749,
     "was_status": "ok"
    },
@@ -370,7 +370,7 @@
    {
     "name": "Flood LED anode: L1 to J2",
     "change": "same",
-    "was_drop_mV": 11.928,
+    "was_drop_mV": 11.883,
     "was_status": "ok"
    }
   ],

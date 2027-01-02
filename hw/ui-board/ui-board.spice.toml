@@ -76,12 +76,12 @@ params = { vf_more = "0" }
   ]
 
   [[circuit.analysis]]
-  name = "Empty pack 6.0 V, highest LED voltage"
+  name = "Empty pack 5.4 V, highest LED voltage"
   type = "tran"
   stop = 1.5e-3
   step = 20e-9
   max_step = 20e-9
-  sources = { "+BATT" = 6.0 }
+  sources = { "+BATT" = 5.4 }
   params = { vf_more = "0.3" }
   probes = ["U1.1", "J2.1"]
   checks = [

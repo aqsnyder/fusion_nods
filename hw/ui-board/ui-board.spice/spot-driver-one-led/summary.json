@@ -5,7 +5,7 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2027-01-01T00:15:18Z",
+ "generated": "2027-01-02T01:59:05Z",
  "schematic": {
   "file": "ui-board.kicad_sch",
   "sha256": "5bd1587df05b9ddffc1e7b61af75b29ea4a9466bd419bd67883924e89e0e4342",
@@ -18,13 +18,13 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "e101e679bb227d45bbcec89fc07beb7c5b33ebc3",
+   "commit": "4c8ccb1cde7f80f7ecbe23631184cc1837a50558",
    "dirty": false
   }
  },
  "sidecar": {
   "file": "ui-board.spice.toml",
-  "sha256": "c4c5caefd1693c7413cbd5616f10705cc39c016fbe51b13f09c6045e829af395"
+  "sha256": "76d6368fe2e01a565b047c6f38d3437aed62e1377cefe1a079b4d70d38856985"
  },
  "models_sha256": "5963232e19acc9e198eb65a8138ae6463b616dd8db32a6172c886f7412f5fdda",
  "simulator": "ngspice 42",
@@ -121,9 +121,9 @@
   }
  ],
  "since": {
-  "record": "2026-12-26T13:26:37Z",
+  "record": "2027-01-01T00:15:18Z",
   "changed": [
-   "the schematic"
+   "the sidecar"
   ],
   "moved": 0
  }
