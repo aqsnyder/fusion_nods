@@ -32,7 +32,7 @@ static struct {
 } job;
 static struct fpga_status seen;
 static uint32_t looked, picture;                /* `looked`: when `seen` was read, or something was sent of which it can't know */
-static bool night, held, stops;
+static bool night, held, rests, stops;
 
 static void look(void) {
     fpga_look(&seen);
@@ -76,7 +76,7 @@ static void broken(int e) {
 
 void cameras_start(bool at_night) {
     night = at_night;
-    held = stops = false;
+    held = rests = stops = false;
     job.is = REST;
     look();
     for (int e = 0; e < 2; e++) {
@@ -88,13 +88,17 @@ void cameras_start(bool at_night) {
     picture_cameras(told = 0);
 }
 
-void cameras_change(bool to_night) {
-    night = to_night;
-    held = true;
+static void sleep(void) {
     job.is = REST;
     for (int e = 0; e < 2; e++)
         if (cam[e].is >= TOLD && cam[e].is <= RUNS) leave(e, READY);
     tell();
+}
+
+void cameras_change(bool to_night) {
+    night = to_night;
+    held = true;
+    sleep();
 }
 
 bool cameras_asleep(void) {
@@ -108,6 +112,15 @@ void cameras_go(void) {
     light_start(night);
 }
 
+void cameras_rest(bool r) {
+    if (r == rests) return;
+    rests = r;
+    if (r) sleep();
+    else if (!held) light_start(night);         /* it goes on from the light that there was */
+}
+
+bool cameras_rests(void) { return rests; }
+
 /* Refused bytes show a camera that has gone, missing rows one that sends no picture */
 static void watch(int e) {
     if (port_now() - cam[e].since > GOOD_AFTER) cam[e].failures = 0;
@@ -120,7 +133,7 @@ static void watch(int e) {
 static void set_up(bool fresh) {
     if (job.is == REST) {
         job.who = (cam[0].is == READY) | (cam[1].is == READY) << 1;
-        if (!job.who || held) return;
+        if (!job.who || held || rests) return;
         look();
         for (int e = 0; e < 2; e++)
             if (job.who >> e & 1) now(e, TOLD);

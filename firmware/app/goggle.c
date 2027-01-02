@@ -57,6 +57,7 @@ static float pods;                              /* degrees C at the screens, by 
 static bool measured;                           /* by those thermometers */
 static float above;                             /* by how much the motion sensor shows more than the housing has, once the main board is warm */
 static bool guessed;                            /* that is only what a new goggle begins with */
+static uint32_t scene_at, heat_at;              /* somebody last looked at the cameras' pictures then, and at the heat */
 static int calm;                                /* seconds since the start or since the last light, CALM at most */
 static int gives;                               /* the brightest that a nearly empty battery still lets them be. It only gets less until the goggle is switched off */
 
@@ -211,6 +212,7 @@ static void loads(void) {
     gives = SCREEN_LEVELS - 1;
     second = port_now();
     for (int i = 0; i < 3; i++) on_since[i] = second;
+    scene_at = heat_at = second;
     keep.on = true;
     go(RUNS);
 }
@@ -245,14 +247,31 @@ static void every_second(void) {
 static unsigned faults(void) {
     enum { CAMERA = 2 * SECOND, CORE = 9 * SECOND };
     uint32_t now = port_now();
-    if (cameras_see() & 1 || change != STEADY) on_since[0] = now;
-    if (cameras_see() & 2 || change != STEADY) on_since[1] = now;
-    if (core_runs()) on_since[2] = now;
+    bool sleep = cameras_rests() || change != STEADY;
+    if (cameras_see() & 1 || sleep) on_since[0] = now;
+    if (cameras_see() & 2 || sleep) on_since[1] = now;
+    if (core_runs() || core_rests()) on_since[2] = now;
     return (now - on_since[0] > CAMERA ? FAULT_LEFT : 0) | (now - on_since[1] > CAMERA ? FAULT_RIGHT : 0) |
            (now - on_since[2] > CORE ? FAULT_HEAT : 0) | (core_in_step() ? 0 : FAULT_SYNC) | (core_whole() ? 0 : FAULT_ROWS) |
            (motion_lives() ? 0 : FAULT_MOTION) | (pods > pods_most() ? FAULT_HOT : 0) |
            (keys_stuck() && keys_stuck() != (FRONT | REAR | LOWER) ? FAULT_KEY : 0) |
            (now - since < TELLS_DAMP && screens_damp() > DAMP ? FAULT_DAMP : 0);              /* the bag can't be changed outside, so it is said once. And cool air tells best */
+}
+
+/* What nobody looks at may sleep, and the battery lasts longer: by 1.6 W without the cameras, by 1.3 W without the thermal core (docs/power.md). The cameras are back before
+ * an eye has found the picture, so they sleep after a few seconds. The core needs some seconds to come back, and its first pictures want a few flat fields. So that one
+ * waits for a minute. What has begun to sleep goes on until somebody looks: port_now() begins anew every 71 minutes */
+static void saves(void) {
+    enum { SCENE_AFTER = 5 * SECOND, HEAT_AFTER = 60 * SECOND };
+    uint32_t now = port_now();
+    if (menu_shows_scene()) {
+        scene_at = now;
+        cameras_rest(false);
+    } else if (now - scene_at > SCENE_AFTER) cameras_rest(true);
+    if (menu_shows_heat()) {
+        heat_at = now;
+        core_rest(false);
+    } else if (now - heat_at > HEAT_AFTER) core_rest(true);
 }
 
 static void mind(void) {
@@ -281,6 +300,7 @@ static void mind(void) {
     if (motion_flipped_up() && !away) hung = port_now();
     away = motion_flipped_up();
     menu_hidden(away);
+    saves();
     menu_faults(faults());
     if (away && port_now() - hung > STOWED) {
         dozes = true;

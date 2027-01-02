@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-26T13:20:45Z",
+ "generated": "2027-01-01T23:34:51Z",
  "board": {
   "file": "battery-board.kicad_pcb",
-  "sha256": "5dc06d7f9e033810ca76c0cc5c6be0c16c18ddea68c55fca266e09544da46a9f",
+  "sha256": "d0b102d30e94431302f03e08a1945dca909fb782c8d9384616824623fd7764f1",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "1fa86563bc9d2153770c1fbd80580ad2315a0c35",
-   "dirty": true
+   "commit": "303c6d40b8c9f9764bf41241551c21027f8d8ae1",
+   "dirty": false
   }
  },
  "sidecar": {
   "file": "battery-board.physics.toml",
   "sha256": "5a8dc83c54030ab16e8a2ae85c3a4118aaa4056ea115ba2683821b1cb277400e"
  },
- "command": "kicad-physics selftest battery-board.kicad_pcb",
+ "command": "kicad-physics all battery-board.kicad_pcb",
  "check": "selftest",
  "status": "ok",
  "selftest": {
@@ -29,7 +29,7 @@
   "notes": [],
   "status": "ok",
   "since": {
-   "record": "2026-12-26T01:40:34Z",
+   "record": "2026-12-26T13:20:45Z",
    "board_changed": true,
    "newly_split": [],
    "no_longer_split": []

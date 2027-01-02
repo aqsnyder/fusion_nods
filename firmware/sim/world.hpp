@@ -269,8 +269,8 @@ struct Battery {
   double watts = 0, mean = 0.01;                        // now, and as the gauge averages it
   double greed = 1;                                     // 1.145 for a goggle that takes the most that docs/power.md allows
   double white = 0;                                     // of the picture on the screens: 1 is all white
-  static constexpr double LIMIT = 2.05, CUTS = 5.3;     // board E's switch: amperes by its tolerance, and volts below which it lets nothing through
-  static constexpr double HOURS = 10, WAY = 0.23, EMPTY = 5.8;          // ampere-hours; ohm from the cells to the goggle; volts at which that switches itself off
+  static constexpr double LIMIT = 2.05, CUTS = 5.04;    // board E's switch: amperes, and volts below which it lets nothing through, both by its tolerances
+  static constexpr double HOURS = 10, WAY = 0.23, EMPTY = 5.4;          // ampere-hours; ohm from the cells to the goggle; volts at which that switches itself off
   double ohms() const { return WAY + 0.02 * exp2((23 - celsius) / 13); }
   double toll() const { return 0.4 * exp2((-40 - celsius) / 7); }       // volts that any load costs in the frost, however small it is
   double rest() const;                                  // volts without a load

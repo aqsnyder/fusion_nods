@@ -4,7 +4,7 @@
     python3 mechanical/heat/cold.py             # cold.json beside this file and docs/assets/img/cold.svg; a minute
     python3 mechanical/heat/cold.py --test      # discharges against sums by hand, and curves that were left out of the fit against what the laws foretell; a minute
 
-A cold cell keeps its charge, but it gives its current at a lower voltage. The goggle switches itself off when its battery brings less than 5.8 V, and what is in the cells then stays
+A cold cell keeps its charge, but it gives its current at a lower voltage. The goggle switches itself off when its battery brings less than 5.4 V, and what is in the cells then stays
 there. How much that is with our cell and our small current nobody has published: its maker shows ten times the current, with which it warms itself by 30 K. So this program looks for a
 law of the voltage that agrees with the maker's curves for three cells, at several temperatures and currents, and with others' measurements. Many laws do. It shakes the readings by as
 much as they may be wrong, fits a law, and does so again some hundreds of times. Each of these laws then runs the goggle until it goes dark, and the program tells what most of them say
@@ -73,7 +73,8 @@ LAWS = 400
 # ---------------------------------------------------------------- the goggle
 LOADS = {"least": 6.2, "usual": 7.5, "most": 8.7}                                         # W at its battery plug, docs/power.md
 LIGHT = 3.1                                     # W more with the flood light at full power
-EMPTY, DIM = 5.8, 5.95                          # V at which it switches itself off, and at which its lights give way (firmware/app/battery.c)
+ASLEEP = {"cameras": 1.7, "thermal core": 1.3}   # W less while they sleep, because nobody looks at their pictures (D-151, docs/power.md)
+EMPTY, DIM = 5.4, 5.55                          # V at which it switches itself off, and at which its lights give way (firmware/app/battery.c)
 WAY = 0.3 / 1.3                                 # ohm from the cells to there (hw/battery-board/gauge/settings.csv, Term Voltage)
 PACK = 415.0                                    # J/K: four cells, case, board
 WRAPS = {"bare": 0.27, "covered": 0.12}         # W/K from the cells to the air: in the wind, and under 10 mm of closed foam that leaves the upper end free, for the gas of a failing cell
@@ -82,7 +83,7 @@ GOAL = 8.0                                      # h, PWR-1
 # Others on docs/power.md, in a warm room: which cell's law, so many of its pairs side by side, W at the least and at the most, and whether the flood light shines all the time
 OTHERS = {"with the flood light": ("P50B", 2, 6.2, 8.7, True), "with SiOnyx's cameras": ("P50B", 2, 7.1, 9.15, False),
           "two cells": ("P50B", 1, 6.2, 8.7, False), "two cells, with the flood light": ("P50B", 1, 6.2, 8.7, True),
-          "cells of 5.8 Ah": ("M35A", 2 * 5.8 / 3.48, 6.2, 8.7, False), "camera battery NP-F750": ("M35A", 5.2 / 3.48, 6.2, 8.7, False)}
+          "cells of 5.8 Ah": ("M35A", 2 * 5.8 / 3.48, 6.2, 8.7, False), "cells of 6.5 Ah": ("M35A", 2 * 6.5 / 3.48, 6.2, 8.7, False), "camera battery NP-F750": ("M35A", 5.2 / 3.48, 6.2, 8.7, False)}
 
 
 def slow(cell):
@@ -414,14 +415,14 @@ def draw(found):
         line([at(t, r[0]) for t, r in rows], ink)
         text(at(23, 0)[0] + 8, at(0, rows[0][1][0])[1] + 5, f"{LOADS[name]} W")
     line([at(-46, GOAL), at(23, GOAL)], SOFTER, 1.5, "6 4")
-    text(at(-19, 0)[0], at(0, GOAL)[1] - 7, "the goal, PWR-1", SOFTER)
+    text(at(23, 0)[0] + 8, at(0, GOAL)[1] + 5, "goal, PWR-1", SOFTER)
 
-    on = lambda h, v: (560 + h * 40, foot - (v - 5.4) * 100)
+    on = lambda h, v: (560 + h * 40, foot - (v - 5) * 88)
     text(530, 24, f"Volts that arrive at the goggle, which takes {LOADS['usual']} W", weight="bold")
     for v in (6, 7, 8):
         line([on(0, v), on(9, v)], LINE, 1.0)
         text(on(0, v)[0] - 8, on(0, v)[1] + 5, v, SOFTER, "end")
-    line([(560, foot), on(9, 5.4)], SOFTER, 1.0)
+    line([(560, foot), on(9, 5)], SOFTER, 1.0)
     for h in range(0, 10):
         text(on(h, 0)[0], foot + 20, h, SOFTER, "middle")
     text(on(4.5, 0)[0], foot + 42, "hours", SOFTER, "middle")
@@ -462,9 +463,10 @@ def main():
     for t in (23, -20, -40):
         gives = one(laws, usual, t, fades=DIM)
         found["light all the time"][t] = {"before": spread(one(laws, usual + LIGHT, t)[0]), "if it gives way": spread(gives[0]), "from so many minutes before the end": spread(60 * gives[2], 0)}
+    found["asleep"] = {what: {t: spread(one(laws, usual - less, t)[0]) for t in (23, 0, -20, -40)} for what, less in ASLEEP.items()}
     found["from a warm room"] = {t: {w: spread(one(laws, usual, t, w, start=20)[0]) for w in WRAPS} for t in (-20, -40)}
     found["dark, and warmed again"] = {t: {"in a room": spread(one(laws, usual, 23, begun=runs[t][3])[0]), "out again": spread(one(laws, usual, t, start=20, begun=runs[t][3])[0])} for t in (-20, -40)}
-    found["dark at 5.6 V"] = {t: spread(one(laws, usual, t, end=5.6)[0]) for t in (23, -20, -40)}
+    found["dark at other volts"] = {end: {t: spread(one(laws, usual, t, end=end)[0]) for t in (23, -20, -40)} for end in (5.8, 5.2)}
     long = one(laws, usual, 23, kind="M35A")[0]
     found["cells for endurance, of those at 23"] = {t: spread(one(laws, usual, t, kind="M35A")[0] / long) for t in AIRS[1:]}
     found["others, at 23"] = {n: [spread(one(laws, w, 23, kind=kind, side=side, fades=DIM * lit)[0]) for w in (most, least)] for n, (kind, side, least, most, lit) in OTHERS.items()}
@@ -482,8 +484,8 @@ def main():
         found["every 3 minutes"][str(t)] = {"volts": [round(float(v), 3) for v in line if v == v], "with the light on": [round(float(v), 3) if v > 3.1 else None for v in lit if v == v]}
     (HERE / "cold.json").write_text(json.dumps(found, indent=1) + "\n")
     draw(found)
-    for name in ("cell loses", "of those at 23", "charge taken", "cells warmer", "watts for 8 h", "light makes it dark, minutes before the end", "light all the time", "from a warm room",
-                 "dark, and warmed again", "dark at 5.6 V", "cells for endurance, of those at 23", "others, at 23", "a cell in the freezer"):
+    for name in ("cell loses", "of those at 23", "charge taken", "cells warmer", "watts for 8 h", "light makes it dark, minutes before the end", "light all the time", "asleep", "from a warm room",
+                 "dark, and warmed again", "dark at other volts", "cells for endurance, of those at 23", "others, at 23", "a cell in the freezer"):
         print(f"{name}: {json.dumps(found[name])}")
     for t in AIRS:
         print(f"{t:4d} degrees, hours: " + "; ".join(f"{LOADS[n]} W {found['hours'][n][t]['bare']}, covered {found['hours'][n][t]['covered'][0]}" for n in LOADS))

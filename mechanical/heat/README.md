@@ -176,12 +176,12 @@ too, and the law is fitted anew, 400 times. How far these lie apart in the cold 
 | What a P50B and a P42B give in three hours, against 25 °C | 95 % at -5 °C, 97 % at 5 °C | Trials with [a P50B](https://www.nanoge.org/proceedings/MATSUSSpring26/69246dd747b50a1644fbfe36) and with [a P42A](https://iris.polito.it/retrieve/handle/11583/3002812/930413), taken for the P42B |
 | Resistance of a cell between the two for a tenth of a second | 11.5 milliohm at 15 °C, 8.8 at 25, 6.7 at 55, and hardly less for more current | [Measured](https://reference-global.com/article/10.2478/msr-2026-0040?tab=article) |
 | How steps and heat go in the cold | Likely values of 32 numbers | [Ji, Zhang and Wang](https://www.mikrocontroller.net/attachment/385413/047304JES_2013.pdf) on a cell of 2.2 Ah, down to -20 °C |
-| The goggle | 6.2, 7.5 or 8.7 W, whatever the voltage. Dark at 5.8 V | [Budget](../../docs/power.md#budget), *estimate* |
+| The goggle | 6.2, 7.5 or 8.7 W, whatever the voltage. Dark at 5.4 V (D-150) | [Budget](../../docs/power.md#budget), *estimate* |
 | From the cells to it | 0.23 ohm | Fuse, switches, cable and plugs: 0.3 V at 1.3 A, as in the [gauge's settings](../../hw/battery-board/gauge/settings.csv) |
 | The pack | 415 J/K. 0.27 W/K into the wind, 0.12 under 10 mm of foam | *Estimate:* 0.027 m² of its case in a wind of 5 m/s, and behind that the gaps round the cells |
 
 **How well it does.** `--test` holds hours, warmth and the light's effect against sums by hand: within 1 %. Then it leaves one of the cold curves out of the fit and lets the laws foretell it. They miss the P50B at -40 °C by *0.08 V* at most once the first two minutes are over, the
-P42B by *0.12*, the M35A at -30 °C by *0.15*. Without the P50B's own cold curve the goggle runs *5.8 h* at -40 °C in place of 5.7, and nine in ten laws lie between 4.7 and 6.4.
+P42B by *0.12*, the M35A at -30 °C by *0.15*. Without the P50B's own cold curve the goggle runs *6.4 h* at -40 °C in place of 6.3, and nine in ten laws lie between 5.5 and 6.9.
 
 What others have found, and what isn't in the fit: TIAX's cells at -20 °C and a fifth of their charge an hour gave [78 %](https://apps.dtic.mil/sti/pdfs/ADA608705.pdf) of what they give at 25 °C, and an M35A gives *77 %* by the law. At -40 °C ordinary 18650 cells give
 [next to nothing](https://www.jpl.nasa.gov/site/research/media/posters/2021/R20129p.pdf) at low currents, and so says the law for the M35A. A P50B's resistance in pulses was [twice as high](https://www.nanoge.org/proceedings/MATSUSSpring26/69246dd747b50a1644fbfe36) at -5 °C as at 25.

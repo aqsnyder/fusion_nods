@@ -1,7 +1,7 @@
 {
  "made_by": "hw/tools/padheat.py, on kicad-physics's solver",
  "files": {
-  "battery-board.kicad_pcb": "5dc06d7f9e033810ca76c0cc5c6be0c16c18ddea68c55fca266e09544da46a9f",
+  "battery-board.kicad_pcb": "d0b102d30e94431302f03e08a1945dca909fb782c8d9384616824623fd7764f1",
   "battery-board.physics.toml": "5a8dc83c54030ab16e8a2ae85c3a4118aaa4056ea115ba2683821b1cb277400e",
   "battery-board.pads.toml": "132211b5ea31682375dd90519582e6d7a7bc4e67dfbad4a5cc814572fa204b8b"
  },

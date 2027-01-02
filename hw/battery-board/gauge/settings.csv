@@ -22,7 +22,7 @@ address,type,name,unit,ti,ours,start_only,why
 0x4700,I2,Permanent Fail: SOV: Threshold,mV,4500,4500,,"Such a cell is damaged"
 0x4702,U1,Permanent Fail: SOV: Delay,s,5,5,,
 0x4717,I2,Permanent Fail: VIMR: Delta Threshold,mV,500,500,,
-0x46B3,I2,Protections: CUV: Threshold,mV,2500,2600,,"The cells may go to 2.5 V. Before that U3 opens, at 2.65"
+0x46B3,I2,Protections: CUV: Threshold,mV,2500,2600,,"The cells may go to 2.5 V. The goggle stops long before, and U3 would only open at 2.33"
 0x46B5,U1,Protections: CUV: Delay,s,2,2,,
 0x46B6,I2,Protections: CUV: Recovery,mV,3000,3000,,
 0x46B8,I2,Protections: COV: Threshold Low Temp,mV,4300,4250,,"The charger ends at 4.20 V, 4.22 with its tolerance"
@@ -66,7 +66,7 @@ address,type,name,unit,ti,ours,start_only,why
 0x462A,I2,Gas Gauging: Design Capacity mAh,mAh,4400,10000,,"Two cells of 5 Ah side by side"
 0x462C,I2,Gas Gauging: Design Capacity cWh,0.01 Wh,6336,7200,,"72 Wh"
 0x462E,I2,Gas Gauging: Design Voltage,mV,7200,7200,,
-0x45BE,I2,Gas Gauging: Term Voltage,mV,6000,6100,,"Empty: the goggle stops by itself at 5.8 V on its own board, and 1.3 A lose 0.3 V on the way there"
+0x45BE,I2,Gas Gauging: Term Voltage,mV,6000,5700,,"Empty: the goggle stops by itself at 5.4 V on its own board, and 1.4 A lose 0.3 V on the way there"
 0x4652,U1,Gas Gauging: Load Mode,,0,1,,"The goggle takes the same power from a full and an empty battery, not the same current"
 0x4206,I2,Gas Gauging: Qmax Cell 1,mAh,4400,10000,yes,"Where it starts from. It learns the true one"
 0x4208,I2,Gas Gauging: Qmax Cell 2,mAh,4400,10000,yes,

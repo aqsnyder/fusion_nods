@@ -405,7 +405,7 @@ The whole outside of the goggle gets rid of the heat. So many degrees above the 
 
 {{ page_table("docs/toughness.md", "Cold and heat", nth=0, cls="tight metal") }}
 
-What limits the goggle are its large parts, not the metal. All 150 part numbers on the boards are made for -40 to 85 °C or more, except the image sensor, and even on the hottest day each stays within its limit. The next two pages say more.
+What limits the goggle are its large parts, not the metal. All 149 part numbers on the boards are made for -40 to 85 °C or more, except the image sensor, and even on the hottest day each stays within its limit. The next two pages say more.
 
 {{ page_table("docs/toughness.md", "Cold and heat", nth=1, cls="tight metal") }}
 
@@ -452,9 +452,9 @@ So many degrees above the air, once everything is warm:
 
 **So a program looked for the law behind the curves.** In the cold the liquid between a cell's layers gets thick, and the lithium passes more slowly through the skin of the grains, in and out. Many laws agree with 18 measured curves of three such cells. The goggle was run on 400 of them.
 
-**It runs 7.4 hours at -20 °C and 5.7 at -40,** where a warm room gives 8.2. What the frost keeps back isn't lost: taken into a room, the pack that went dark at -40 °C gives almost two hours more.
+**It runs 7.9 hours at -20 °C and 6.3 at -40,** where a warm room gives 8.6. What the frost keeps back isn't lost: taken into a room, the pack that went dark at -40 °C gives an hour and a half more. Since 1 January 2027 the goggle goes on to 5.4 V and not only to 5.8, which brings 26 minutes in a warm room and 38 at -40 °C (D-150).
 
-**The infrared light would have ended it early.** It pulls the voltage of a cold battery down. Switched on in the last 51 minutes at -40 °C, it would have made everything dark. Now it fades in time, and the goggle goes on (D-140).
+**The infrared light would end it early.** It pulls the voltage of a cold battery down. Switched on in the last 35 minutes at -40 °C, it would make everything dark. So it fades in time, and the goggle goes on (D-140).
 
 **What helps is foam,** 10 mm of it round the pack: half an hour more at -40 °C. A heater would take more than the goggle does. One cell, a resistor and a freezer will tell which law is the right one (Q-109).
 

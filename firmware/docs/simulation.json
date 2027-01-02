@@ -1,6 +1,6 @@
 {
  "about": "Results of firmware/sim/run.py",
- "firmware": "b7ff80f4abf9f379",
+ "firmware": "ca3d6ac4bda19791",
  "tests": {
   "same": {
    "events": 2558,
@@ -15,8 +15,8 @@
    "events": 2558,
    "events_differ": 0,
    "fpga_ms_apart": 0.00010000000065701897,
-   "messages_ms_apart": 2.6833999999994376,
-   "others_ms_apart": 2.390200000000277,
+   "messages_ms_apart": 0.9294000000002143,
+   "others_ms_apart": 0.4948000000003958,
    "table_words": 24402,
    "table_words_wrong": 0
   },
@@ -24,8 +24,8 @@
    "events": 2576,
    "events_differ": 0,
    "fpga_ms_apart": 0.010099999999965803,
-   "messages_ms_apart": 0.9248999999999796,
-   "others_ms_apart": 0.7768000000000939,
+   "messages_ms_apart": 0.21700000000009823,
+   "others_ms_apart": 0.009700000000066211,
    "table_words": 24402,
    "table_words_wrong": 0
   },
@@ -33,12 +33,12 @@
    "on_s": 0.859516,
    "heat_after_s": 2.58172,
    "battery_share": 1.0,
-   "battery_minutes": 490.0,
-   "off_s": 0.598475,
+   "battery_minutes": 520.0,
+   "off_s": 0.5943,
    "longest_turn_ms": 0.396227,
-   "shift_rows": 3006.0,
+   "shift_rows": 3000.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 397.249,
+   "shift_slack_us": 393.185,
    "table_words": 24402,
    "table_words_wrong": 0,
    "registers_wrong": [],
@@ -52,7 +52,7 @@
    "longest_turn_ms": 0.324691,
    "shift_rows": 11413.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 397.673,
+   "shift_slack_us": 348.098,
    "nowhere": 0,
    "off_after_1_rms": 0.5815708041191101,
    "off_after_1_most": 1.3591912984848022,
@@ -64,7 +64,7 @@
    "longest_turn_ms": 0.396,
    "shift_rows": 12276.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 397.673
+   "shift_slack_us": 348.098
   },
   "other:dusk": {
    "changeover_ms": 216.0,
@@ -84,11 +84,11 @@
   },
   "other:lamps": {
    "most_amperes": 1.96395,
-   "most_amperes_white": 2.00623,
-   "longest_turn_ms": 0.396,
-   "shift_rows": 207024.0,
+   "most_amperes_white": 1.9997,
+   "longest_turn_ms": 0.397961,
+   "shift_rows": 213144.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 318.936
+   "shift_slack_us": 305.805
   },
   "speed:largest": {
    "update_s": 311.544
@@ -97,74 +97,74 @@
    "update_s": 161.047
   },
   "chip:start": {
-   "on_s": 0.867117,
-   "heat_after_s": 2.57563,
+   "on_s": 0.867116,
+   "heat_after_s": 2.57559,
    "battery_share": 1.0,
-   "battery_minutes": 490.0,
-   "off_s": 0.595024,
+   "battery_minutes": 520.0,
+   "off_s": 0.599019,
    "longest_turn_ms": 8.11628,
    "starts": 3.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.315534,
-   "interrupts_share": 0.00250072,
-   "longest_interrupt_us": 26.1747,
+   "works_share": 0.318942,
+   "interrupts_share": 0.00250003,
+   "longest_interrupt_us": 26.1807,
    "stack_bytes": 736.0,
    "shift_rows": 4509.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 275.615,
+   "shift_slack_us": 262.29,
    "table_words": 24402,
    "table_words_wrong": 0,
    "registers_wrong": [],
    "sign_words_wrong": 0
   },
   "chip:bench": {
-   "longest_turn_ms": 15.3909,
+   "longest_turn_ms": 15.5761,
    "starts": 4.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.189761,
-   "interrupts_share": 0.00136015,
+   "works_share": 0.190789,
+   "interrupts_share": 0.00136171,
    "longest_interrupt_us": 26.1747,
    "stack_bytes": 736.0,
-   "shift_rows": 61.0,
+   "shift_rows": 62.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 282.127
+   "shift_slack_us": 281.911
   },
   "chip:kit": {
    "longest_turn_ms": 37.4887,
    "starts": 6.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.509359,
-   "interrupts_share": 0.00204487,
+   "works_share": 0.520009,
+   "interrupts_share": 0.00200802,
    "longest_interrupt_us": 26.3193,
-   "stack_bytes": 752.0,
-   "shift_rows": 10075.0,
+   "stack_bytes": 736.0,
+   "shift_rows": 10066.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 122.679
+   "shift_slack_us": 134.28
   },
   "chip:night:turning": {
-   "held": 294.0,
-   "exposed_1": 1350.0,
-   "exposed_2": 279.0,
+   "held": 298.0,
+   "exposed_1": 1342.0,
+   "exposed_2": 283.0,
    "exposed_4": 5.0,
-   "longest_turn_ms": 0.411447,
+   "longest_turn_ms": 0.437322,
    "starts": 3.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.421292,
-   "interrupts_share": 0.00308263,
+   "works_share": 0.425677,
+   "interrupts_share": 0.0030804,
    "longest_interrupt_us": 26.2289,
    "stack_bytes": 736.0,
    "shift_rows": 17128.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 273.727,
+   "shift_slack_us": 258.056,
    "nowhere": 0,
-   "off_after_1_rms": 0.5837591886520386,
-   "off_after_1_most": 1.3389073610305786,
-   "off_after_16_rms": 0.6960266828536987,
-   "off_after_16_most": 1.7396208047866821,
+   "off_after_1_rms": 0.5841754674911499,
+   "off_after_1_most": 1.3542861938476562,
+   "off_after_16_rms": 0.6964100003242493,
+   "off_after_16_most": 1.77042555809021,
    "fastest_shift": 6.0
   },
   "chip:still": {
@@ -172,77 +172,77 @@
    "starts": 3.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.403662,
-   "interrupts_share": 0.00298599,
+   "works_share": 0.408085,
+   "interrupts_share": 0.00298405,
    "longest_interrupt_us": 26.2289,
    "stack_bytes": 736.0,
    "shift_rows": 18424.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 272.915
+   "shift_slack_us": 256.733
   },
   "chip:pulled": {
    "longest_turn_ms": 8.11628,
    "starts": 3.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.395026,
-   "interrupts_share": 0.00292706,
-   "longest_interrupt_us": 26.1747,
+   "works_share": 0.399418,
+   "interrupts_share": 0.00292533,
+   "longest_interrupt_us": 26.1807,
    "stack_bytes": 736.0,
    "shift_rows": 11023.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 200.538,
+   "shift_slack_us": 196.257,
    "again_longest_turn_ms": 8.13852,
    "again_starts": 5.0,
    "again_bites": 0.0,
    "again_option_bytes_written": 1.0,
-   "again_works_share": 0.417796,
-   "again_interrupts_share": 0.003076,
-   "again_longest_interrupt_us": 26.2289,
-   "again_stack_bytes": 360.0,
-   "again_shift_rows": 21656.0,
+   "again_works_share": 0.422167,
+   "again_interrupts_share": 0.00307431,
+   "again_longest_interrupt_us": 26.2229,
+   "again_stack_bytes": 336.0,
+   "again_shift_rows": 21260.0,
    "again_shift_rows_late": 0.0,
-   "again_shift_slack_us": 162.347
+   "again_shift_slack_us": 184.477
   },
   "chip:doze": {
-   "awake_share": 0.00298033,
+   "awake_share": 0.00297997,
    "longest_turn_ms": 8.11628,
    "starts": 3.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.372758,
-   "interrupts_share": 0.00282668,
+   "works_share": 0.376496,
+   "interrupts_share": 0.00282534,
    "longest_interrupt_us": 26.2048,
    "stack_bytes": 736.0,
    "shift_rows": 7444.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 279.576
+   "shift_slack_us": 279.498
   },
   "chip:stuck": {
    "longest_turn_ms": 8.11628,
    "starts": 3.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.285592,
-   "interrupts_share": 0.00226726,
+   "works_share": 0.288604,
+   "interrupts_share": 0.00226632,
    "longest_interrupt_us": 26.253,
    "stack_bytes": 752.0,
    "shift_rows": 32689.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 148.008
+   "shift_slack_us": 143.978
   },
   "chip:paints": {
    "longest_turn_ms": 8.11628,
    "starts": 3.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.428732,
-   "interrupts_share": 0.00298327,
+   "works_share": 0.433073,
+   "interrupts_share": 0.0029821,
    "longest_interrupt_us": 26.2289,
    "stack_bytes": 752.0,
    "shift_rows": 19610.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 182.102
+   "shift_slack_us": 168.16
   },
   "chip:update": {
    "loader_stack_bytes": 720.0,
@@ -250,13 +250,13 @@
    "starts": 6.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.644384,
-   "interrupts_share": 0.00159224,
+   "works_share": 0.647126,
+   "interrupts_share": 0.0015896,
    "longest_interrupt_us": 26.2048,
    "stack_bytes": 736.0,
    "shift_rows": 5692.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 276.138
+   "shift_slack_us": 280.22
   },
   "chip:crash": {},
   "chip:volts": {
@@ -264,13 +264,13 @@
    "starts": 3.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.387093,
-   "interrupts_share": 0.00291508,
+   "works_share": 0.391305,
+   "interrupts_share": 0.00291418,
    "longest_interrupt_us": 26.253,
    "stack_bytes": 752.0,
    "shift_rows": 20620.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 136.355
+   "shift_slack_us": 173.642
   },
   "wire": {
    "wire_messages": 5325
@@ -282,8 +282,8 @@
   "refusals": {},
   "choice": {},
   "trial": {
-   "given_up_strange_s": 11.8586,
-   "given_up_broken_s": 11.8584
+   "given_up_strange_s": 11.8591,
+   "given_up_broken_s": 11.8588
   },
   "cuts:0": {
    "moments": 59.0
@@ -304,7 +304,7 @@
    "on_s": 0.858766,
    "heat_after_s": 2.583,
    "battery_share": 1.0,
-   "battery_minutes": 490.0,
+   "battery_minutes": 520.0,
    "off_s": 0.5962,
    "longest_turn_ms": 0.396203,
    "shift_rows": 4509.0,
@@ -323,7 +323,7 @@
    "longest_turn_ms": 0.326509,
    "shift_rows": 17132.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 359.188,
+   "shift_slack_us": 334.69,
    "nowhere": 0,
    "off_after_1_rms": 0.5606089234352112,
    "off_after_1_most": 1.348886489868164,
@@ -339,7 +339,7 @@
    "longest_turn_ms": 0.326491,
    "shift_rows": 17132.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 359.188,
+   "shift_slack_us": 334.69,
    "nowhere": 0,
    "off_after_1_rms": 0.57743239402771,
    "off_after_1_most": 1.373146414756775,
@@ -355,7 +355,7 @@
    "longest_turn_ms": 0.326509,
    "shift_rows": 17132.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 359.188,
+   "shift_slack_us": 334.69,
    "nowhere": 0,
    "off_after_1_rms": 0.583736002445221,
    "off_after_1_most": 1.378487467765808,
@@ -367,7 +367,7 @@
    "longest_turn_ms": 0.396,
    "shift_rows": 18428.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 355.576
+   "shift_slack_us": 331.078
   },
   "shot": {
    "longest_turn_ms": 0.396,
@@ -404,13 +404,13 @@
    "longest_turn_ms": 0.447306,
    "shift_rows": 209643.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 284.69
+   "shift_slack_us": 307.181
   },
   "stuck": {
    "longest_turn_ms": 0.446294,
-   "shift_rows": 72352.0,
+   "shift_rows": 72595.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 291.643
+   "shift_slack_us": 290.137
   },
   "signs": {
    "longest_turn_ms": 0.42138,
@@ -420,32 +420,43 @@
   },
   "stow": {
    "stowed_dark_s": 0.677835,
-   "unstowed_s": 0.23774,
-   "wakes_s": 1.38499,
-   "longest_turn_ms": 0.522773,
-   "shift_rows": 390034.0,
+   "unstowed_s": 0.430988,
+   "wakes_s": 1.3851,
+   "longest_turn_ms": 0.501491,
+   "shift_rows": 43489.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 200.349
+   "shift_slack_us": 221.765
+  },
+  "saves": {
+   "without_cameras_w": 1.7,
+   "scene_back_s": 0.231476,
+   "without_core_w": 1.3,
+   "heat_back_s": 2.87205,
+   "down_again_s": 0.445777,
+   "longest_turn_ms": 0.42138,
+   "shift_rows": 144136.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 291.63
   },
   "alone": {
    "longest_turn_ms": 0.47642,
    "shift_rows": 326745.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 210.654
+   "shift_slack_us": 182.604
   },
   "faults": {
    "screen_back_s": 2.96717,
-   "fpga_back_s": 1.28549,
+   "fpga_back_s": 1.28502,
    "longest_turn_ms": 0.398861,
    "shift_rows": 125444.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 255.468
+   "shift_slack_us": 280.044
   },
   "battery": {
-   "minutes_when_full": 480.0,
-   "empty_volts": 5.7993,
+   "minutes_when_full": 500.0,
+   "empty_volts": 5.39906,
    "longest_turn_ms": 0.396718,
-   "shift_rows": 165233.0,
+   "shift_rows": 166628.0,
    "shift_rows_late": 0.0,
    "shift_slack_us": 292.702
   },
@@ -454,8 +465,8 @@
    "shift_rows": 11027.0,
    "shift_rows_late": 0.0,
    "shift_slack_us": 323.253,
-   "again_longest_turn_ms": 0.571288,
-   "again_shift_rows": 450901.0,
+   "again_longest_turn_ms": 0.571291,
+   "again_shift_rows": 438777.0,
    "again_shift_rows_late": 0.0,
    "again_shift_slack_us": 154.969
   },
@@ -466,16 +477,16 @@
    "shift_slack_us": 220.005
   },
   "hot": {
-   "longest_turn_ms": 0.471942,
+   "longest_turn_ms": 0.472812,
    "shift_rows": 1039080.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 194.724
+   "shift_slack_us": 198.291
   },
   "sun": {
    "warned_s": 5.00005,
    "dark_s": 370.006,
    "dark_at": 75.3357,
-   "longest_turn_ms": 0.472812,
+   "longest_turn_ms": 0.472542,
    "shift_rows": 1945030.0,
    "shift_rows_late": 0.0,
    "shift_slack_us": 194.596
@@ -503,17 +514,17 @@
   },
   "lamps": {
    "most_amperes": 1.96395,
-   "most_amperes_white": 2.0068,
-   "longest_turn_ms": 0.505685,
-   "shift_rows": 310779.0,
+   "most_amperes_white": 1.9997,
+   "longest_turn_ms": 0.398761,
+   "shift_rows": 319959.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 300.235
+   "shift_slack_us": 284.69
   },
   "volts": {
    "longest_turn_ms": 0.399124,
    "shift_rows": 20631.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 303.209
+   "shift_slack_us": 301.357
   },
   "gyro": {
    "zero_off_10s": 0.0463826,
@@ -522,39 +533,39 @@
    "longest_turn_ms": 0.396,
    "shift_rows": 485528.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 345.839
+   "shift_slack_us": 323.848
   },
   "chance:1": {
-   "back_after_a_storm_s": 7.67689,
-   "core_pulled_up_s": 0.606,
-   "longest_turn_ms": 0.432749,
-   "shift_rows": 72083.0,
+   "back_after_a_storm_s": 7.67816,
+   "core_pulled_up_s": 0.607,
+   "longest_turn_ms": 0.514643,
+   "shift_rows": 175640.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 223.868
+   "shift_slack_us": 201.758
   },
   "chance:2": {
-   "back_after_a_storm_s": 6.14529,
+   "back_after_a_storm_s": 6.14541,
    "core_pulled_up_s": 0.587,
    "longest_turn_ms": 0.441776,
-   "shift_rows": 101084.0,
+   "shift_rows": 205488.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 203.994
+   "shift_slack_us": 237.1
   },
   "chance:3": {
-   "back_after_a_storm_s": 11.6702,
-   "core_pulled_up_s": 0.616,
-   "longest_turn_ms": 0.454541,
-   "shift_rows": 101530.0,
+   "back_after_a_storm_s": 7.16401,
+   "core_pulled_up_s": 0.613,
+   "longest_turn_ms": 0.457141,
+   "shift_rows": 241892.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 208.388
+   "shift_slack_us": 168.29
   },
   "chance:4": {
-   "back_after_a_storm_s": 6.14507,
-   "core_pulled_up_s": 0.0,
-   "longest_turn_ms": 0.427364,
-   "shift_rows": 116099.0,
+   "back_after_a_storm_s": 6.1456,
+   "core_pulled_up_s": 0.579,
+   "longest_turn_ms": 0.430142,
+   "shift_rows": 184646.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 216.713
+   "shift_slack_us": 187.328
   }
  }
 }

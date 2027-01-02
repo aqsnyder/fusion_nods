@@ -1,66 +1,66 @@
 {
  "01": {
   "docs/aiming.md#Which height": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "f7763b72d07fac9c"
   },
   "docs/calibration.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "b6032ad62fc1b337"
   },
   "docs/cost.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "858a612c0a22787b"
   },
   "docs/firmware.md": {
-   "on": "2027-01-01",
-   "version": "fd1dcf54fe42d126"
+   "on": "2027-01-02",
+   "version": "509e82b99aa19aef"
   },
   "docs/index.md": {
-   "on": "2027-01-01",
-   "version": "6054e754bb9d8b5b"
+   "on": "2027-01-02",
+   "version": "d5d043feebff9350"
   },
   "docs/mechanical.md#Making the parts": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "1c303fe0c977edcb"
   },
   "docs/mechanical.md#On the helmet": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "59ed451ba3348a65"
   },
   "docs/mechanical.md#The model": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "db947c5dfd6cee66"
   },
   "docs/part-forecast.md": {
-   "on": "2027-01-01",
-   "version": "324b04114e4b3340"
+   "on": "2027-01-02",
+   "version": "4d16a6ad079ef454"
   },
   "docs/picture-path.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "561d7e478861e51e"
   },
   "docs/power.md": {
-   "on": "2027-01-01",
-   "version": "d3cf42eba5786476"
+   "on": "2027-01-02",
+   "version": "8d89ebc0159de6c8"
   },
   "docs/processing.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "bf2458aec7121f22"
   },
   "docs/roadmap.md#0B: layout before buying (D-26)": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "fb7cf245e96d8cf0"
   },
   "docs/toughness.md": {
-   "on": "2027-01-01",
-   "version": "86df344a1f6b1047"
+   "on": "2027-01-02",
+   "version": "b2701f91bac62c49"
   }
  },
  "02": {
   "docs/boards.md": {
    "on": "2027-01-01",
-   "version": "58de10fb35cb5417"
+   "version": "a2a4f137625be1e0"
   },
   "docs/calibration.md": {
    "on": "2027-01-01",
@@ -72,11 +72,11 @@
   },
   "docs/firmware.md": {
    "on": "2027-01-01",
-   "version": "fd1dcf54fe42d126"
+   "version": "509e82b99aa19aef"
   },
   "docs/index.md": {
    "on": "2027-01-01",
-   "version": "6054e754bb9d8b5b"
+   "version": "d5d043feebff9350"
   },
   "docs/low-light.md": {
    "on": "2027-01-01",
@@ -120,7 +120,7 @@
  "04": {
   "docs/boards.md": {
    "on": "2027-01-01",
-   "version": "58de10fb35cb5417"
+   "version": "a2a4f137625be1e0"
   },
   "docs/display-optics.md": {
    "on": "2027-01-01",
@@ -140,7 +140,7 @@
   },
   "docs/power.md": {
    "on": "2027-01-01",
-   "version": "d3cf42eba5786476"
+   "version": "8d89ebc0159de6c8"
   },
   "docs/viewer/build-order.json": {
    "on": "2027-01-01",
@@ -214,7 +214,7 @@
   },
   "docs/boards.md": {
    "on": "2027-01-01",
-   "version": "58de10fb35cb5417"
+   "version": "a2a4f137625be1e0"
   },
   "docs/calibration.md": {
    "on": "2027-01-01",
@@ -222,11 +222,11 @@
   },
   "docs/decisions.md": {
    "on": "2027-01-01",
-   "version": "3813d8b6341bc900"
+   "version": "a75934a55efe775c"
   },
   "docs/firmware.md": {
    "on": "2027-01-01",
-   "version": "fd1dcf54fe42d126"
+   "version": "509e82b99aa19aef"
   },
   "docs/low-light.md#Board B": {
    "on": "2027-01-01",
@@ -242,11 +242,11 @@
   },
   "docs/power.md": {
    "on": "2027-01-01",
-   "version": "d3cf42eba5786476"
+   "version": "8d89ebc0159de6c8"
   },
   "firmware/README.md": {
    "on": "2027-01-01",
-   "version": "b08a1a11c8167451"
+   "version": "6e41131d2bcd238b"
   },
   "gateware/README.md": {
    "on": "2027-01-01",
@@ -254,7 +254,7 @@
   },
   "hw/battery-board/README.md": {
    "on": "2027-01-01",
-   "version": "3eb52e89bab91ea4"
+   "version": "75ffc797cc466495"
   },
   "hw/camera-flex/README.md": {
    "on": "2027-01-01",
@@ -299,55 +299,55 @@
  },
  "08": {
   "docs/mechanical.md#Do the rings reach their stops?": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "93bf7ae229180a9a"
   },
   "docs/mechanical.md#Does every screw clamp?": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "3dd4a1d2e8fdf124"
   },
   "docs/mechanical.md#How tight is each screw turned?": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "315bef6593ce674c"
   },
   "docs/mechanical.md#The case it travels in": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "7915a1b540f71710"
   },
   "docs/power.md#If a cell fails": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "06f2dbe5d265fee1"
   },
   "docs/power.md#In the cold": {
-   "on": "2027-01-01",
-   "version": "fd7f685e8dc9b06e"
+   "on": "2027-01-02",
+   "version": "e4a7102e7de4059a"
   },
   "docs/requirements.md#Toughness": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "f65c38e84ef3ceea"
   },
   "docs/toughness.md": {
-   "on": "2027-01-01",
-   "version": "86df344a1f6b1047"
+   "on": "2027-01-02",
+   "version": "b2701f91bac62c49"
   },
   "mechanical/heat/README.md": {
-   "on": "2027-01-01",
-   "version": "d2fd85cef770a633"
+   "on": "2027-01-02",
+   "version": "5ae7a0393490e775"
   },
   "mechanical/heat/results.json": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "32501250db1480fc"
   },
   "mechanical/radio/README.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "409d284e369d6a44"
   },
   "mechanical/strength/README.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "c909547638fa0b5b"
   },
   "mechanical/strength/results.json": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "acf8accbd330b134"
   }
  },
@@ -372,7 +372,7 @@
  "10": {
   "docs/decisions.md": {
    "on": "2027-01-01",
-   "version": "3813d8b6341bc900"
+   "version": "a75934a55efe775c"
   },
   "docs/low-light.md#What to expect at night": {
    "on": "2027-01-01",
@@ -380,80 +380,80 @@
   },
   "docs/pvs-31a.md": {
    "on": "2027-01-01",
-   "version": "493db72f8ebc93c1"
+   "version": "79b88a79df8f8924"
   }
  },
  "11": {
   "docs/aiming.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "a776708530cac99b"
   },
   "docs/boards.md#Do the lanes arrive together?": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "30ceb5f3188c936d"
   },
   "docs/boards.md#Tool flow": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "6ad74f2646f32ea5"
   },
   "docs/calibration.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "b6032ad62fc1b337"
   },
   "docs/display-optics.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "516a8c89cb965b74"
   },
   "docs/firmware.md": {
-   "on": "2027-01-01",
-   "version": "fd1dcf54fe42d126"
+   "on": "2027-01-02",
+   "version": "509e82b99aa19aef"
   },
   "docs/mechanical.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "9c329bfdc6b13415"
   },
   "docs/picture-path.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "561d7e478861e51e"
   },
   "docs/requirements.md#Power": {
-   "on": "2027-01-01",
-   "version": "36a02f6a6ec9582a"
+   "on": "2027-01-02",
+   "version": "b22dab37e0505639"
   },
   "docs/toughness.md": {
-   "on": "2027-01-01",
-   "version": "86df344a1f6b1047"
+   "on": "2027-01-02",
+   "version": "b2701f91bac62c49"
   },
   "hw/battery-board/README.md": {
-   "on": "2027-01-01",
-   "version": "3eb52e89bab91ea4"
+   "on": "2027-01-02",
+   "version": "75ffc797cc466495"
   },
   "hw/main-board/README.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "28d53c5cad4c2472"
   },
   "hw/ui-board/README.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "81962b48ccb95ddd"
   },
   "mechanical/aiming/README.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "ddaf51b451756e60"
   },
   "mechanical/heat/README.md": {
-   "on": "2027-01-01",
-   "version": "d2fd85cef770a633"
+   "on": "2027-01-02",
+   "version": "5ae7a0393490e775"
   },
   "mechanical/optics/README.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "abcc2d66eb33fa38"
   },
   "mechanical/radio/README.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "409d284e369d6a44"
   },
   "mechanical/strength/README.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "c909547638fa0b5b"
   }
  },
@@ -464,7 +464,7 @@
   },
   "docs/power.md": {
    "on": "2027-01-01",
-   "version": "d3cf42eba5786476"
+   "version": "8d89ebc0159de6c8"
   },
   "docs/processing.md": {
    "on": "2027-01-01",
@@ -472,11 +472,11 @@
   },
   "docs/requirements.md": {
    "on": "2027-01-01",
-   "version": "784ead9a0dedeaf8"
+   "version": "926ccde2e25b7fa7"
   },
   "hw/battery-board/README.md": {
    "on": "2027-01-01",
-   "version": "3eb52e89bab91ea4"
+   "version": "75ffc797cc466495"
   }
  },
  "13": {
@@ -523,74 +523,74 @@
  },
  "14": {
   "docs/bench.md#What it takes": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "c4435f2acf7f66bc"
   },
   "docs/cost.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "858a612c0a22787b"
   },
   "docs/display-optics.md#What the custom lens costs": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "3bc9e88bee4a8224"
   },
   "docs/open-questions.md#Mechanical and optical": {
-   "on": "2027-01-01",
-   "version": "3e5c2f9cbec8667c"
+   "on": "2027-01-02",
+   "version": "d04f71f77d5bd0b7"
   },
   "docs/part-forecast.md": {
-   "on": "2027-01-01",
-   "version": "324b04114e4b3340"
+   "on": "2027-01-02",
+   "version": "4d16a6ad079ef454"
   },
   "docs/roadmap.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "411ef77acba590c5"
   },
   "hw/main-board/README.md#Before it is ordered": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "75472bdee7d0471a"
   }
  },
  "15": {
   "README.md": {
-   "on": "2027-01-01",
-   "version": "456bad28bb905cc1"
+   "on": "2027-01-02",
+   "version": "ae97bfdf028ef677"
   },
   "docs/display-optics.md#Layout and parallax": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "3a9fa436dda5b0ca"
   },
   "docs/export-control.md": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "eed5b706ed206b44"
   },
   "docs/firmware.md#The three buttons": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "06c96cd7bc7200ea"
   },
   "docs/firmware.md#What it does by itself": {
-   "on": "2027-01-01",
-   "version": "8817fa8f6db2b514"
+   "on": "2027-01-02",
+   "version": "92024ed1d0410ff2"
   },
   "docs/low-light.md#Eye safety": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "6e1e6e1d94dbed83"
   },
   "docs/power.md": {
-   "on": "2027-01-01",
-   "version": "d3cf42eba5786476"
+   "on": "2027-01-02",
+   "version": "8d89ebc0159de6c8"
   },
   "docs/requirements.md#Compliance": {
-   "on": "2027-01-01",
+   "on": "2027-01-02",
    "version": "6892efea17352ee0"
   },
   "docs/toughness.md": {
-   "on": "2027-01-01",
-   "version": "86df344a1f6b1047"
+   "on": "2027-01-02",
+   "version": "b2701f91bac62c49"
   },
   "hw/battery-board/README.md": {
-   "on": "2027-01-01",
-   "version": "3eb52e89bab91ea4"
+   "on": "2027-01-02",
+   "version": "75ffc797cc466495"
   }
  },
  "16": {
@@ -600,7 +600,7 @@
   },
   "docs/decisions.md": {
    "on": "2027-01-01",
-   "version": "3813d8b6341bc900"
+   "version": "a75934a55efe775c"
   },
   "docs/evening.md": {
    "on": "2027-01-01",
@@ -608,7 +608,7 @@
   },
   "docs/open-questions.md": {
    "on": "2027-01-01",
-   "version": "06b9546b05ee1f0c"
+   "version": "461a4dd864f9ce66"
   },
   "docs/roadmap.md": {
    "on": "2027-01-01",
@@ -625,7 +625,7 @@
  "H": {
   "docs/boards.md": {
    "on": "2027-01-01",
-   "version": "58de10fb35cb5417"
+   "version": "a2a4f137625be1e0"
   },
   "docs/calibration.md": {
    "on": "2027-01-01",
@@ -641,7 +641,7 @@
   },
   "docs/firmware.md": {
    "on": "2027-01-01",
-   "version": "fd1dcf54fe42d126"
+   "version": "509e82b99aa19aef"
   },
   "docs/low-light.md": {
    "on": "2027-01-01",

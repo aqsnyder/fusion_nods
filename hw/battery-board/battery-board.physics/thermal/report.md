@@ -9,7 +9,7 @@ Steady state: the temperature of the board's copper once it has stopped changing
 | Charging at 1.5 A on the bench, no pad under U1, air at 35 C | 35 | 0.907 | 120.5 | 85.5 | U1 on F.Cu | no limit set |
 | Head unit at 8 W from the cells, inside of the case at 35 C | 35 | 0.171 | 49.0 | 14.0 | U3 on F.Cu | ok |
 
-No heat case has moved since the record of 2026-12-26 01:40 UTC (the board file has changed since).
+No heat case has moved since the record of 2026-12-26 13:20 UTC (the board file has changed since).
 
 ## Charging at 1.5 A on the bench, no pad under U1, air at 35 C
 
@@ -98,11 +98,11 @@ No heat case has moved since the record of 2026-12-26 01:40 UTC (the board file 
 |  |  |
 |---|---|
 | Board file | `battery-board.kicad_pcb` |
-| Board checksum (SHA-256) | `5dc06d7f9e033810ca76c0cc5c6be0c16c18ddea68c55fca266e09544da46a9f` |
-| Board commit | `1fa86563bc9d2153770c1fbd80580ad2315a0c35`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `d0b102d30e94431302f03e08a1945dca909fb782c8d9384616824623fd7764f1` |
+| Board commit | `303c6d40b8c9f9764bf41241551c21027f8d8ae1` |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `battery-board.physics.toml` (SHA-256 `5a8dc83c54030ab1…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
-| Command | `kicad-physics thermal battery-board.kicad_pcb` |
-| Run at | 2026-12-26 13:20:34 UTC |
+| Command | `kicad-physics all battery-board.kicad_pcb` |
+| Run at | 2027-01-01 23:34:51 UTC |

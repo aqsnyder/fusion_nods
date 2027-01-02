@@ -97,7 +97,7 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 
 | ID | State | What speaks for it | What is still to be shown |
 |---|---|---|---|
-| PWR-1 | Falls short | *6.9 to 10.0 h* in a warm room on [four cells](power.md#battery), so it is enough up to *7.6 W*. At 7.5 W *7.4 h* at -20 °C and *5.7* at -40 | The current of each supply on the bench. A cell in the freezer (Q-109) |
+| PWR-1 | Falls short | *7.3 to 10.5 h* in a warm room on [four cells](power.md#battery), so it is enough up to *8.0 W*. At 7.5 W *7.9 h* at -20 °C and *6.3* at -40 | The current of each supply on the bench. A cell in the freezer (Q-109) |
 | PWR-2 | Drawn | [Board E](power.md#board-e) and the pack. The gauge's settings were tried on a simulated chip | A pack, charged and emptied in cold and heat. None is built before Q-104's trial |
 | PWR-3 | Simulated | A chip on [board D](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md) switches the screen's supplies in their order, whatever the program does and also when the plug is pulled (D-50, D-71). A buffer on board A holds the core in reset until the FPGA is loaded. That the core gets its supply first is up to the program (D-104) | A scope on boards C and D, without a core or a screen |
 | PWR-4 | Calculated | Every board has its record of kicad-physics, and [toolcheck](boards.md#tool-flow) asks for a new one after each change | Ripple and ringing on the first boards |

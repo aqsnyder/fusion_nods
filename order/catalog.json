@@ -1178,16 +1178,6 @@
    "stock": "345,450",
    "lifecycle": "Active, 19 weeks lead time"
   },
-  "ERJ-2RKF3833X": {
-   "checked": true,
-   "distributor": "DigiKey",
-   "distributor_pn": "P383KLCT-ND",
-   "price": {
-    "1": 0.031
-   },
-   "stock": "41,693",
-   "lifecycle": "Active, 19 weeks lead time"
-  },
   "ERJ-2RKF9090X": {
    "checked": true,
    "distributor": "DigiKey",

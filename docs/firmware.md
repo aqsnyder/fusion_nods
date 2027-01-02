@@ -49,10 +49,11 @@ What is set stays, also when the battery is taken out.
 
 | When | What happens | In the simulation |
 |---|---|---|
-| **Flipped up** | Both eyepieces and the infrared light go dark, so nothing shines at the helmet's brim. Looking up to 110° doesn't count | *0.7 s* after the flip begins |
+| **Flipped up** | Eyepieces and infrared light go dark, so nothing shines there, and the cameras sleep. Looking up to 110° doesn't count | *0.7 s* after the flip begins |
 | **Flipped down** | The picture is back, and the light as it was | *0.24 s* after it begins |
 | **Up for five minutes** | Everything goes off, except the motion sensor (D-85) | The chip sleeps for 99.7 % of the time |
 | **Down again after that** | It goes on by itself. The infrared light stays off | A picture after *1.4 s* |
+| **Heat alone, or none** | What isn't shown sleeps (D-151), for [two to three hours more](power.md#what-isnt-shown-sleeps): with the heat alone the infrared light at once and the cameras after 5 s, without heat the thermal core after a minute, but not in aim mode, nor while a computer talks to it | The low light is back after *0.23 s*, the heat after *2.9 s*. Until then the line says HEAT WAKES |
 | **Ten minutes on a table** | It goes off, unless it runs on USB | After 599 s |
 | **The battery is changed** | It goes on by itself with the next one, as it was set | A picture after *0.9 s* |
 | **Dusk and dawn** | The cameras begin or stop adding 2 x 2 pixels (D-76), once each way. For that they have to fall asleep, and after waking their first 8 pictures aren't steady (D-99) | The low light is away for *0.22 s*, the heat stays |
@@ -63,9 +64,9 @@ What is set stays, also when the battery is taken out.
 | **Thermal core slow or fast** | The FPGA notes when its pictures come, and the program moves its sync until they come [when they are due](thermal.md#when-its-picture-comes) (D-103). What it has found it keeps until the battery is taken out | In step *1.8 s* after the first picture of a core that takes 2.4 ms longer than its maker says, at once from the next start on |
 | **The infrared light goes on** | The hours left change in one step to what they are with it, and back when it goes off | After 5 s, within *3 %* of the truth |
 | **Half an hour left** | The battery's sign blinks | At 30 minutes |
-| **A nearly empty battery** | The infrared lights give way before the goggle does (D-140): the pack [lets no more than 2.05 A through for certain](power.md#board-e), and [in the cold its voltage sinks](power.md#in-the-cold). Always *40 ms* before the core's shutter moves or the screens get brighter. At last the screens' two brightest steps go too | At -40 °C the flood light at *a third* 45 minutes before the end. Never more than *2.02 A* |
+| **A nearly empty battery** | The infrared lights give way first (D-140): the pack [surely gives 2.05 A, no more](power.md#board-e), and [in the cold its voltage sinks](power.md#in-the-cold). Always *40 ms* before the core's shutter moves or the screens get brighter. At last the screens' two brightest steps go too | At -40 °C the flood light at *half* 45 minutes before the end. Never more than *2.01 A* |
 | **A computer on USB-C** | At board A's socket it reaches the thermal core, for [FLIR's own app](thermal.md#what-has-to-be-set-once), as long as the goggle runs and 4.4 to 5.1 V stand there. The core takes 5.25 V at most, a USB-C charger may give 5.5 | 4.5, 5.0 and 5.1 V are let through, 4.1, 5.3 and 5.5 V not |
-| **Battery empty** | Everything goes off in its right order, before the pack cuts the supply | At 5.8 V |
+| **Battery empty** | Everything goes off in its right order, before the pack cuts the supply | At 5.4 V (D-150) |
 | **A new battery's gauge** | Its maker sets it for other cells, by which ours pass for empty when they are half full. Until it has been told ours (Q-43), the goggle goes by the battery's voltage and shows no hours | A gauge that hasn't been told isn't believed. The hours of one that has stand there with the first picture |
 | **Too hot** | A thermometer beside each screen tells how warm these are (D-144). From 60 °C on they dim, at 70 °C the line says TOO HOT, and at 76 the goggle goes dark (D-134). If neither answers, the program reckons by a sensor in the housing's metal (D-107), and then stops 5 °C earlier by day. By that sensor the infrared lights dim too, from 70 °C on | In air of 30 °C the lights settle at *79 °C*. In [full sun at 47 °C](toughness.md#in-the-sun) it goes dark after *6 minutes*, with screens of *75 °C*. Without the thermometers *14 minutes* and *80 °C* |
 | **A drying bag is full** | The line says DAMP for the first minute after switching on, if there is more than 10 % of relative humidity [beside a screen](toughness.md#does-it-fog-inside) (D-144). Once is enough, because the bags can't be changed outdoors | At 4 % nothing, at 15 % the word |
@@ -84,7 +85,7 @@ diode and a socket like the pack's, takes the pack's place at the end of the bat
 Whoever holds the goggle can put a program in: nothing is signed. For Aaron's own goggle that is enough. One for sale would need a proper programmer, and a loader that takes signed programs only.
 
 1. On the computer: `python3 firmware/tools/update.py send goggle.zip`.
-2. The pack comes off the battery cable, the adapter's plug goes there instead. The goggle knows the adapter by its voltage: 5 V from USB, where a pack doesn't switch itself on below 5.8 V. It stays
+2. The pack comes off the battery cable, the adapter's plug goes there instead. The goggle knows the adapter by its voltage: 5 V from USB, where even an empty pack has about 6. It stays
    dark and asks the computer for what is new.
 3. When the computer says that the update is in the goggle, the pack goes back, and the goggle works as always.
 
@@ -129,7 +130,7 @@ allow, such as a supply taken away too early. For the cameras that is Sony's [da
 
 | Simulated goggle | What it is for |
 |---|---|
-| The program's source on a computer, with a model of the FPGA | All that is in the tables above, and 160 storms of random buttons, flips, light and broken parts, a button that sticks among them, half with the slowest and half with the fastest clock that the chip may have |
+| The program's source on a computer, with a model of the FPGA | All that is in the tables above, and 160 storms of random buttons, flips, light and broken parts, a button that sticks and sleeping cameras among them, half with the slowest and half with the fastest clock that the chip may have |
 | The same with [the FPGA's real code](picture-path.md) | Do the two understand each other? In three seconds of start, day, night and stop the same 2,558 things happen. The FPGA's signals agree within *0.01 ms*, messages within *0.5*, and going off, for which the program looks at the buttons every 5 ms, within *0.8*. All 24,402 words of the FPGA's tables are the same. From the pictures the FPGA reads that the cameras do what they were told |
 | The finished program, instruction by instruction, in a simulated STM32G474 | Does it still work on the chip, and in time? The same 2,558 things happen, never more than *5 ms* apart, because the buttons are looked at every 5 ms |
 
@@ -142,7 +143,7 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 | Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.13 ms* before they are wanted, also when the line in the picture changes just then |
 | Are they right? | Over 16 pictures they stay within *0.7 pixels* of the exact calculation on average (rms), *2.4* at most. They know the curve of each goggle's lenses: without it they would be *4 to 6 pixels* off with the [longer ones](low-light.md#the-lens), and *12 to 15* with two unequal shorter ones |
 | How busy is the processor? | *29 to 43 %* of its time |
-| Does it fit? | 55 of the 116 KB in each of its two places, and 85 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 41 of 128 KB of memory |
+| Does it fit? | 56 of the 116 KB in each of its two places, and 85 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 41 of 128 KB of memory |
 | Is anything treated wrongly? | **No.** In all these tests no part complained |
 
 **What went wrong first, and is corrected:**

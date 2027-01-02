@@ -117,7 +117,7 @@ def main():
 
     code, _ = run(None, "check")
     case("the list fits the board", code == 0)
-    for name, value in (("OCD: Threshold", -6000), ("AOLD: Threshold", 0xF4), ("ASCD: Threshold 1", 0xF7), ("ASCD: Threshold 2", 0xE7), ("CC Gain", 3.58422), ("CUV: Threshold", 2700),
+    for name, value in (("OCD: Threshold", -6000), ("AOLD: Threshold", 0xF4), ("ASCD: Threshold 1", 0xF7), ("ASCD: Threshold 2", 0xE7), ("CC Gain", 3.58422), ("CUV: Threshold", 2900),
                         ("COV: Threshold High Temp", 4300), ("OTD: Threshold", 600), ("FET Options", 0x20), ("Enabled Protections D", 0x0C), ("T4 Temp", 55), ("Design Capacity mAh", 4400)):
         wrong = gauge.listed()
         next(s for s in wrong if s.name.endswith(": " + name)).ours = value

@@ -27,7 +27,7 @@ void place_mark(int place, enum mark mark);     /* port_flash_busy says when it 
 int place_tries(int place);
 
 /* An update comes through the battery's socket, from an adapter in the pack's place. That one has only the 5 V of a USB plug, 5.5 at most, less
- * a diode. The pack doesn't switch itself on below 5.8 V */
+ * a diode. A pack is looked at here before anything draws on it, and then even one that has just been emptied has about 6 V again */
 bool place_on_adapter(void);
 
 #endif

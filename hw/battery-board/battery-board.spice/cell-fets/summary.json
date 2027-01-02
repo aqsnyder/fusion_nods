@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2027-01-01T00:16:20Z",
+ "generated": "2027-01-01T22:58:18Z",
  "schematic": {
   "file": "battery-board.kicad_sch",
-  "sha256": "f5c164ba470b423b0522d5f59d7bf24e23a521362010e894c4a79b32dd7e97bd",
+  "sha256": "eb4ef2faace8f29420300d2e5c11168f7041e41fd9357847e5e6289011cde26b",
   "files": [
    "battery-board.kicad_sch",
    "charger.kicad_sch",
@@ -18,13 +18,13 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "e101e679bb227d45bbcec89fc07beb7c5b33ebc3",
+   "commit": "b0098321842900b2b39f02e36088d52066b3e28b",
    "dirty": false
   }
  },
  "sidecar": {
   "file": "battery-board.spice.toml",
-  "sha256": "11cb7ac6fe3b1d32ea64073ac0fe2eae993ba9ee6e2c6812161252592e9b59ab"
+  "sha256": "37f8d61817e86022799181f0aca861a97b2f0eb0a21efde2c6f34ab039e03311"
  },
  "models_sha256": "508355bba8f1b426a6c699cba48a21cde6216362d040c09404c538de74289c51",
  "simulator": "ngspice 44.2",
@@ -135,7 +135,7 @@
   }
  ],
  "since": {
-  "record": "2026-12-26T13:20:48Z",
+  "record": "2027-01-01T22:38:32Z",
   "changed": [
    "the schematic"
   ],

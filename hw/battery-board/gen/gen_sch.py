@@ -19,7 +19,7 @@ TI, MURATA, PANA, WE = G.TI, G.MURATA, G.PANA, G.WE
 TOP = G.TOP
 G.R_MPN.update({'10R': 'ERJ-2RKF10R0X', '5R1': 'ERJ-2GEJ5R1X', '442R': 'ERJ-2RKF4420X', '909R': 'ERJ-2RKF9090X',
                 '2k2': 'ERJ-2RKF2201X', '5k23': 'ERJ-2RKF5231X', '5k76': 'ERJ-2RKF5761X', '30k1': 'ERJ-2RKF3012X',
-                '383k': 'ERJ-2RKF3833X', '10M': 'ERJ-2GEJ106X'})
+                '324k': 'ERJ-2RKF3243X', '10M': 'ERJ-2GEJ106X'})
 G.C_PART.update({'10n': (G.FP_C, 'GRM155R71E103KA01D'), '47n': (G.FP_C, 'C0402C473K3RACTU', 'KEMET'),
                  '4u7': (G.FP_C6, 'GRM188Z71A475KE15D'), '2u2 25V': (G.FP_C6, 'GRM188Z71E225KE43D'),
                  '10u 25V': (G.FP_C8, 'GRM21BZ71E106KE15L')})
@@ -69,7 +69,7 @@ def charger_sheet(page):
     g.add('D3', 'Device:LED', 'red', 'LED_SMD:LED_0603_1608Metric', '150060RS75000', WE)
     g.add('U3', 'fn_power_management:TPS259571DSG', 'TPS259571', None, 'TPS259571DSGR', TI)
     g.cap('C11', '1u 25V')
-    g.res('R8', '383k')
+    g.res('R8', '324k')
     g.res('R9', '100k')
     g.res('R10', '909R')
     g.cap('C12', '10n')
@@ -274,7 +274,8 @@ def charger_sheet(page):
               'show a 500 mA port. TH2: no charge below 0 C or above 60 C, 0.3 A below 10 C, 8.0 V above 45 C.',
               8, 64, 50, 'info')
     g.callout('OUTPUT SETTINGS\n'
-              'R10: 2000 / 909 + 0.04 = 2.24 A. R8, R9: on above 5.8 V, off below 5.3 V (2.65 V per cell). C12: 4.2 V/ms, so '
+              'R10: 2000 / 909 + 0.04 = 2.24 A. R8, R9: on above 5.1 V, off below 4.7 V. The goggle stops before, at 5.4 V, '
+              'and U2 at 2.6 V per cell. C12: 4.2 V/ms, so '
               '100 uF in the head unit draws 0.4 A at switch-on. J2: two contacts each way.',
               61, 64, 46, 'info')
     g.callout('LAYOUT: BOOST HOT LOOP\n'
